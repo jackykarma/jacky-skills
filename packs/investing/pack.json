@@ -1,10 +1,24 @@
 {
   "name": "investing",
   "displayName": "股票投资技能包",
-  "version": "0.1.0",
-  "description": "用于公司研究、财报分析、估值和投资决策复盘。",
+  "version": "0.7.1",
+  "description": "遵循个人投资原则、段永平的投资理念和不为清单，直接排除未来股东现金流无法合理折现的公司，再按多年经营记录与企业文化筛选。逐家调研估值，按日期归档 HTML，另出机会成本汇总，支持年度复核和买卖分析。",
   "dependencies": [
     "core"
   ],
-  "skills": []
+  "skills": [
+    "investing-research",
+    "investing-value-framework",
+    "investing-company-screening",
+    "investing-company-research",
+    "investing-industry-research",
+    "investing-business-model",
+    "investing-moat",
+    "investing-management-culture",
+    "investing-financial-analysis",
+    "investing-valuation",
+    "investing-buy-plan",
+    "investing-sell-review",
+    "investing-report"
+  ]
 }
