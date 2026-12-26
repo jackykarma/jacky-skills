@@ -4,5 +4,6 @@
 - 在 `packs/<包名>/pack.json` 登记归属和依赖。只登记已实现的技能，规划中的能力可以写在包内 README。
 - 将技能专属脚本和模板留在技能目录。多个技能共用的独立工具放入 `tools/`，仓库管理脚本放入 `scripts/`。
 - 修改安装逻辑时同步检查 PowerShell 和 Bash 两个入口。使用临时用户目录验证安装，避免覆盖本机同名技能。
+- 交付前，必须用 [Humanizer-zh](skills/humanizer-zh/SKILL.md) 润色文档中新增或修改的中文内容，去掉 AI 腔。删去空话和重复表述，保留原意和技术细节。
 
 详见[新增和维护技能](docs/skill-development.md)。
