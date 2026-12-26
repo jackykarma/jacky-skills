@@ -3,34 +3,62 @@ set -euo pipefail
 
 TARGET="all"
 MODE="copy"
+SKIP_EXISTING=false
+
+usage() {
+  echo "Usage: $0 [--target all|cursor|codex|claude] [--mode copy|link] [--skip-existing]" >&2
+  exit 1
+}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --target)
+      [[ $# -ge 2 ]] || usage
       TARGET="$2"
       shift 2
       ;;
     --mode)
+      [[ $# -ge 2 ]] || usage
       MODE="$2"
       shift 2
       ;;
+    --skip-existing)
+      SKIP_EXISTING=true
+      shift
+      ;;
     *)
       echo "Unknown argument: $1" >&2
-      echo "Usage: $0 [--target all|cursor|claude] [--mode copy|link]" >&2
-      exit 1
+      usage
       ;;
   esac
 done
 
+case "$TARGET" in all|cursor|codex|claude) ;; *) usage ;; esac
+case "$MODE" in copy|link) ;; *) usage ;; esac
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SKILLS_SRC="$REPO_ROOT/skills"
+skills=()
+for entry in "$SKILLS_SRC"/*/SKILL.md; do
+  [[ -f "$entry" ]] && skills+=("${entry%/*}")
+done
+if [[ ${#skills[@]} -eq 0 ]]; then
+  echo "No skills found in $SKILLS_SRC" >&2
+  exit 1
+fi
 
 install_item() {
   local src="$1"
   local dest="$2"
 
-  rm -rf "$dest"
+  if [[ -e "$dest" || -L "$dest" ]]; then
+    if [[ "$SKIP_EXISTING" == true ]]; then
+      echo "[SKIP] $dest"
+      return
+    fi
+    rm -rf -- "$dest"
+  fi
   if [[ "$MODE" == "link" ]]; then
     ln -s "$src" "$dest"
     echo "[LINK] $dest -> $src"
@@ -48,18 +76,18 @@ sync_target() {
   echo "=== Syncing to $name ($MODE) ==="
   mkdir -p "$skills_dest"
 
-  for dir in "$SKILLS_SRC"/*/; do
-    [[ -d "$dir" ]] || continue
-    if [[ -f "${dir}SKILL.md" ]]; then
-      local skill_name
-      skill_name="$(basename "$dir")"
-      install_item "${dir%/}" "$skills_dest/$skill_name"
-    fi
+  local dir
+  for dir in "${skills[@]}"; do
+    install_item "$dir" "$skills_dest/${dir##*/}"
   done
 }
 
 if [[ "$TARGET" == "all" || "$TARGET" == "cursor" ]]; then
   sync_target "Cursor" "$HOME/.cursor/skills"
+fi
+
+if [[ "$TARGET" == "all" || "$TARGET" == "codex" ]]; then
+  sync_target "Codex" "$HOME/.agents/skills"
 fi
 
 if [[ "$TARGET" == "all" || "$TARGET" == "claude" ]]; then

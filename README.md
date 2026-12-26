@@ -2,6 +2,8 @@
 
 个人 AI 技能仓库。每个技能在 [skills/](skills/) 下维护一份，按使用场景编入 [packs/](packs/) 中的一个或多个技能包。
 
+**投资研究总入口是 [`investing-research`](skills/investing-research/SKILL.md)。** [安装](#安装)后，在 Cursor 输入 `/investing-research`，在 Codex 输入 `$investing-research`，再贴上公司名称或证券代码。只想初筛时，加一句“只做筛选”。
+
 ## 技能包
 
 | 技能包 | 范围 | 依赖 | 直接收录 |
@@ -40,16 +42,25 @@ jacky-skills/
 
 ## 安装
 
-当前脚本全量安装 `skills/` 下含有 `SKILL.md` 的一级目录，暂不支持按包安装。默认复制到 `~/.cursor/skills` 和 `~/.claude/skills`。**安装会替换目标中的同名技能目录**，请先保存其中的本地修改。
+在仓库根目录运行安装脚本。脚本会安装 `skills/` 下所有含 `SKILL.md` 的一级目录，暂不支持按包安装。投研入口依赖同级技能的准则、模板和脚本，请保留完整目录。
+
+| 目标 | 安装目录 |
+| --- | --- |
+| `codex` | `~/.agents/skills`，[Codex](https://developers.openai.com/codex/skills/) 和 [Cursor](https://cursor.com/docs/context/skills) 都会读取 |
+| `cursor` | `~/.cursor/skills` |
+| `claude` | `~/.claude/skills` |
+| `all`（默认） | 以上三个目录 |
+
+同时使用 Cursor 和 Codex 时，选 `codex` 即可。下面的示例都跳过已有目录。**省略 `-SkipExisting` 或 `--skip-existing` 时，脚本会替换同名目录**，请先备份本地修改。
 
 ### Windows PowerShell
 
 ```powershell
-# 全量复制到 Cursor 和 Claude Code
-.\scripts\install.ps1
+# 安装到 Cursor 和 Codex 共用的目录
+.\scripts\install.ps1 -Target codex -SkipExisting
 
-# 只为 Cursor 创建符号链接
-.\scripts\install.ps1 -Target cursor -Mode link
+# 只在 Cursor 目录创建符号链接
+.\scripts\install.ps1 -Target cursor -Mode link -SkipExisting
 ```
 
 Windows 创建符号链接可能需要启用开发者模式或使用管理员权限。
@@ -57,14 +68,18 @@ Windows 创建符号链接可能需要启用开发者模式或使用管理员权
 ### macOS / Linux
 
 ```bash
-# 全量复制到 Cursor 和 Claude Code
-bash scripts/install.sh
+# 安装到 Cursor 和 Codex 共用的目录
+bash scripts/install.sh --target codex --skip-existing
 
-# 只为 Claude Code 创建符号链接
-bash scripts/install.sh --target claude --mode link
+# 只在 Claude Code 目录创建符号链接
+bash scripts/install.sh --target claude --mode link --skip-existing
 ```
 
-目标可选 `all`、`cursor`、`claude`，模式可选 `copy`、`link`。复制模式下更新技能后需要重新安装。链接模式下修改已有技能会直接生效，新增技能后需要重新运行脚本。
+脚本默认复制文件（`copy`）。更新副本时，省略 `-SkipExisting` 或 `--skip-existing` 后重新安装。使用符号链接（`link`）时，修改已有技能会直接生效。新增技能后再运行一次安装脚本即可。
+
+### 检查安装
+
+新开对话，在 Cursor 的 Agent 输入框键入 `/`，或在 Codex CLI 中运行 `/skills`，搜索 `investing-research`。如果找不到，先检查目标目录里是否有 `investing-research/SKILL.md`，再重启客户端。若所用的 Cursor 版本没有读取共享目录，可将安装目标改为 `cursor`。
 
 ## 扩展仓库
 

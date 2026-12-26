@@ -6,6 +6,9 @@
     "cursor": {
       "skillsDir": "~/.cursor/skills"
     },
+    "codex": {
+      "skillsDir": "~/.agents/skills"
+    },
     "claude": {
       "skillsDir": "~/.claude/skills"
     }
