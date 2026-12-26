@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { library, update, serve } from './library.mjs';
@@ -13,13 +14,39 @@ async function temporary(t) {
   return library(dir);
 }
 const example = () => N.create({ topic: '英语', goal: '和客户打电话', prefs: '只练一次', minutes: 7 });
+test('linked skill locates the checkout lab and builds lessons there from another directory', async (t) => {
+  const { root } = await temporary(t);
+  const skill = join(root, 'checkout', 'skills', 'learning-coach');
+  const lab = join(root, 'checkout', 'jacky-learning-lab');
+  const installed = join(root, 'installed');
+  await cp(new URL('../', import.meta.url), skill, { recursive: true });
+  await symlink(skill, installed, 'junction');
+  const run = (script, ...args) =>
+    execFileSync(process.execPath, [join(installed, 'scripts', script), ...args], {
+      cwd: root,
+      env: { ...process.env, LEARNING_COACH_HOME: join(root, 'profile') },
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
+  assert.throws(() => run('library.mjs', 'materials-dir'), /jacky-learning-lab/);
+  await mkdir(lab);
+  const dir = JSON.parse(run('library.mjs', 'materials-dir'));
+  assert.equal(dir, await realpath(lab));
+  const topic = join(dir, 'english');
+  await mkdir(topic);
+  const input = join(topic, 'lesson.json');
+  const output = join(topic, 'practice.html');
+  await writeFile(input, JSON.stringify(N.practice(example())));
+  run('build.mjs', input, output);
+  assert.match(await readFile(output, 'utf8'), /和客户打电话/);
+});
+
 test('configured materials go to a separate checkout while answers stay local', async (t) => {
   const store = await temporary(t);
   const checkout = (await temporary(t)).root;
   const config = join(store.root, 'materials-dir.txt');
   const src = join(store.root, '听力稿.txt');
   const { id } = await store.save(example());
-  assert.equal(await store.materialsDir(), join(store.root, 'materials'));
   await writeFile(config, checkout + '\n');
   await writeFile(src, 'first');
   const reopened = library(store.root);
@@ -97,6 +124,9 @@ test('a new goal or stage task supersedes a stale next exercise without losing t
 });
 test('archiving, revisions and copying selected learning material preserve older versions', async (t) => {
   const store = await temporary(t);
+  const local = join(store.root, 'materials');
+  await mkdir(local);
+  await writeFile(join(store.root, 'materials-dir.txt'), local);
   const { id } = await store.save(example());
   const src = join(store.root, 'example.txt');
   await writeFile(src, 'first');

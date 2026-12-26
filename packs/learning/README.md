@@ -33,7 +33,7 @@ node skills/learning-coach/scripts/library.mjs serve
 
 双击 HTML 使用的是离线模式，进度按浏览器和文件路径保存。原版用户在原路径用同一浏览器打开时会自动迁移练习记录。换浏览器、移动页面或清理数据前，请先“导出档案”。导入同编号档案会保留独立副本。两种模式之间用 JSON 迁移，互不自动同步。
 
-单份档案包含计划、作答、笔记和资料索引。课件和样本默认保存在档案目录下的 `materials/`。如果想用独立的 Git 仓库管理资料，在档案目录的 `materials-dir.txt` 里写入该仓库在本机的绝对路径。运行 `node skills/learning-coach/scripts/library.mjs materials-dir` 可核对位置。
+单份档案包含计划、作答、笔记和资料索引。教练生成的讲义、练习、课件、样本和实验代码按主题保存在 `jacky-skills/jacky-learning-lab/` 下。如果复制安装了技能，或把资料库放在别处，请在档案目录的 `materials-dir.txt` 里写入资料库的绝对路径。运行 `node skills/learning-coach/scripts/library.mjs materials-dir` 可核对位置。
 
 新资料会按配置存放。已有文件需要单独迁移，Git 提交和推送也需另行处理。换电脑时请同时备份档案和资料，详见[维护学习档案](../../skills/learning-coach/references/library.md)。
 
@@ -53,10 +53,10 @@ node skills/learning-coach/scripts/library.mjs serve
 
 ## 制作自己的课
 
-对教练说“做成可交互的 HTML，先让我预测，再播放演示”。[课件格式与打包方法](../../skills/learning-coach/references/lesson.md)包含一份可运行的最小示例。要把五节示范课打包成单个文件，在仓库根目录运行下方命令，需要 Node.js 18 或更新版本。
+对教练说“做成可交互的 HTML，先让我预测，再播放演示”。[课件格式与打包方法](../../skills/learning-coach/references/lesson.md)包含一份可运行的最小示例。要把五节示范课打包成单个文件，先在资料库里建好 `demo/` 目录，再从仓库根目录运行下方命令。示例使用默认资料库路径，需要 Node.js 18 或更新版本。
 
 ```sh
-node skills/learning-coach/scripts/build.mjs --demo 练习室.html
+node skills/learning-coach/scripts/build.mjs --demo jacky-learning-lab/demo/练习室.html
 ```
 
 ## 维护与验证

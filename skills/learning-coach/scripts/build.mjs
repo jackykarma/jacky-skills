@@ -1,7 +1,7 @@
 // Requires only Node.js. Treat all lesson text as data, never as markup or code.
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './cli.mjs';
 
 import notebook from '../assets/notebook.js';
 export const { validate } = notebook;
@@ -36,7 +36,7 @@ export async function build(input, output) {
   if (!output || !/\.html$/i.test(output)) throw Error('请指定 .html 输出文件');
   await writeFile(output, await render(input), { flag: 'wx' });
 }
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+if (isMain(import.meta)) {
   try {
     if (process.argv.length !== 4)
       throw new Error('node scripts/build.mjs <lesson.json|--demo> <output.html>');

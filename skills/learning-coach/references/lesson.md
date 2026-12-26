@@ -1,6 +1,8 @@
 # 制作交互课
 
-在用户指定的输出目录写一份本课 JSON，再运行下面的命令。未指定时，用 `node scripts/library.mjs materials-dir` 找到资料目录，在其中创建或沿用主题目录。脚本路径相对技能目录，输出目录须已存在。需要 Node.js 18 或更新版本，不用安装依赖。文件已存在就换名，避免覆盖个人进度。用户只想试用时可直接打开[示范课](../assets/index.html)。
+默认把本课的 JSON、HTML 和配套文件放在 `jacky-learning-lab/<主题>/`。在技能目录运行 `node scripts/library.mjs materials-dir` 核对资料库路径，沿用已有的主题目录，没有就新建。用户指定了输出目录时，用指定的目录。
+
+先在输出目录写好本课 JSON，再运行下面的命令。需要 Node.js 18 或更新版本，不用安装依赖。文件已存在就换名，避免覆盖个人进度。用户只想试用时可直接打开[示范课](../assets/index.html)。
 
 ```sh
 node "<技能目录>/scripts/build.mjs" "<输出目录>/lesson.json" "<输出目录>/今日练习.html"

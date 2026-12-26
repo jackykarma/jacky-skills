@@ -1,7 +1,7 @@
 // Node 18+, no package installation. One versioned document per learning goal.
 import { homedir } from 'node:os';
 import { basename, isAbsolute, join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import {
   constants,
   copyFile,
@@ -18,6 +18,7 @@ import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import N from '../assets/notebook.js';
 import { render } from './build.mjs';
+import { isMain } from './cli.mjs';
 
 const read = async (file) => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
 export function library(root = process.env.LEARNING_COACH_HOME || join(homedir(), '.learning-coach')) {
@@ -69,19 +70,25 @@ export function library(root = process.env.LEARNING_COACH_HOME || join(homedir()
       await unlink(tmp).catch(() => {});
     }
   }
-  // This setting belongs to the local installation, never to an imported book or browser request.
   const localMaterials = resolve(root, 'materials');
   async function materialsDir() {
+    const config = join(root, 'materials-dir.txt');
     let folder;
     try {
-      folder = (await readFile(join(root, 'materials-dir.txt'), 'utf8')).trim();
+      folder = (await readFile(config, 'utf8')).trim();
     } catch (e) {
-      if (e.code === 'ENOENT') return localMaterials;
+      if (e.code !== 'ENOENT') throw e;
+      // Resolve the lab from the skill checkout, never from the caller's working directory.
+      folder = fileURLToPath(new URL('../../../jacky-learning-lab', import.meta.url));
+    }
+    try {
+      if (isAbsolute(folder) && (await stat(folder)).isDirectory()) return resolve(folder);
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+      e.message = `找不到资料目录 ${folder}，请在 ${config} 中填写资料库的绝对路径。`;
       throw e;
     }
-    if (!isAbsolute(folder) || !(await stat(folder)).isDirectory())
-      throw Error('materials-dir.txt 需要填写已有目录的绝对路径');
-    return resolve(folder);
+    throw Error(`请在 ${config} 中填写已有目录的绝对路径。`);
   }
   // Only the local CLI may copy a learner-selected file. Never follow a path from a browser request.
   async function collect(id, source) {
@@ -236,7 +243,7 @@ async function main([command, id, input]) {
     'list | materials-dir | show ID | new FILE | import FILE | revise/record/material/lesson/collect ID FILE | serve',
   );
 }
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+if (isMain(import.meta)) {
   main(process.argv.slice(2))
     .then((result) => {
       if (result) console.log(JSON.stringify(result, null, 2));
