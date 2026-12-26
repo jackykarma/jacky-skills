@@ -6,7 +6,7 @@
 
 | 技能包 | 范围 | 依赖 | 直接收录 |
 | --- | --- | --- | --- |
-| [基础](packs/core/README.md) · `core` | 思考、技能发现、中文润色、绘图、设计、文档制作 | 无 | 8 |
+| [基础](packs/core/README.md) · `core` | 思考、结构化表达、技能发现、中文润色、绘图、设计、文档制作 | 无 | 9 |
 | [产品需求开发](packs/product/README.md) · `product` | 需求、设计、开发、测试与验收 | `core` | 0 |
 | [股票投资](packs/investing/README.md) · `investing` | 公司研究、财报、估值与复盘 | `core` | 0 |
 | [学习成长](packs/learning/README.md) · `learning` | 学习规划、精读、知识整理与自测 | `core` | 0 |

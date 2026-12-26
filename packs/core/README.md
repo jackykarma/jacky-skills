@@ -6,6 +6,7 @@
 | --- | --- |
 | 查找和安装技能 | [find-skills](../../skills/find-skills/SKILL.md) |
 | 从第一性原理分析问题 | [first-principles-thinking](../../skills/first-principles-thinking/SKILL.md) |
+| 用金字塔原理提炼结论、组织论据、梳理汇报结构 | [pyramid-principle](../../skills/pyramid-principle/SKILL.md) |
 | 润色中文文稿 | [humanizer-zh](../../skills/humanizer-zh/SKILL.md) |
 | 绘制架构图和流程图 | [archify](../../skills/archify/SKILL.md) |
 | 根据文档格式选择绘图方式 | [doc-diagrams](../../skills/doc-diagrams/SKILL.md) |
