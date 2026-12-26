@@ -1,10 +1,12 @@
 {
   "name": "learning",
   "displayName": "学习成长技能包",
-  "version": "0.1.0",
-  "description": "用于规划学习路线、精读资料、整理知识和检验学习效果。",
+  "version": "0.2.0",
+  "description": "按学习目标管理计划、资料与进度，根据可用时间和实际表现选择练法，制作交互课件并安排复测。",
   "dependencies": [
     "core"
   ],
-  "skills": []
+  "skills": [
+    "learning-coach"
+  ]
 }

@@ -9,7 +9,7 @@
 | [基础](packs/core/README.md) · `core` | 思考、结构化表达、技能发现、中文润色、绘图、设计、文档制作 | 无 | 9 |
 | [产品需求开发](packs/product/README.md) · `product` | 需求、设计、开发、测试与验收 | `core` | 0 |
 | [股票投资](packs/investing/README.md) · `investing` | 价值投资原则、候选筛选、公司与行业调研、估值、买卖决策与 HTML 报告 | `core` | 13 |
-| [学习成长](packs/learning/README.md) · `learning` | 学习规划、精读、知识整理与自测 | `core` | 0 |
+| [学习成长](packs/learning/README.md) · `learning` | 独立学习档案、可调整的计划、资料库、交互训练与复测 | `core` | 1 |
 | [视频制作](packs/video/README.md) · `video` | 选题、脚本、分镜、剪辑与发布 | `core` | 0 |
 
 每个包的 `pack.json` 记录技能清单及依赖。当前四个领域包已建好目录，专属技能会按需添加。
