@@ -20,6 +20,23 @@ const Notebook = (() => {
     c.steps.forEach((s, i) => {
       const at = 'steps[' + i + '].';
       for (const field of ['name', 'prompt', 'hint', 'reason']) check(str(s?.[field]), at + field);
+      if (s.intro !== undefined) {
+        check(str(s.intro?.title), at + 'intro.title');
+        check(str(s.intro.concept), at + 'intro.concept');
+        check(list(s.intro.example), at + 'intro.example');
+        if (s.intro.history !== undefined) check(str(s.intro.history), at + 'intro.history');
+        if (s.intro.links !== undefined)
+          check(
+            Array.isArray(s.intro.links) &&
+              s.intro.links.every(
+                (pair) => list(pair, 2) && pair.length === 2 && /^https:\/\/[^\s]+$/i.test(pair[1]),
+              ),
+            at + 'intro.links',
+          );
+        if (s.intro.board !== undefined) validateBoard(s.intro.board, at + 'intro.');
+        if (s.intro.scene !== undefined)
+          check(s.intro.scene === 'waiting' && s.intro.board === undefined, at + 'intro.scene');
+      }
       check(Number.isInteger(s.min) && s.min > 0, at + 'min');
       check(
         ['options', 'order', 'checks'].filter((f) => s[f] !== undefined).length === 1,
@@ -36,45 +53,54 @@ const Notebook = (() => {
       } else if (s.order !== undefined)
         check(list(s.order, 2) && new Set(s.order).size === s.order.length, at + 'order');
       else check(list(s.checks), at + 'checks');
-      const b = s.board;
-      check(str(b?.title), at + 'board.title');
-      if (b.lang !== undefined) check(str(b.lang) && list(b.lines), at + 'board.lang / lines');
-      check(
-        ['bars', 'lines', 'flight'].filter((f) => b[f] !== undefined).length === 1,
-        at + 'board 类型',
-      );
-      if (b.flight !== undefined) {
-        check(b.flight === true, at + 'board.flight');
-        return;
-      }
-      if (b.bars !== undefined) {
-        check(
-          Array.isArray(b.bars) &&
-            b.bars.length >= 2 &&
-            b.bars.length <= 9 &&
-            b.bars.every(num) &&
-            num(b.target),
-          at + 'board.bars / target',
-        );
-      } else check(list(b.lines), at + 'board.lines');
-      check(Array.isArray(b.frames) && b.frames.length, at + 'board.frames');
-      b.frames.forEach((f, j) => {
-        const loc = at + 'board.frames[' + j + ']';
-        check(str(f?.text), loc + '.text');
-        if (b.bars && [f.lo, f.hi, f.mid].some((v) => v !== undefined)) {
-          check(
-            index(f.lo, b.bars) &&
-              index(f.hi, b.bars) &&
-              index(f.mid, b.bars) &&
-              f.lo <= f.mid &&
-              f.mid <= f.hi,
-            loc + ' 范围',
-          );
-        }
-        if (f.focus !== undefined) check(b.lines && index(f.focus, b.lines), loc + '.focus');
-      });
+      validateBoard(s.board, at);
     });
+    if (c.route !== undefined) {
+      check(Array.isArray(c.route) && c.route.length, 'route');
+      create({ topic: c.topic }, c);
+    }
     return c;
+  }
+  function validateBoard(b, at) {
+    check(str(b?.title), at + 'board.title');
+    if (b.lang !== undefined) check(str(b.lang) && list(b.lines), at + 'board.lang / lines');
+    check(
+      ['bars', 'lines', 'flight'].filter((f) => b[f] !== undefined).length === 1,
+      at + 'board 类型',
+    );
+    if (b.flight !== undefined) {
+      check(
+        b.flight === true && (b.height === undefined || [5, 10, 20].includes(b.height)),
+        at + 'board.flight',
+      );
+      return;
+    }
+    if (b.bars !== undefined) {
+      check(
+        Array.isArray(b.bars) &&
+          b.bars.length >= 2 &&
+          b.bars.length <= 9 &&
+          b.bars.every(num) &&
+          num(b.target),
+        at + 'board.bars / target',
+      );
+    } else check(list(b.lines), at + 'board.lines');
+    check(Array.isArray(b.frames) && b.frames.length, at + 'board.frames');
+    b.frames.forEach((f, j) => {
+      const loc = at + 'board.frames[' + j + ']';
+      check(str(f?.text), loc + '.text');
+      if (b.bars && [f.lo, f.hi, f.mid].some((v) => v !== undefined)) {
+        check(
+          index(f.lo, b.bars) &&
+            index(f.hi, b.bars) &&
+            index(f.mid, b.bars) &&
+            f.lo <= f.mid &&
+            f.mid <= f.hi,
+          loc + ' 范围',
+        );
+      }
+      if (f.focus !== undefined) check(b.lines && index(f.focus, b.lines), loc + '.focus');
+    });
   }
 
   const routes = [
@@ -88,7 +114,7 @@ const Notebook = (() => {
       '能用具体输入解释问题及影响，区分推测和已经验证的事实',
     ],
     [
-      /编程|程序|二分查找|算法|代码|前端|后端|python|javascript|rust|机器学习|工程|sql|开发|深度学习|神经网络/i,
+      /编程|程序|二分查找|算法|代码|前端|后端|python|javascript|rust|kotlin|协程|机器学习|工程|sql|开发|深度学习|神经网络/i,
       '从零重建',
       '一个能跑的最小例子',
       '先写下输入、预期输出和一个容易失败的边界。',
@@ -181,7 +207,7 @@ const Notebook = (() => {
       /.*/,
       '重建与验证',
       '一个能代表目标的小任务和可靠范例',
-      '不看范例先试一次，留下作品或过程，标出最不确定的一步。',
+      '对照范例做一遍，留下作品或过程，标出最不确定的一步。',
       '对照范例找到关键差距，解释后果，再独立修正那一步。',
       '更换材料，在同一标准下独立完成新任务，留下可核对的证据。',
       '能用可靠依据验证结果',
@@ -217,7 +243,13 @@ const Notebook = (() => {
     对照改稿: ['识别意图', '控制变量改稿', '换场景实测'],
     分段练习: ['定位断点', '局部纠正', '接回完整动作'],
   };
+  const followExample = '跟着示例做一步';
+  const requestsTest = (value) =>
+    /(?:^|[\s，。！、,!])(?:请|我想|想|希望)?(?:直接挑战|直接出题|直接考我|先考我|考考我|来一道题|只做一题|先测验|先做题|独立挑战|直接实战|先做再查)/.test(
+      value,
+    );
   const modes = [
+    followExample,
     '看示例，再自己做',
     '对照练习',
     '情境对话',
@@ -237,8 +269,7 @@ const Notebook = (() => {
     const route = routes.find((r) => r[1] === method) || routeFor(topic, goal);
     const [, approach, material, first, train, challenge, test] = route;
     const objective = goal || course?.goal || '独立完成一次与「' + topic + '」有关的真实任务';
-    const beginning = /入门|新手|零基础|没学过/.test(baseline);
-    const direct = /已经会|熟练|进阶|直接挑战/.test(baseline + ' ' + prefs);
+    const direct = [baseline, prefs, practice, learn].some(requestsTest);
     const output =
       practice ||
       (/口语|电话|谈判|口头/.test(prefs + ' ' + objective)
@@ -246,13 +277,7 @@ const Notebook = (() => {
         : /实验|实操/.test(prefs)
           ? '动手实验'
           : '');
-    const input =
-      learn ||
-      (/动画|可视化|图解/.test(prefs)
-        ? '分步演示'
-        : beginning
-          ? '看示例，再自己做'
-          : method || course?.method || approach);
+    const input = learn || method || course?.method || approach;
     const names = stageNames[approach] || ['先试一次', '针对练习', '独立应用'];
     const targets = course
       ? [course.steps[0].prompt, course.goal, course.advance]
@@ -267,25 +292,37 @@ const Notebook = (() => {
       learn: input,
       practice: output || ['先试一次', '对照练习', '独立挑战'][i],
     }));
-    if (!course) {
-      if (beginning) stages[0].task = '先挑一个看得懂的完整示例。' + first;
-      if (direct && !beginning) stages.splice(0, 1);
-      if (/只练一次|单次|只要今天|只做一题/.test(prefs)) stages.splice(0, stages.length - 1);
+    const intro = course?.steps[0].intro;
+    if (intro || (!course && !direct)) {
+      const start = {
+        id: uid(),
+        name: intro?.title || '看懂第一个例子',
+        task: intro?.concept || '先看' + material + '，弄清它要解决什么问题，再跟着示例做一步。',
+        check: '能对照示例完成其中一步，说清这样做的原因',
+        learn: learn || '先看完整示例',
+        practice: practice || followExample,
+      };
+      if (intro) stages[0] = start;
+      else stages.unshift(start);
+    } else if (!course && direct) {
+      stages[0].practice = practice || '独立挑战';
     }
+    if (!course && /只练一次|单次|只要今天|只做一题/.test(prefs)) stages.splice(1);
     return { goal: objective, method: method || course?.method || approach, stages, material };
   }
   function create(spec, course) {
     const { topic, baseline = '', prefs = '', week = '', cadence = '', minutes = 20 } = spec;
     const { goal, method, stages } = initialPlan(spec, course);
-    const plan = spec.stages?.length ? spec.stages.map((s) => ({ ...s, id: s.id || uid() })) : stages;
+    const route = spec.stages?.length ? spec.stages : course?.route;
+    const plan = route ? route.map((s) => ({ ...s, id: s.id || uid() })) : stages;
     const book = {
       version: 2,
       id: uid(),
       topic,
-      goal,
+      goal: spec.goal || course?.routeGoal || goal,
       baseline,
       prefs,
-      week,
+      week: week || course?.week || '',
       cadence,
       minutes,
       method,
@@ -364,7 +401,9 @@ const Notebook = (() => {
     if (JSON.stringify(before) === JSON.stringify(next)) return;
     verify({ ...book, ...next });
     const at = Date.now();
-    const changed = ['goal', 'method', 'prefs', 'baseline', 'week'].some((k) => next[k] !== before[k]);
+    const changed = ['goal', 'method', 'prefs', 'baseline', 'week'].some(
+      (k) => next[k] !== before[k],
+    );
     next.stages = next.stages.map((s) => {
       const old = stage(book, s.id);
       const revised =
@@ -389,7 +428,10 @@ const Notebook = (() => {
     const last = report.rows.at(-1);
     const kind = last.gap.length ? 'gap' : last.weak ? 'assisted' : last.s.checks ? 'self' : 'pass';
     const proof =
-      last.status + ' · ' + last.s.name + (last.gap.length ? '，待核对「' + last.gap[0] + '」' : '');
+      last.status +
+      ' · ' +
+      last.s.name +
+      (last.gap.length ? '，待核对「' + last.gap[0] + '」' : '');
     addEvidence(book, {
       kind,
       proof,
@@ -403,6 +445,50 @@ const Notebook = (() => {
   function latest(book, key = book.current) {
     return book.log.find((e) => e.stageId === key);
   }
+  function teachingNote(book, id) {
+    return book.materials
+      .filter(
+        (m) =>
+          m.stage === id &&
+          m.type === '讲解笔记' &&
+          str(m.note) &&
+          !m.archived &&
+          m.state !== '需更新',
+      )
+      .sort((a, b) => b.updated - a.updated)[0];
+  }
+  function outline(book) {
+    const active = book.stages.filter((s) => !s.archived);
+    const points = active.map((s) => {
+      const last = latest(book, s.id);
+      const note = teachingNote(book, s.id);
+      const requires = (s.requires || []).map((id) => {
+        const prior = stage(book, id);
+        return prior.name + (prior.archived ? '（已收起）' : '');
+      });
+      return {
+        id: s.id,
+        unit: s.unit,
+        name: s.name,
+        optional: !!s.optional,
+        requires,
+        status: last ? kinds[last.kind] : note ? '已讲解，未练习' : '暂无记录',
+        explained: !!note,
+        kind: last?.kind,
+        review: last?.review,
+      };
+    });
+    const required = points.filter((p) => !p.optional);
+    return {
+      required: required.length,
+      optional: points.length - required.length,
+      unrecorded: required.filter((p) => !p.kind && !p.explained).length,
+      explainedOnly: required.filter((p) => !p.kind && p.explained).length,
+      practiced: required.filter((p) => p.kind).length,
+      archived: book.stages.length - active.length,
+      points,
+    };
+  }
   function recommendation(book) {
     const item = stage(book),
       last = latest(book);
@@ -413,7 +499,13 @@ const Notebook = (() => {
       (s) => s.stageId === item.id && !s.completed && s.id >= (item.revisedAt || 0),
     );
     const fresh = last && (last.scheduledAt || last.at) >= (item.revisedAt || 0);
-    return { due, pending, item, last, instruction: fresh ? last.next : item.task };
+    const note = teachingNote(book, item.id);
+    const resumeNote =
+      note &&
+      note.updated >= (item.revisedAt || 0) &&
+      (!last || note.updated > (last.scheduledAt || last.at));
+    const instruction = resumeNote ? note.note : fresh ? last.next : item.task;
+    return { due, pending, item, last, instruction };
   }
   function migrate(sessions, active, report) {
     const books = [];
@@ -433,7 +525,7 @@ const Notebook = (() => {
     return books;
   }
 
-  function practice(book, opts = {}) {
+  function practice(book, opts = {}, examples = []) {
     const { item, last, instruction } = recommendation(book);
     const minutes = Number(opts.minutes || book.minutes),
       learn = opts.learn || item.learn,
@@ -443,21 +535,33 @@ const Notebook = (() => {
     const example =
       resources.find((m) => m.id === opts.material) || resources.find((m) => m.type !== '方法出处');
     const route = routes.find((r) => r[1] === book.method) || routeFor(book.topic, book.goal);
+    const guided = mode.startsWith(followExample);
+    const direct = requestsTest(mode) || requestsTest(learn);
+    const prepare = !direct && (guided || !last || last.kind === 'gap');
+    const demo =
+      prepare &&
+      !example &&
+      examples.find((c) => c.topic === book.topic && (!item.unit || c.route?.[0]?.id === item.id))
+        ?.steps[0].intro;
     const material = example
       ? [example.title, example.location, example.note].filter(Boolean).join(' · ')
-      : '请准备' + route[2] + '。';
+      : demo
+        ? demo.example.join('\n')
+        : '请准备' + route[2] + '。';
     const output =
       [
+        [/跟着示例/, '照着示例做其中一步，写下你做了什么，为什么这样做。'],
         [/对话|谈判|角色|访谈/, '模拟对方临时提出异议。先接话，再写下你的原话和对方需要确认的事。'],
         [/口头|口述|演讲/, '脱稿说一遍，写下最难讲清的原话。模拟听众追问，再解释一次。'],
         [/实验|实操|项目|重建/, '先写预期，再动手做。贴出作品片段、测试结果或观测记录，标出差异。'],
         [/对照|仿写/, '保留初稿，对照资料只改一处，写下修改前后与原因。'],
         [/独立|挑战|迁移/, '换条件，收起示例，独立完成。提交作品或推理，指出如何核验。'],
-      ].find(([re]) => re.test(mode))?.[1] || '用「' + mode + '」完成任务，写下实际表现或作品位置。';
-    const lead = /看|演示|示例|阅读|精读|分步|动画/.test(learn)
-      ? '按「' + learn + '」看一个同类例子，遮住后半段，先预测下一步并解释。'
+      ].find(([re]) => re.test(mode))?.[1] ||
+      '用「' + mode + '」完成任务，写下实际表现或作品位置。';
+    const lead = /看|演示|示例|阅读|精读|分步|动画|图解|视频|录屏|交互|模拟|Remotion/i.test(learn)
+      ? '跟着完整示例做一步，写下这一步的结果。'
       : '按「' + learn + '」先试最不确定的一步，留下初稿，说明哪里没把握。';
-    const paired = minutes >= 8 && !/独立挑战|直接实战/.test(mode);
+    const paired = minutes >= 8 && !guided && !direct;
     const before = paired ? Math.max(1, Math.round(minutes * 0.3)) : 0;
     const lines = [material, '要达到的目标：' + book.goal, '本次验收：' + item.check];
     const context = [book.baseline, book.prefs].filter(Boolean).join(' · ');
@@ -468,11 +572,12 @@ const Notebook = (() => {
         { text: '学习方式 · ' + learn + '　练习方式 · ' + mode + (context ? '　' + context : '') },
       ],
     };
-    return {
+    const course = {
       topic: book.topic,
       title: item.name,
       goal: task,
       local: true,
+      settings: { minutes, learn, practice: mode, material: example?.id },
       method: book.method,
       why:
         '按你选的「' +
@@ -481,13 +586,16 @@ const Notebook = (() => {
         mode +
         '」练习。' +
         (last ? '上次表现：' + last.proof : book.goal),
-      retry: '缩小任务，先单练最薄弱的一步，再独立验证：' + item.check,
-      advance:
-        '换一组材料，独立完成「' +
-        item.name +
-        '」。针对目标「' +
-        book.goal +
-        '」解释本次选择，并按同一标准核验。',
+      retry: guided
+        ? '换个更简单的例子，先弄清卡住的那一步，再跟着做一遍。'
+        : '缩小任务，先单练最薄弱的一步，再独立验证：' + item.check,
+      advance: guided
+        ? '换一个相似的例子，只遮住刚学过的那一步，自己试一试。'
+        : '换一组材料，独立完成「' +
+          item.name +
+          '」。针对目标「' +
+          book.goal +
+          '」解释本次选择，并按同一标准核验。',
       steps: [
         ...(paired
           ? [
@@ -496,27 +604,49 @@ const Notebook = (() => {
                 min: before,
                 board,
                 prompt: lead,
-                checks: ['留下可以核对的预测或初稿', '找出一处需要检验的判断'],
+                checks: ['留下这一步的结果或初稿', '找出一处需要检验的判断'],
                 hint: '只选择一个关键动作。',
                 reason: '保留这份初稿，稍后对照。',
               },
             ]
           : []),
         {
-          name: '实际表现',
+          name: guided ? '跟做一步' : '实际表现',
           min: minutes - before,
           board,
-          prompt: output,
-          checks: [item.check, '留下能核验的证据，且未借助提示'],
+          prompt: guided && mode !== followExample ? mode : output,
+          checks: guided ? [item.check] : [item.check, '留下能核验的证据，且未借助提示'],
           hint: '先看一个简单的相似例子，再回到新材料。',
           reason: '逐项核对自己的作品。需要他人确认时，可以在计划中补记实际反馈。',
         },
       ],
     };
+    if (prepare) {
+      if (!demo && !example) course.preparationOnly = true;
+      course.steps[0].intro = demo || {
+        title: example ? '先看一个完整示例' : '先找一个看得懂的例子',
+        concept: example
+          ? material
+          : (item.unit ? learn : '这节自练需要' + route[2] + '。') +
+            '没有配套讲解时，点“复制给 AI”，把要求贴到对话里，请教练从头讲一遍。',
+        example: [
+          '先看示例要解决什么问题，再看最后的结果。',
+          '从头读一遍，留意每一步用到了什么、为什么这样做。遇到生词，先看资料里的解释。',
+          '看懂后再跟着做一步。今天只看示例也可以。',
+        ],
+      };
+    }
+    return course;
   }
   function sources(book) {
     return book.materials
-      .filter((m) => !m.archived && m.state !== '需更新' && (!m.stage || m.stage === book.current))
+      .filter(
+        (m) =>
+          !m.archived &&
+          m.state !== '需更新' &&
+          m.type !== '讲解笔记' &&
+          (!m.stage || m.stage === book.current),
+      )
       .sort(
         (a, b) =>
           Number(b.stage === book.current) - Number(a.stage === book.current) ||
@@ -547,6 +677,31 @@ const Notebook = (() => {
         );
         ids.add(s.id);
       }
+      const byId = new Map(p.stages.map((s) => [s.id, s]));
+      const visiting = new Set(),
+        done = new Set();
+      function visit(s) {
+        if (done.has(s.id)) return;
+        check(!visiting.has(s.id), '前置知识不能循环依赖：' + s.name);
+        visiting.add(s.id);
+        if (s.unit !== undefined) check(str(s.unit), '模块名称');
+        if (s.optional !== undefined) check(typeof s.optional === 'boolean', '是否选学');
+        if (s.requires !== undefined) {
+          check(
+            Array.isArray(s.requires) && new Set(s.requires).size === s.requires.length,
+            '前置知识',
+          );
+          for (const id of s.requires) {
+            const prior = byId.get(id);
+            check(prior, '前置知识编号：' + s.name);
+            check(s.optional || !prior.optional, '必学内容依赖了选学内容：' + s.name);
+            visit(prior);
+          }
+        }
+        visiting.delete(s.id);
+        done.add(s.id);
+      }
+      p.stages.forEach(visit);
     }
     plan(book);
     for (const h of book.changes) {
@@ -593,7 +748,11 @@ const Notebook = (() => {
       );
       s.results.forEach((r, i) => {
         const step = c.steps[i];
-        check(Array.isArray(r.tries) && Array.isArray(r.picks) && Array.isArray(r.marks), '答题记录');
+        if (r.practicing !== undefined) check(typeof r.practicing === 'boolean', '讲解或练习状态');
+        check(
+          Array.isArray(r.tries) && Array.isArray(r.picks) && Array.isArray(r.marks),
+          '答题记录',
+        );
         if (step.order)
           check(
             (!r.shuffle || r.shuffle.every((n) => index(n, step.order))) &&
@@ -625,6 +784,7 @@ const Notebook = (() => {
     addEvidence,
     finish,
     latest,
+    outline,
     recommendation,
     migrate,
     practice,
@@ -632,6 +792,7 @@ const Notebook = (() => {
     validate,
     routes,
     routeFor,
+    requestsTest,
     kinds,
     modes,
   };

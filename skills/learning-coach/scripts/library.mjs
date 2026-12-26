@@ -225,6 +225,7 @@ async function main([command, id, input]) {
   if (command === 'list') return (await store.list()).map(info);
   if (command === 'materials-dir') return store.materialsDir();
   if (command === 'show') return store.get(id);
+  if (command === 'outline') return N.outline(await store.get(id));
   if (command === 'collect') return info(await store.collect(id, input));
   if (command === 'new' || command === 'import') {
     const json = await read(id);
@@ -240,7 +241,7 @@ async function main([command, id, input]) {
     return info(await store.save(update(b, command, await read(input))));
   }
   throw Error(
-    'list | materials-dir | show ID | new FILE | import FILE | revise/record/material/lesson/collect ID FILE | serve',
+    'list | materials-dir | show/outline ID | new FILE | import FILE | revise/record/material/lesson/collect ID FILE | serve',
   );
 }
 if (isMain(import.meta)) {

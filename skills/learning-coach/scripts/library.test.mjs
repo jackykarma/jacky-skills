@@ -4,6 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { library, update, serve } from './library.mjs';
 import { render } from './build.mjs';
 import N from '../assets/notebook.js';
@@ -13,7 +15,158 @@ async function temporary(t) {
   t.after(() => rm(dir, { recursive: true, force: true }));
   return library(dir);
 }
-const example = () => N.create({ topic: '英语', goal: '和客户打电话', prefs: '只练一次', minutes: 7 });
+const example = () =>
+  N.create({ topic: '英语', goal: '和客户打电话', prefs: '只练一次', minutes: 7 });
+const searchPlan = async () =>
+  JSON.parse(await readFile(new URL('../assets/search-plan.json', import.meta.url), 'utf8'));
+test('route separates planned material, explanation and actual work, retaining progress by point', async (t) => {
+  const store = await temporary(t);
+  const plan = await searchPlan();
+  const book = N.create(plan);
+  N.resource(book, plan.materials[0]);
+  const outline = N.outline(book);
+  assert.equal(outline.required, 6);
+  assert.equal(outline.optional, 1);
+  assert.equal(outline.unrecorded, 6);
+  assert.deepEqual(outline.points[1].requires, ['排序和位置编号']);
+  const note = { type: '讲解笔记', stage: 'order', title: '书架', note: '接着讲页数和位置的区别' };
+  update(book, 'material', note);
+  assert.equal(N.outline(book).explainedOnly, 1);
+  assert.equal(N.recommendation(book).instruction, note.note);
+  assert.equal(N.recommendation(book).due.length, 0);
+  assert.equal(N.sources(book).length, 1);
+  update(book, 'record', { kind: 'assisted', proof: '能跟着编号', next: '换一组数字' });
+  update(book, 'revise', { current: 'halve', week: '看中点' });
+  assert.equal(N.recommendation(book).instruction, plan.stages[1].task);
+  const saved = await store.save(book);
+  const summary = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [fileURLToPath(new URL('./library.mjs', import.meta.url)), 'outline', saved.id],
+      { encoding: 'utf8', env: { ...process.env, LEARNING_COACH_HOME: store.root } },
+    ),
+  );
+  assert.equal(summary.practiced, 1);
+  assert.equal(summary.explainedOnly, 0);
+  assert.equal(summary.unrecorded, 5);
+  assert.equal(summary.points[0].kind, 'assisted');
+});
+test('route detects missing prerequisites, cycles and mandatory dependencies on electives', async () => {
+  const plan = await searchPlan();
+  for (const [id, err] of [
+    ['typo', /前置知识编号/],
+    ['bounds', /循环依赖/],
+    ['cost', /选学/],
+  ]) {
+    const broken = structuredClone(plan);
+    broken.stages[0].requires = [id];
+    assert.throws(() => N.create(broken), err);
+  }
+});
+test('intro diagrams are validated separately and reusable in the offline build', async (t) => {
+  const store = await temporary(t);
+  const c = N.practice(example());
+  const intro = c.steps[0].intro;
+  intro.board = { title: '对照', bars: [1], target: 3 };
+  assert.throws(() => N.validate(c), /intro.board.bars/);
+  delete intro.board;
+  intro.links = [['说明', 'javascript:alert(1)']];
+  assert.throws(() => N.validate(c), /intro.links/);
+  delete intro.links;
+  intro.scene = 'waiting';
+  const input = join(store.root, 'intro.json');
+  await writeFile(input, JSON.stringify(c));
+  const html = await render(input);
+  assert.match(html, /function renderWaiting/);
+  assert.doesNotMatch(html, /<script src=/);
+});
+test('moving the click changes how long it queues, while both images still arrive at 3 s', async () => {
+  const source = await readFile(new URL('../assets/waiting.js', import.meta.url), 'utf8');
+  const state = runInNewContext(source + '\nwaitingState');
+  for (const click of [500, 2000, 3000, 3500]) {
+    const before = state(click - 1, click);
+    assert.ok(before.runs.every((run) => !run.queued && !run.liked));
+    const atClick = state(click, click);
+    assert.equal(atClick.runs[0].queued, click < 3000);
+    assert.equal(atClick.runs[0].liked, click >= 3000);
+    assert.equal(atClick.runs[1].liked, true);
+    assert.equal(atClick.runs[1].blocked, false);
+    assert.equal(state(2999, click).loaded, false);
+    assert.equal(state(3000, click).loaded, true);
+    const after = state(4000, click);
+    assert.equal(after.delay, Math.max(0, 3000 - click));
+    assert.ok(after.runs.every((run) => run.liked && !run.queued && !run.blocked));
+    assert.ok(
+      after.caption.includes(after.delay ? '晚了 ' + after.delay / 1000 + ' 秒' : '同时生效'),
+    );
+  }
+});
+test('new topics start with a worked example even for a short session, unless a test is requested', () => {
+  for (const spec of [
+    {},
+    { baseline: '我连概念都不知道', prefs: '不要直接出题' },
+    { baseline: '零基础', prefs: '只练一次' },
+  ]) {
+    const book = N.create({ topic: '算法', minutes: 3, ...spec });
+    const stage = N.stage(book);
+    assert.match(stage.learn, /完整示例/);
+    const course = N.validate(N.practice(book));
+    assert.equal(course.steps.length, 1);
+    assert.ok(course.steps[0].intro);
+    assert.match(course.steps[0].prompt, /示例做其中一步/);
+    assert.doesNotMatch(course.steps[0].checks.join(''), /未借助提示/);
+    assert.equal(N.practice(book, { practice: '独立挑战' }).steps[0].intro, undefined);
+  }
+  const direct = N.create({ topic: '算法', prefs: '今天只有五分钟，请直接出题' });
+  assert.equal(N.practice(direct).steps[0].intro, undefined);
+});
+
+test('demo and documented lessons explain the first concept before practice', async () => {
+  const read = (file) => readFile(new URL('../' + file, import.meta.url), 'utf8');
+  const demos = runInNewContext((await read('assets/lessons.js')) + '\nlessons');
+  const sample = JSON.parse(
+    (await read('references/lesson.md')).split('```json')[1].split('```')[0],
+  );
+  for (const c of [...demos, sample]) {
+    const { intro } = N.validate(c).steps[0];
+    assert.ok(intro.example.length >= 2, c.topic);
+    const book = N.create({ topic: c.topic }, c);
+    assert.equal(N.stage(book).task, c.route ? c.route[0].task : intro.concept);
+    const local = N.practice(book, {}, [c]);
+    assert.equal(local.steps[0].intro.title, intro.title);
+    assert.ok(local.steps[0].board.lines.includes(intro.example.join('\n')));
+  }
+});
+
+test('study notes and revisiting an intro preserve drafts without recording an attempt', async (t) => {
+  const store = await temporary(t);
+  const book = example();
+  update(book, 'material', { title: '改约示范', type: '笔记', note: '下次接着讲如何确认时区。' });
+  const lesson = N.practice(book);
+  const step = lesson.steps[0];
+  assert.match(step.intro.concept, /确认时区/);
+  update(book, 'lesson', lesson);
+  const result = book.sessions[0].results[0];
+  result.draft = 'London time';
+  result.practicing = false;
+  const restored = await store.get((await store.save(book)).id);
+  assert.deepEqual(restored.sessions[0].results[0], result);
+  assert.deepEqual(restored.log, []);
+  assert.equal(N.recommendation(restored).due.length, 0);
+  for (const invalid of [
+    null,
+    { ...step.intro, title: ' ' },
+    { ...step.intro, concept: '' },
+    { ...step.intro, example: [] },
+    { ...step.intro, example: ['a', 2] },
+  ]) {
+    assert.throws(() => N.validate({ ...lesson, steps: [{ ...step, intro: invalid }] }), /intro/);
+  }
+  const legacy = structuredClone(lesson);
+  delete legacy.steps[0].intro;
+  N.verify(update(example(), 'lesson', legacy));
+});
+
 test('linked skill locates the checkout lab and builds lessons there from another directory', async (t) => {
   const { root } = await temporary(t);
   const skill = join(root, 'checkout', 'skills', 'learning-coach');
@@ -111,7 +264,12 @@ test('short and longer drills, reschedule, assisted final task and topic migrati
 });
 test('a new goal or stage task supersedes a stale next exercise without losing the original', () => {
   const b = N.create({ topic: '代码评审', baseline: '熟练', minutes: 25 });
-  update(b, 'record', { at: Date.now() - 2000, kind: 'gap', proof: '漏了边界输入', next: '运行用例' });
+  update(b, 'record', {
+    at: Date.now() - 2000,
+    kind: 'gap',
+    proof: '漏了边界输入',
+    next: '运行用例',
+  });
   update(b, 'revise', {
     minutes: 10,
     prefs: '通勤不能写代码',

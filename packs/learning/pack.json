@@ -2,7 +2,7 @@
   "name": "learning",
   "displayName": "学习成长技能包",
   "version": "0.2.0",
-  "description": "按学习目标管理计划、资料与进度，根据可用时间和实际表现选择练法，制作交互课件并安排复测。",
+  "description": "按目标规划学习路线，逐点记录学习进度。根据难点选择直观的演示方式，结合实际表现安排练习和复测。",
   "dependencies": [
     "core"
   ],

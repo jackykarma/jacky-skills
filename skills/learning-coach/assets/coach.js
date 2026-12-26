@@ -29,7 +29,7 @@ const icon = (n) =>
   '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="' + paths[n] + '"/></svg>';
 let data,
   saved = true;
-let session, course, step, record, timer, frame, noticeTimer;
+let session, course, step, record, timer, frame, noticeTimer, board, teaching;
 const dialog = $('#sheet');
 function toast(msg) {
   $('#status').textContent = msg;
@@ -143,17 +143,77 @@ function render() {
     '<button id="restart" class="link">' +
     icon('reset') +
     '从头再练</button></footer>';
-  document.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => go(Number(b.dataset.step))));
+  document
+    .querySelectorAll('[data-step]')
+    .forEach((b) => (b.onclick = () => go(Number(b.dataset.step))));
   $('#restart').onclick = () => start(course, true, session.stageId);
   if (!step) {
     summary();
     reviewActions();
     return;
   }
+  if (step.intro && !record.practicing) return renderIntro();
   $('#work').innerHTML =
     '<section id="board"></section><section id="task" aria-label="作答区"></section>';
   renderBoard();
   renderTask();
+}
+function renderIntro() {
+  const { title, concept, example, history, links = [], scene, board: demo } = step.intro;
+  const route = [...new Set(data.stages.filter((s) => !s.archived && s.unit).map((s) => s.unit))];
+  const hasNote = () => data.materials.some((m) => m.id === record.noteId && !m.archived);
+  $('#work').innerHTML = `
+    <section class="lesson-intro" aria-labelledby="concept">
+      ${route.length ? '<button class="route-line link" id="road">' + icon('book') + safe(route.join(' → ')) + '</button>' : ''}
+      <h2 id="concept">${safe(title)}</h2>
+      ${history ? '<p>' + safe(history) + '</p>' : ''}
+      ${scene === 'waiting' ? '<div id="waiting"></div>' : demo ? '<div id="board"></div>' : ''}
+      <p>${safe(concept)}</p>
+      <ol>${example.map((line) => '<li>' + safe(line) + '</li>').join('')}</ol>
+      ${
+        links.length
+          ? '<div class="sources">' +
+            links
+              .map(
+                ([name, url]) =>
+                  '<a href="' +
+                  safe(url) +
+                  '" target="_blank" rel="noopener noreferrer">' +
+                  safe(name) +
+                  ' ↗</a>',
+              )
+              .join('') +
+            '</div>'
+          : ''
+      }
+      <div class="actions">
+        ${course.local ? '<button id="ask" class="link">复制给 AI</button>' : ''}
+        ${course.preparationOnly ? '' : '<button id="bookmark" class="link">' + (hasNote() ? '已记入学习进度' : '记下学到这里') + '</button>'}
+        <button class="primary" id="practice">${record.practicing === false ? '回到练习' : '试一试'}${icon('arrow')}</button>
+      </div>
+    </section>`;
+  if ($('#waiting')) renderWaiting();
+  else if (demo) renderBoard(demo);
+  if ($('#road')) $('#road').onclick = () => dashboard();
+  if ($('#bookmark'))
+    $('#bookmark').onclick = () => {
+      if (!hasNote()) {
+        record.noteId = Notebook.resource(data, {
+          title,
+          stage: session.stageId,
+          type: '讲解笔记',
+          state: '已读',
+          note: '看过「' + title + '」。' + concept,
+        }).id;
+        save();
+      }
+      $('#bookmark').textContent = '已记入学习进度';
+    };
+  if ($('#ask')) $('#ask').onclick = () => sendPlan({ ...course.settings, task: course.goal });
+  $('#practice').onclick = () => {
+    record.practicing = true;
+    go(session.pos);
+  };
 }
 function go(i) {
   session.pos = i;
@@ -167,10 +227,11 @@ function go(i) {
   window.scrollTo(0, 0);
 }
 function unlocked() {
-  return record.preview || record.tries.length || record.done;
+  return teaching || record.preview || record.tries.length || record.done;
 }
-function renderBoard() {
-  const b = step.board;
+function renderBoard(demo) {
+  teaching = !!demo;
+  const b = (board = demo || step.board);
   frame = 0;
   if (b.flight) return flight();
   const controls = b.frames.length > 1;
@@ -282,11 +343,12 @@ function addVoice(board) {
 }
 function advance() {
   show(frame + 1);
-  if (frame >= step.board.frames.length - 1) stop();
+  if (frame >= board.frames.length - 1) stop();
 }
 function stop() {
   clearInterval(timer);
   timer = null;
+  if ($('#waitPlay')) $('#waitPlay').textContent = '播放';
   if (speaking) {
     speaking = null;
     window.speechSynthesis.cancel();
@@ -296,14 +358,14 @@ function stop() {
 }
 function playLabel() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const again = frame === (step.board.flight ? 100 : step.board.frames.length - 1);
+  const again = frame === (board.flight ? 100 : board.frames.length - 1);
   const title = timer ? '暂停' : again ? '重播' : reduced ? '单步演示' : '播放演示';
   $('#play').innerHTML = icon(timer ? 'pause' : again ? 'reset' : 'play');
   $('#play').title = title;
   $('#play').setAttribute('aria-label', title);
 }
 function show(j) {
-  const b = step.board;
+  const b = board;
   if (b.flight) return drawFlight(j);
   frame = Math.max(0, Math.min(b.frames.length - 1, j));
   if (frame && !unlocked()) {
@@ -332,11 +394,13 @@ function show(j) {
     $('#next').disabled = frame === b.frames.length - 1;
     $('#scrub').value = frame;
     $('#count').textContent = frame + 1 + ' / ' + b.frames.length;
-    $('#warning').textContent = record.preview
-      ? '已先看演示，本题记为辅助练习。'
-      : unlocked()
-        ? '可拖动进度条回看每一步。'
-        : '先作答再播放。提前看演示会记录为使用提示。';
+    $('#warning').textContent = teaching
+      ? '拖动进度条，看看每一步发生了什么。'
+      : record.preview
+        ? '已先看演示，本题记为辅助练习。'
+        : unlocked()
+          ? '可拖动进度条回看每一步。'
+          : '先作答再播放。提前看演示会记录为使用提示。';
     playLabel();
   }
 }
@@ -345,7 +409,7 @@ function flight() {
   $('#board').innerHTML =
     '<div class="board-title">' +
     icon('graph') +
-    safe(step.board.title) +
+    safe(board.title) +
     '</div>' +
     '<div class="canvas experiment"><svg viewBox="0 0 490 354" role="img" aria-label="橙球自由落体，蓝球从同一高度水平飞出">' +
     '<path d="M15 334H477" stroke="#677da3" stroke-width="2"/><path id="cliff" fill="#cbd8ef" stroke="#99abd0"/>' +
@@ -361,13 +425,16 @@ function flight() {
     '<input aria-label="飞行进度" type="range" id="scrub" value="0" min="0" max="100"><button class="plain" aria-label="前进" id="next">' +
     icon('next') +
     '</button><span id="count"></span></div><small id="warning"></small>';
-  if (record.params) {
+  if (board.height) $('#height').value = board.height;
+  if (!teaching && record.params) {
     $('#height').value = record.params.h;
     $('#velocity').value = record.params.v;
   }
   $('#height').onchange = $('#velocity').oninput = () => {
-    record.params = { h: $('#height').value, v: $('#velocity').value };
-    save();
+    if (!teaching) {
+      record.params = { h: $('#height').value, v: $('#velocity').value };
+      save();
+    }
     stop();
     show(0);
   };
@@ -429,11 +496,13 @@ function drawFlight(j) {
     ? 'A、B 离地均为 ' + height.toFixed(2) + ' m。B 水平移动 ' + distance.toFixed(2) + ' m。'
     : '橙球 A 直接松手，蓝球 B 水平抛出。无空气阻力，重力加速度取 10 m/s²。';
   $('#warning').textContent =
-    (record.preview
-      ? '已先看实验，本题记为辅助练习。'
-      : unlocked()
-        ? '改动初速后重播，比较落地时间。'
-        : '先预测再播放，提前播放会记为使用提示。') + ' 播放速度 0.5×';
+    (teaching
+      ? '拖动进度条，观察两球的高度。'
+      : record.preview
+        ? '已先看实验，本题记为辅助练习。'
+        : unlocked()
+          ? '改动初速后重播，比较落地时间。'
+          : '先预测再播放，提前播放会记为使用提示。') + ' 播放速度 0.5×';
   playLabel();
 }
 function selectMarkup() {
@@ -542,6 +611,7 @@ function renderTask() {
     '<div class="meta">' +
     icon('target') +
     safe(step.name) +
+    (step.intro ? '<button id="revisit" class="link">回看讲解</button>' : '') +
     '<span>' +
     step.min +
     ' 分钟</span></div><h2 id="question" tabindex="-1">' +
@@ -562,6 +632,11 @@ function renderTask() {
     label +
     icon('arrow') +
     '</button></div>';
+  if ($('#revisit'))
+    $('#revisit').onclick = () => {
+      record.practicing = false;
+      go(session.pos);
+    };
   document.querySelectorAll('[data-choice]').forEach(
     (btn) =>
       (btn.onclick = () => {
@@ -634,7 +709,9 @@ function submit() {
     else record.tries.push(record.draft);
   } else {
     record.tries.push(step.options ? record.choice : record.picks.slice());
-    record.done = step.options ? record.choice === step.answer : record.picks.every((v, k) => v === k);
+    record.done = step.options
+      ? record.choice === step.answer
+      : record.picks.every((v, k) => v === k);
     if (!record.done) {
       delete record.choice;
       record.picks = [];
@@ -685,7 +762,9 @@ function report(item) {
           : assisted
             ? '辅助通过'
             : '独立首答正确';
-    const details = [...help, r.tries.length > 1 ? '尝试 ' + r.tries.length + ' 次' : ''].filter(Boolean);
+    const details = [...help, r.tries.length > 1 ? '尝试 ' + r.tries.length + ' 次' : ''].filter(
+      Boolean,
+    );
     return {
       s,
       response,
@@ -718,11 +797,14 @@ function report(item) {
     ].join('\n'),
   );
   const text = [
-    '学习复盘 · ' + item.course.topic + ' · ' + new Date(item.completed || item.id).toLocaleDateString(),
+    '学习复盘 · ' +
+      item.course.topic +
+      ' · ' +
+      new Date(item.completed || item.id).toLocaleDateString(),
     item.course.goal,
     ...lines,
     '下次建议：' + plan,
-    '请用 learning-coach 检查我的首答和自评，先用一道新题复测薄弱点。',
+    '请用 learning-coach 检查我的首答和自评。概念没弄懂的地方先讲解示范，等我愿意试时再复测。',
   ].join('\n\n');
   return { rows, plan, text };
 }
@@ -764,7 +846,7 @@ function summary() {
       .join('') +
     '</div><div class="plan"><h2>下一次练什么</h2><p>' +
     safe(plan) +
-    '</p><p class="fine">把复盘贴回对话，请 AI 对照首答检查自评，再给你一道新题。</p>' +
+    '</p><p class="fine">把复盘贴回对话，请 AI 检查自评，讲讲没弄懂的地方。</p>' +
     '<div class="actions"><button id="copy" class="primary">' +
     icon('copy') +
     '复制复盘</button><button class="light" id="download">' +

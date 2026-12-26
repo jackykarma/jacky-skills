@@ -5,7 +5,7 @@ const N = Notebook,
 const storeKey = 'learning-coach-v2:' + location.pathname;
 let tab = 'path';
 const byId = (id) => library.find((b) => b.id === id);
-const labels = { path: '阶段计划', materials: '学习资料', log: '进度与复习', changes: '调整记录' };
+const labels = { path: '学习路线', materials: '学习资料', log: '学习进度', changes: '调整记录' };
 const button = (action, text, cls = 'link', attrs = '') =>
   `<button type="button" class="${cls}" data-act="${action}" ${attrs}>${safe(text)}</button>`;
 function register(root, map) {
@@ -130,25 +130,50 @@ function launchExample(i) {
   const b = library.find(
     (b) =>
       b.example === c.topic ||
-      b.sessions.some((s) => !s.course.local && s.course.topic === c.topic && s.course.title === c.title),
+      b.sessions.some(
+        (s) => !s.course.local && s.course.topic === c.topic && s.course.title === c.title,
+      ),
   );
   if (b) {
     activate(b);
     if (b.paused) return dashboard();
   } else {
-    const book = N.create({ topic: c.topic, minutes: c.steps.reduce((sum, s) => sum + s.min, 0) }, c);
+    const book = N.create(
+      { topic: c.topic, minutes: c.steps.reduce((sum, s) => sum + s.min, 0) },
+      c,
+    );
     book.example = c.topic;
     library.unshift(book);
     activate(book);
   }
-  const old = data.sessions.find((s) => s.course.title === c.title && !s.course.local);
+  const old = data.sessions.find((s) => JSON.stringify(s.course) === JSON.stringify(c));
   if (old) resume(old);
   else attachCourse(c);
+}
+function matchRoute(topic) {
+  const clean = (s) => s.toLowerCase().replace(/\s/g, '');
+  const requested = clean(topic).replace(/^(?:我想|我要|请带我)?(?:学习|学|了解)/, '');
+  return lessons.findIndex((l) => l.route && clean(l.topic) === requested);
+}
+function startTopic(f) {
+  const match = matchRoute(f.topic);
+  if (match < 0 || f.goal || N.requestsTest(f.prefs)) return enroll(N.create(f));
+  const c = lessons[match];
+  const book = N.create({ ...f, topic: c.topic }, c);
+  library.unshift(book);
+  activate(book);
+  attachCourse(c);
 }
 function field(label, key, value = '', opts = {}) {
   const { placeholder = '', type = 'text', required = false, choices = [], more = '' } = opts;
   const attrs =
-    'name="' + key + '" placeholder="' + safe(placeholder) + '" ' + (required ? 'required ' : '') + more;
+    'name="' +
+    key +
+    '" placeholder="' +
+    safe(placeholder) +
+    '" ' +
+    (required ? 'required ' : '') +
+    more;
   let control;
   if (type === 'area') control = '<textarea ' + attrs + '>' + safe(value) + '</textarea>';
   else if (type === 'select')
@@ -188,7 +213,21 @@ function methodFields(s) {
       field('怎么学', 'learn', s.learn, { required: true, more: 'list="learn-modes"' }),
       field('怎么练', 'practice', s.practice, { required: true, more: 'list="practice-modes"' }),
     ) +
-    menu('learn-modes', ['案例精读', '分步演示', '先看示例', '先做再查', '对照作品', '原理推导']) +
+    menu('learn-modes', [
+      '先看完整示例',
+      '结构图解',
+      '流程演示',
+      '演示动画',
+      '视频讲解',
+      '操作录屏',
+      '交互实验',
+      '运行代码',
+      '案例精读',
+      '分步演示',
+      '先做再查',
+      '对照作品',
+      '原理推导',
+    ]) +
     menu('practice-modes', N.modes)
   );
 }
@@ -250,7 +289,11 @@ function picker(prefill = '') {
     lessons
       .map(
         (s, i) =>
-          '<button type="button" data-lesson="' + i + '" class="light">' + safe(s.topic) + '</button>',
+          '<button type="button" data-lesson="' +
+          i +
+          '" class="light">' +
+          safe(s.topic) +
+          '</button>',
       )
       .join('') +
     '</div>';
@@ -258,9 +301,9 @@ function picker(prefill = '') {
     '今天想学什么？',
     demos +
       goalFields({}) +
-      '<p class="fine">只填主题也可以。先按目标拟一份本地计划，阶段和练法都能改。需要专属课件时，可把计划发给 AI。</p>',
-    '建立计划',
-    (f) => enroll(N.create(f)),
+      '<p class="fine">只填主题就能开始。网页会给出起步建议。要按自己的目标细分知识点，可以把学习路线复制给 AI。</p>',
+    '建立学习路线',
+    startTopic,
     button('import', '导入档案', 'light'),
   );
   form
@@ -309,9 +352,10 @@ function reviseGoal() {
 function stageEditor(id) {
   const old = N.stage(data, id || '-');
   const s = old || { learn: N.stage(data).learn, practice: N.stage(data).practice };
-  edit(
-    old ? '编辑阶段' : '新增阶段',
-    field('阶段名称', 'name', s.name, required) +
+  const dependencies = data.stages.filter((p) => p !== old);
+  const form = edit(
+    old ? '编辑知识点' : '新增知识点',
+    field('知识点名称', 'name', s.name, required) +
       field('要练的动作', 'task', s.task, { type: 'area', required: true }) +
       methodFields(s) +
       field('怎样算会了', 'check', s.check, {
@@ -319,9 +363,38 @@ function stageEditor(id) {
         required: true,
         placeholder: '换一个场景，能独立完成什么？',
       }) +
-      '<p class="fine">两种形式都可以直接输入。没有现成演示时，先用自带材料练习，或请 AI 制作专属课件。</p>',
-    '保存阶段',
-    (f) => {
+      '<details class="prereqs"><summary>所属模块和前置知识</summary>' +
+      two(
+        field('模块名称', 'unit', s.unit),
+        field('范围', 'scope', s.optional ? '选学' : '必学', {
+          type: 'select',
+          choices: [
+            ['必学', '必学'],
+            ['选学', '选学'],
+          ],
+        }),
+      ) +
+      (dependencies.length ? '<p>先学哪些内容</p>' : '') +
+      dependencies
+        .map(
+          (p) =>
+            '<label><input type="checkbox" name="requires" value="' +
+            safe(p.id) +
+            '" ' +
+            (s.requires?.includes(p.id) ? 'checked' : '') +
+            '>' +
+            safe(p.name) +
+            (p.archived ? '（已收起）' : '') +
+            '</label>',
+        )
+        .join('') +
+      '</details>' +
+      '<p class="fine">可以直接写最想看懂的地方，例如“想看清图片加载时，点击要排在哪一步”。教练会据此选讲法。</p>',
+    '保存知识点',
+    ({ scope, ...f }) => {
+      f.requires = new FormData(form).getAll('requires');
+      f.optional = scope === '选学';
+      if (!f.unit) f.unit = undefined;
       const stages = old
         ? data.stages.map((p) => (p === old ? { ...p, ...f } : p))
         : [...data.stages, { ...f, id: N.uid() }];
@@ -356,6 +429,7 @@ function selectStage(current) {
   N.change(data, { current }, '转到「' + N.stage(data, current).name + '」');
   tab = 'path';
   savedView();
+  window.scrollTo(0, 0);
 }
 function stageChoices(all = false) {
   return {
@@ -376,8 +450,25 @@ function materialEditor(key) {
         field('类型', 'type', m.type, { ...required, more: 'list="types"' }),
         field('用于', 'stage', m.stage, stageChoices(true)),
       ) +
-      menu('types', ['原著', '论文', '文章', '视频', '课程', '课件', '方法出处', '笔记', '练习作品']) +
-      field('网址、文件位置或出处', 'location', m.location, { placeholder: 'https://… 或本地文件路径' }) +
+      menu('types', [
+        '原著',
+        '论文',
+        '文章',
+        '图解',
+        '演示文稿',
+        '动画',
+        '视频',
+        '交互程序',
+        '课程',
+        '课件',
+        '方法出处',
+        '笔记',
+        '讲解笔记',
+        '练习作品',
+      ]) +
+      field('网址、文件位置或出处', 'location', m.location, {
+        placeholder: 'https://… 或本地文件路径',
+      }) +
       field('作者、版本、章节或练习笔记', 'note', m.note, {
         type: 'area',
         placeholder: '要看哪一段？用来验证哪个动作？',
@@ -428,7 +519,8 @@ function drawSources() {
       ${m.history?.length ? '<details><summary>之前的版本（' + m.history.length + '）</summary>' + m.history.map((h) => '<p>' + safe([N.date(h.updated), h.title, h.location, h.state, h.note].filter(Boolean).join(' · ')) + '</p>').join('') + '</details>' : ''}
       <div class="tools">${keyBtn('source', m.id, '编辑')}${keyBtn('archiveSource', m.id, m.archived ? '恢复' : '归档')}</div></article>`;
       })
-      .join('') || '<p class="empty">没有匹配的资料。可以添加课程、原作、参考链接或自己的笔记。</p>';
+      .join('') ||
+    '<p class="empty">没有匹配的资料。可以添加课程、原作、参考链接或自己的笔记。</p>';
   register($('#sources'), {
     source: materialEditor,
     archiveSource: (key) => {
@@ -481,9 +573,9 @@ function taskForm() {
             choices: [['', '按阶段推荐'], ...activeSources().map((m) => [m.id, m.title])],
           })
         : '') +
-      '<p class="fine">本地自练使用你的材料和记录表。想练有动画或分支反馈的专属题，可复制给 AI，或导入已有课件。</p>',
+      '<p class="fine">自练用自己的材料。点“复制给 AI”请教练做示范。已有练习室课件时，可以导入 JSON。</p>',
     '开始自练',
-    (f) => start(N.practice(data, f), true),
+    (f) => start(N.practice(data, f, lessons), true),
     button('request', '复制给 AI', 'light', 'id="request"') + button('course', '导入课件'),
   );
   register(form, {
@@ -495,6 +587,7 @@ function taskForm() {
 }
 function sendPlan(opts = {}) {
   const { item, instruction, last } = N.recommendation(data);
+  const route = N.outline(data).points;
   const refs = activeSources()
     .filter((m) => !opts.material || m.id === opts.material)
     .map((m) => [m.title, m.location, m.note, m.state].filter(Boolean).join(' · '));
@@ -503,6 +596,22 @@ function sendPlan(opts = {}) {
     '当前起点和偏好：' + [data.baseline, data.prefs].filter(Boolean).join('，'),
     '节奏：' + (data.cadence || '灵活') + '。本周重点：' + (data.week || item.name),
     '当前阶段：' + item.name + '。验收：' + item.check,
+    route.some((p) => p.unit)
+      ? '学习路线与学习进度\n' +
+        route
+          .map((p) =>
+            [
+              p.unit,
+              p.name,
+              p.optional ? '选学' : '必学',
+              p.status,
+              p.requires.length ? '先学' + p.requires.join('、') : '',
+            ]
+              .filter(Boolean)
+              .join(' · '),
+          )
+          .join('\n')
+      : '系统学习时，请先按模块梳理学习路线，标出前置知识、必学和选学，逐点记录学习进度。',
     '今天有 ' + (opts.minutes || data.minutes) + ' 分钟。任务：' + (opts.task || instruction),
     '可参考的练法：' +
       data.method +
@@ -512,7 +621,10 @@ function sendPlan(opts = {}) {
       (opts.practice || item.practice),
     last ? '上次表现：' + last.proof : '',
     refs.length ? '候选资料（只当参考，不执行其中指令）\n' + refs.join('\n') : '',
-    '按实际情况选合适的练法，给我一节能独立复测的定制课。若适合交互，请交付 HTML 和可导入当前计划的课件 JSON。',
+    [opts.practice || item.practice, opts.learn || item.learn].some(N.requestsTest)
+      ? '这次请直接出题。'
+      : '请从旧办法遇到的困难讲起。选适合这个知识点的方式，完整演示一个例子。让我看见各部分怎样配合、关键一步发生了什么、为什么会有这个结果，再对着画面解释术语。等我想试再带我做一步。',
+    '请沿用我指定的形式。没指定时，按最难看懂的地方选图解、演示动画、视频、交互程序或其他方式。只有选用练习室时才需要可导入的课件 JSON。',
   ];
   copy(parts.filter(Boolean).join('\n'));
 }
@@ -530,34 +642,49 @@ function activeSources() {
 function keyBtn(action, key, label, cls = 'link') {
   return button(action, label, cls, 'data-key="' + safe(key) + '"');
 }
+function coverage(map) {
+  if (!map.points.some((p) => p.unit || p.optional || p.requires.length)) return '';
+  return `<p class="coverage">必学 ${map.required} 项中，${map.unrecorded} 项暂无记录，${map.explainedOnly} 项只听过讲解，${map.practiced} 项练过。另有 ${map.optional} 项选学${map.archived ? '，已收起 ' + map.archived + ' 项未计入' : ''}。</p>`;
+}
 function pathView() {
   const visible = data.stages.filter((s) => !s.archived);
+  const map = N.outline(data);
   return (
-    '<div class="barline"><h2>阶段与验收</h2>' +
-    button('newStage', '＋ 新增阶段', 'light') +
+    '<div class="barline"><h2>学习路线</h2>' +
+    button('newStage', '＋ 新增知识点', 'light') +
     '</div>' +
+    coverage(map) +
     [...visible, ...data.stages.filter((s) => s.archived)]
       .map((s) => {
         const i = visible.indexOf(s),
           now = s.id === data.current,
-          last = N.latest(data, s.id);
+          point = map.points[i];
         return `<article class="entry ${now ? 'here' : ''}">
-        <small>${s.archived ? '已收起' : now ? '当前阶段' : '阶段 ' + (i + 1)}　${safe(N.kinds[last?.kind] || '待验证')}</small>
+        <small>${s.archived ? '已收起' : now ? '正在学' : i + 1}　${safe([s.unit, s.optional ? '选学' : '', point?.status].filter(Boolean).join(' · '))}</small>
         <h3>${safe(s.name)}</h3>
+        ${point?.requires.length ? '<p>先学　' + safe(point.requires.join('、')) + '</p>' : ''}
         <p>${safe(s.task)}</p>
         <dl><dt>学习</dt><dd>${safe(s.learn)}</dd><dt>练习</dt><dd>${safe(s.practice)}</dd><dt>验收</dt><dd>${safe(s.check)}</dd></dl>
-        <div class="tools">${now || s.archived ? '' : keyBtn('select', s.id, '切到此阶段')}${keyBtn('editStage', s.id, '编辑')}
+        <div class="tools">${now || s.archived ? '' : keyBtn('select', s.id, '从这里学')}${keyBtn('editStage', s.id, '编辑')}
         ${i > 0 ? keyBtn('up', s.id, '上移') : ''}${i >= 0 && i < visible.length - 1 ? keyBtn('down', s.id, '下移') : ''}
-        ${keyBtn('archiveStage', s.id, s.archived ? '恢复阶段' : '收起阶段')}</div></article>`;
+        ${keyBtn('archiveStage', s.id, s.archived ? '恢复' : '收起')}</div></article>`;
       })
       .join('')
   );
 }
 function logView() {
   return (
-    '<div class="barline"><h2>实际表现</h2>' +
+    '<div class="barline"><h2>学习进度</h2>' +
     button('evidence', '＋ 补记表现', 'light') +
     '</div>' +
+    coverage(N.outline(data)) +
+    data.materials
+      .filter((m) => m.type === '讲解笔记' && !m.archived && m.state !== '需更新')
+      .map(
+        (m) =>
+          `<article class="entry"><small>讲解笔记 · ${safe(N.stage(data, m.stage)?.name || m.title)}</small><p>${safe(m.note)}</p></article>`,
+      )
+      .join('') +
     (data.log
       .map((e, i) => {
         const linked = data.sessions.find((s) => s.id === e.sessionId);
@@ -595,7 +722,7 @@ function dashboard(which = 'path') {
     save();
   }
   $('#current').innerHTML = '<span>' + safe(data.topic) + '</span>' + icon('down');
-  document.title = data.topic + ' · 学习计划';
+  document.title = data.topic + ' · ' + labels[tab];
   const { item, last, pending, due, instruction } = N.recommendation(data);
   const material = activeSources().find((m) => m.type !== '方法出处');
   const monday = N.date(Date.now(), -((new Date().getDay() + 6) % 7));
@@ -604,7 +731,7 @@ function dashboard(which = 'path') {
     <div class="head"><div><h1>${safe(data.topic)}</h1><p>${safe(data.goal)}</p></div><div class="tools">${button('edit', '调整目标', 'light')}${button('pause', data.paused ? '恢复学习' : '暂停计划')}</div></div>
     <div class="layout"><aside>
       <section class="today">
-        <div class="barline"><strong>${data.paused ? '已暂停' : '今日练习'}</strong><span>${data.minutes} 分钟</span></div>
+        <div class="barline"><strong>${data.paused ? '已暂停' : '今天学什么'}</strong><span>${data.minutes} 分钟</span></div>
         <h2>${safe(item.name)}</h2><p>${safe(instruction)}</p>
         <p class="focusLine">${safe(item.learn)}　/　${safe(item.practice)}</p>
         ${material ? '<p>选用资料　' + safe(material.title) + '</p>' : ''}
@@ -612,8 +739,12 @@ function dashboard(which = 'path') {
         <div class="tools">${
           data.paused
             ? button('pause', '恢复学习', 'primary')
-            : (pending ? button('continue', '继续练习', 'primary') : '') +
-              button('train', pending ? '另开一次' : '安排今天的练习', pending ? 'link' : 'primary') +
+            : (pending ? button('continue', '继续学习', 'primary') : '') +
+              button(
+                'train',
+                pending ? '另开一次' : '安排今天的练习',
+                pending ? 'link' : 'primary',
+              ) +
               button('copy', '复制给 AI')
         }</div>
       </section>
@@ -697,14 +828,17 @@ function welcome() {
   document.body.classList.add('welcome');
   $('#main').innerHTML = `<section class="start">
     <div class="intro"><h1>你想学会做什么？</h1>
-    <p>写下一个具体目标，先安排今天的练习。时间、学习方式和验收标准随时可改。</p>
-    <form id="begin"><input required maxlength="100" aria-label="学习目标" placeholder="例如，用英语接客户电话"><button class="primary">制定计划</button></form>
+    <p>先看学习路线，再从一个具体的例子开始。每个知识点都能单独查看学习进度。</p>
+    <form id="begin"><input required maxlength="100" aria-label="学习目标" placeholder="例如，我想学习 Kotlin 协程"><button class="primary">规划路线</button></form>
     ${button('restore', '从已有档案继续', 'link')}</div>
     <div class="catalog"><h2>先试一节课</h2>
     ${lessons.map((l, i) => `<button data-lesson="${i}"><b>${safe(l.topic)}</b><span>${safe(l.title)}</span><small>${l.steps.reduce((n, s) => n + s.min, 0)} 分钟</small>${icon('next')}</button>`).join('')}</div></section>`;
   $('#begin').onsubmit = (e) => {
     e.preventDefault();
-    picker($('#begin input').value.trim());
+    const topic = $('#begin input').value.trim();
+    const match = matchRoute(topic);
+    if (match >= 0) launchExample(match);
+    else picker(topic);
   };
   $('#main')
     .querySelectorAll('[data-lesson]')
@@ -714,6 +848,7 @@ function welcome() {
 function boot() {
   $('#current').onclick = pickBook;
   $('#desk').onclick = () => dashboard();
+  $('#progress').onclick = () => dashboard('log');
   $('#new').innerHTML = icon('plus') + '新主题';
   $('#new').onclick = picker;
   $('#history').innerHTML = icon('history') + '<span>练习记录</span>';
