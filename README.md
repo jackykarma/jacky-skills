@@ -4,17 +4,21 @@
 
 **投资研究总入口是 [`investing-research`](skills/investing-research/SKILL.md)。** [安装](#安装)后，在 Cursor 输入 `/investing-research`，在 Codex 输入 `$investing-research`，再贴上公司名称或证券代码。只想初筛时，加一句“只做筛选”。
 
+公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。仓库自带的报告都是虚构案例。
+
 ## 技能包
+
+在[技能包使用指南](docs/skill-guide.md)里可以按任务找技能。每项都写明要准备什么、能得到什么结果，并附有可复制的调用示例。
 
 | 技能包 | 范围 | 依赖 | 直接收录 |
 | --- | --- | --- | --- |
 | [基础](packs/core/README.md) · `core` | 思考、结构化表达、技能发现、中文润色、绘图、设计、文档制作 | 无 | 9 |
-| [产品需求开发](packs/product/README.md) · `product` | 需求、设计、开发、测试与验收 | `core` | 0 |
+| [产品需求开发](packs/product/README.md) · `product` | 计划覆盖需求、设计、开发、测试与验收 | `core` | 0 |
 | [股票投资](packs/investing/README.md) · `investing` | 价值投资原则、候选筛选、公司与行业调研、估值、买卖决策与 HTML 报告 | `core` | 13 |
-| [学习成长](packs/learning/README.md) · `learning` | 独立学习档案、可调整的计划、资料库、交互训练与复测 | `core` | 1 |
-| [视频制作](packs/video/README.md) · `video` | 选题、脚本、分镜、剪辑与发布 | `core` | 0 |
+| [学习成长](packs/learning/README.md) · `learning` | 用 Markdown 管理学习路线和进度，按知识点讲解、演示和练习 | `core` | 1 |
+| [视频制作](packs/video/README.md) · `video` | 计划覆盖选题、脚本、分镜、剪辑、字幕和发布复盘 | `core` | 0 |
 
-每个包的 `pack.json` 记录技能清单及依赖。当前四个领域包已建好目录，专属技能会按需添加。
+每个包的 `pack.json` 记录技能清单及依赖。“直接收录”只统计本包清单中的技能，依赖包里的技能不重复计数。
 
 ## 目录结构
 
@@ -36,7 +40,9 @@ jacky-skills/
 ├── scripts/                  # 仓库管理和安装脚本
 │   ├── install.ps1
 │   └── install.sh
-└── docs/                     # 维护文档
+├── investing/                # 投研报告，每家公司一个目录
+└── docs/                     # 使用与维护文档
+    ├── skill-guide.md
     └── skill-development.md
 ```
 

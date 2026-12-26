@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, extname } from 'node:path';
-import { archive } from './archive.mjs';
+import { archive, href } from './archive.mjs';
 import { checkCashFlow, presentValue } from './discount.mjs';
 
 const [, , input, output, directory] = process.argv;
@@ -56,7 +56,8 @@ function cite(value) {
 function typeset(value) {
   return requireText(value).replace(/([0-9]) (?=(?:万|亿)?[元股件倍家年月日])/g, '$1&nbsp;');
 }
-const localLink = (file, label) => `<a href="${escape(encodeURIComponent(file))}">${label}</a>`;
+const encodePath = file => file.split('/').map(part => part === '.' || part === '..' ? part : encodeURIComponent(part)).join('/');
+const localLink = (file, label) => `<a href="${escape(encodePath(file))}">${label}</a>`;
 function table(columns, rows, screening, links) {
   if (!columns?.length || !rows?.length) throw new Error('表头或数据缺失');
   const head = columns.map(col => `<th scope="col">${requireText(col)}</th>`).join('');
@@ -223,7 +224,7 @@ async function writeReport() {
   console.log(output);
 }
 
-function opportunityChapters(members) {
+function opportunityChapters(members, fromPath) {
   const {basis, choice, tradeoff, reverse} = data.opportunity || {};
   if (![basis, choice, tradeoff, reverse].every(value => typeof value === 'string' && value.trim()))
     throw new Error('多家公司通过时，汇总须说明机会成本、可比口径、取舍与改判条件');
@@ -235,25 +236,25 @@ function opportunityChapters(members) {
   });
   return [
     {title:'机会成本', paragraphs:[basis], columns:['公司报告', '经营质量', '报价与价值', '保守与基准回报'],
-      rows, screening:true, links:members.map(m => m.file)},
+      rows, screening:true, links:members.map(m => href(fromPath, m.path))},
     {title:'同一笔钱，怎么选？', paragraphs:[choice, tradeoff, reverse]}
   ];
 }
 
 function renderArchivePage(page, members, summary) {
   if (!page.record) {
-    const comparisons = members.length > 1 ? opportunityChapters(members) : [];
+    const comparisons = members.length > 1 ? opportunityChapters(members, page.path) : [];
     const [pool, ...others] = chapters;
-    const linkedPool = {...pool, links:members.map(m => m.file)};
+    const linkedPool = {...pool, links:members.map(m => href(page.path, m.path))};
     return renderPage(data, [...comparisons, linkedPool, ...others], page);
   }
   const {company, business, culture, history, cycle, next, research, dcf} = page.record;
   const findings = companyChapters(company, research);
   const navigation = [];
-  if (summary) navigation.push(localLink(summary.file, '← 本轮投研汇总'));
+  if (summary) navigation.push(localLink(href(page.path, summary.path), '← 本轮投研汇总'));
   const sections = [];
   if (page.previous) {
-    navigation.push(localLink(page.previous.file, '查看上一版'));
+    navigation.push(localLink(href(page.path, page.previous.path), '查看上一版'));
     const previous = page.previous;
     sections.push({title:'对照上一版', columns:['复核项目', '判断与依据'], rows:[
       ['上版截至 ' + previous.asOf, previous.decision],
@@ -283,16 +284,16 @@ ${paragraphs.length ? '      ' : ''}${paragraphs.map(text => `<p>${cite(text)}</
       ${rows || columns ? table(columns, rows, screening, links) : ''}</section>`;
   }).join('');
   const state = page ? encodeURIComponent(JSON.stringify({
-    asOf:data.asOf, decision:data.decision.replace(/\[[A-Za-z0-9_-]+\]/g, '')
+    asOf:data.asOf, decision:data.decision.replace(/\[[A-Za-z0-9_-]+\]/g, ''), id:page.id
   })) : '';
-  const stamp = page ? `<time datetime="${data.researchDate}">研究日 ${data.researchDate} · ${page.version}</time>` : '';
+  const stamp = page ? `<time datetime="${data.researchDate}">研究日 ${data.researchDate}${page.version ? ' · ' + page.version : ''}</time>` : '';
   return `<!DOCTYPE html>
 <!-- 投资研究报告 | investing-report | 离线单文件 -->
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 ${page ? `<meta name="report-state" content="${state}">` : ''}
-<title>${requireText(data.title)} · ${page ? data.researchDate + ' ' + page.version : data.asOf}</title>
+<title>${requireText(data.title)} · ${page ? data.researchDate + (page.version ? ' ' + page.version : '') : data.asOf}</title>
 <style>${css}</style></head>
 <body id="top"><div class="page">
 <header><strong><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="currentColor">

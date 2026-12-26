@@ -1,6 +1,6 @@
 ---
 name: investing-report
-description: 将已核实的公司投研按公司、研究日和版本号归档为 HTML，名单另出机会成本汇总。也用于年度复核、候选筛选、估值和持仓报告。每篇可离线阅读、打印和查证来源。
+description: 将已核实的公司投研按公司目录和研究日归档为 HTML，名单另出机会成本汇总。也用于年度复核、候选筛选、估值和持仓报告。每篇可离线阅读、打印和查证来源。
 ---
 
 # 生成投资研究报告
@@ -57,15 +57,15 @@ node skills/investing-report/scripts/render.mjs input.json --plan
 
 ### 生成最终文件
 
-顶层 `researchDate` 填实际研究日，格式为 YYYY-MM-DD，不早于资料截止日 `asOf`。默认归档到工作区的 `docs/html/investing/`，用户指定目录时以指定目录为准。以下命令从仓库根目录执行。安装后按技能实际路径定位脚本。使用 Node.js，无需安装第三方包。
+顶层 `researchDate` 填实际研究日，格式为 YYYY-MM-DD，不早于资料截止日 `asOf`。默认归档到工作区的 `investing/`。用户指定目录时以指定目录为准。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个目录，研究文件用 `公司名-日期.html` 命名。以下命令从仓库根目录执行。安装后按技能实际路径定位脚本。使用 Node.js，无需安装第三方包。
 
 ```sh
-node skills/investing-report/scripts/render.mjs input.json --archive docs/html/investing
+node skills/investing-report/scripts/render.mjs input.json --archive investing
 ```
 
-公司文件示例为 `X04_安材_2026-05-06_v01.html`，汇总为 `投研汇总_2026-05-06_v01.html`。同日修订各自递增到 `v02`，次日重新从 `v01` 开始。新公司报告按标识关联不晚于本次研究日和截止日的上一版。汇总链接本轮各篇，单篇可回到汇总。换目录时一起保留相关文件，勿改写历史报告。
+公司文件示例为 `安材/安材-2026-05-06.html`，汇总为 `投研汇总/投研汇总-2026-05-06.html`。同日再改一版时，在日期后加 `-2`、`-3`，旧文件保留。新公司报告按标识关联不晚于本次研究日和截止日的上一版。汇总链接本轮各篇，单篇可回到汇总。换目录时一起保留相关文件，勿改写历史报告。
 
-只做筛选或持仓复核时，仍可用 `node skills/investing-report/scripts/render.mjs input.json docs/html/review-2026-05-06-v01.html`，自行指定带日期的文件名。脚本拒绝覆盖已有文件。用户只要报告时，输入文件可放临时目录。若无法运行脚本，按相同结构手写各篇 HTML，照常保留版本和相对链接。
+只做筛选或持仓复核时，把文件放到同一 `investing/` 下。筛选报告示例为 `候选筛选/候选筛选-2026-05-06.html`，持仓复核放到对应公司目录，例如 `丙厂/丙厂-2026-05-06.html`。可用 `node skills/investing-report/scripts/render.mjs input.json investing/丙厂/丙厂-2026-05-06.html` 指定路径。脚本拒绝覆盖已有文件。用户只要报告时，输入文件可放临时目录。若无法运行脚本，按相同结构手写各篇 HTML，照常按公司和日期归档，并保留相对链接。
 
 ## 交付前
 

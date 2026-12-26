@@ -1,17 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative, dirname, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { presentValue } from './discount.mjs';
 
 const renderer = fileURLToPath(new URL('render.mjs', import.meta.url));
 const sample = name => JSON.parse(readFileSync(new URL('../assets/' + name + '.json', import.meta.url), 'utf8'));
+function listFiles(dir, root = dir) {
+  const files = [];
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) files.push(...listFiles(path, root));
+    else files.push(relative(root, path).split(sep).join('/'));
+  }
+  return files;
+}
 function clear(dir) {
-  for (const file of readdirSync(dir)) unlinkSync(join(dir, file));
-  rmdirSync(dir);
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) clear(path);
+    else unlinkSync(path);
+  }
+  if (dir) rmdirSync(dir);
+}
+function resolveLink(from, href) {
+  const parts = [...dirname(from).split('/').filter(part => part && part !== '.'), ...decodeURIComponent(href).split('/')];
+  const out = [];
+  for (const part of parts) {
+    if (!part || part === '.') continue;
+    if (part === '..') out.pop();
+    else out.push(part);
+  }
+  return out.join('/');
 }
 function render(data, error, plan = false, archiveDir) {
   const dir = archiveDir || mkdtempSync(join(tmpdir(), 'investing-screen-'));
@@ -20,12 +43,12 @@ function render(data, error, plan = false, archiveDir) {
   try {
     writeFileSync(input, JSON.stringify(data));
     const args = plan ? ['--plan'] : batch ? ['--archive', dir] : [output];
-    const before = readdirSync(dir);
+    const before = listFiles(dir);
     const run = spawnSync(process.execPath, [renderer, input, ...args], {encoding:'utf8'});
     if (error) {
       assert.notEqual(run.status, 0);
       assert.match(run.stderr, error);
-      assert.deepEqual(readdirSync(dir), before);
+      assert.deepEqual(listFiles(dir), before);
       return;
     }
     assert.equal(run.status, 0, run.stderr);
@@ -33,11 +56,13 @@ function render(data, error, plan = false, archiveDir) {
       assert.ok(!existsSync(output));
       return JSON.parse(run.stdout);
     }
-    if (batch) return Object.fromEntries(readdirSync(dir).filter(f => !before.includes(f))
+    if (batch) return Object.fromEntries(listFiles(dir).filter(f => !before.includes(f))
       .map(f => [f, readFileSync(join(dir, f), 'utf8')]));
     return readFileSync(output, 'utf8');
   } finally {
-    if (!archiveDir) clear(dir);
+    if (!archiveDir) {
+      clear(dir);
+    }
   }
 }
 
@@ -87,8 +112,10 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   const plan = render({...data, screening:initial}, null, true);
   assert.deepEqual(plan, {research:['安材 X04','衡材 X06'], pending:[], declined:['越材 X02','恒材 X01','淳材 X05']});
   const files = render(data);
-  const summary = files['投研汇总_2026-05-06_v01.html'];
-  const report = files['X04_安材_2026-05-06_v01.html'];
+  const summaryName = '投研汇总/投研汇总-2026-05-06.html';
+  const reportName = '安材/安材-2026-05-06.html';
+  const summary = files[summaryName];
+  const report = files[reportName];
   assert.equal(Object.keys(files).length, 3);
   assert.match(report, /<h2>安材 X04 的估值<\/h2>/);
   assert.ok(!Object.keys(files).some(name => name.includes('淳材')));
@@ -103,10 +130,11 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   assert.match(summary, /越材/);
   assert.doesNotMatch(summary, /历年经营记录/);
   for (const [name, html] of Object.entries(files)) {
-    for (const [,href] of html.matchAll(/href="([^"]+\.html)"/g)) assert.ok(files[decodeURIComponent(href)]);
+    for (const [,href] of html.matchAll(/href="([^"]+\.html)"/g)) assert.ok(files[resolveLink(name, href)]);
     if (html !== summary) {
-      assert.ok(summary.includes(encodeURIComponent(name)));
-      assert.ok(html.includes(encodeURIComponent('投研汇总_2026-05-06_v01.html')));
+      assert.ok(html.includes(encodeURIComponent('投研汇总') + '/' + encodeURIComponent('投研汇总-2026-05-06.html')) ||
+        html.includes('../' + encodeURIComponent('投研汇总') + '/' + encodeURIComponent('投研汇总-2026-05-06.html')));
+      assert.ok([...summary.matchAll(/href="([^"]+\.html)"/g)].some(([,href]) => resolveLink(summaryName, href) === name));
     }
   }
   assert.match(report, /36 至 48&nbsp;元/);
@@ -115,7 +143,7 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   assert.deepEqual(render({...data, screening:onlyStopped}), {});
   const one = render({...data, screening:[data.screening[1]], opportunity:undefined});
   assert.equal(Object.keys(one).length, 2);
-  assert.doesNotMatch(one['投研汇总_2026-05-06_v01.html'], /<h2>机会成本/);
+  assert.doesNotMatch(one['投研汇总/投研汇总-2026-05-06.html'], /<h2>机会成本/);
   render({...data, screening:[...initial,initial[0]]}, /最新判断/, true);
 });
 
@@ -138,25 +166,26 @@ test('同一公司年度复核、改名和同日修订都保留旧版，复盘�
   try {
     const annual = sample('annual');
     const first = render(annual, null, false, dir);
-    const key = 'X04_安材_2025-05-08_v01.html';
+    const key = '安材/安材-2025-05-08.html';
     assert.deepEqual(Object.keys(first), [key]);
     assert.doesNotMatch(first[key], /查看上一版/);
     const data = sample('batch');
     const second = render(data, null, false, dir);
-    const secondKey = 'X04_安材_2026-05-06_v01.html';
-    assert.ok(second[secondKey].includes(encodeURIComponent(key)));
+    const secondKey = '安材/安材-2026-05-06.html';
+    assert.ok(second[secondKey].includes(encodeURIComponent('安材-2025-05-08.html')));
     assert.match(second[secondKey], /变化与原因/);
     data.screening[1].company = '安材新名 X04';
     const third = render(data, null, false, dir);
-    const changed = third['X04_安材新名_2026-05-06_v02.html'];
-    assert.ok(changed.includes(encodeURIComponent(secondKey)));
-    assert.ok(changed.includes(encodeURIComponent('投研汇总_2026-05-06_v02.html')));
+    const changedName = '安材新名/安材新名-2026-05-06-2.html';
+    const changed = third[changedName];
+    assert.ok(changed.includes('../' + encodeURIComponent('安材') + '/' + encodeURIComponent('安材-2026-05-06.html')));
+    assert.ok(changed.includes('../' + encodeURIComponent('投研汇总') + '/' + encodeURIComponent('投研汇总-2026-05-06-2.html')));
     annual.researchDate = '2026-07-08';
-    const old = render(annual, null, false, dir)['X04_安材_2026-07-08_v01.html'];
-    assert.ok(old.includes(encodeURIComponent(key)));
-    assert.ok(!old.includes(encodeURIComponent(secondKey)));
-    assert.equal(readFileSync(join(dir,key), 'utf8'), first[key]);
-    assert.equal(readFileSync(join(dir,secondKey), 'utf8'), second[secondKey]);
+    const old = render(annual, null, false, dir)['安材/安材-2026-07-08.html'];
+    assert.ok(old.includes(encodeURIComponent('安材-2025-05-08.html')));
+    assert.ok(!old.includes('2026-05-06'));
+    assert.equal(readFileSync(join(dir, key), 'utf8'), first[key]);
+    assert.equal(readFileSync(join(dir, secondKey), 'utf8'), second[secondKey]);
   } finally { clear(dir); }
 });
 

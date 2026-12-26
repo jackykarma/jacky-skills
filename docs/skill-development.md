@@ -12,7 +12,7 @@
 
 1. 创建 `skills/video-storyboard/SKILL.md`，按[技能格式](../skills/README.md)填写名称、触发场景与执行步骤。目录名与 `name` 保持一致。
 2. 有分镜表模板时，放在该技能的 `assets/` 中，在 `SKILL.md` 中说明使用时机。专用脚本放在 `scripts/`，按需读取的资料放在 `references/`。
-3. 在 [视频包清单](../packs/video/pack.json) 的 `skills` 数组中加入 `"video-storyboard"`，同步更新包内说明。
+3. 在 [视频包清单](../packs/video/pack.json) 的 `skills` 数组中加入 `"video-storyboard"`，同步更新包内说明和[仓库首页](../README.md#技能包)的技能数量。在[使用指南](skill-guide.md#视频制作技能包)中说明用途、所需材料和输出，附一条调用示例。
 4. 用一段口播稿试跑，检查是否能根据原稿生成可拍摄的镜头安排，并确认模板和脚本路径可用。
 
 ## 维护包清单
