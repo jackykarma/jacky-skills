@@ -6,6 +6,8 @@
 
 公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。仓库自带的报告都是虚构案例。
 
+学习路线、进度、讲义和实验默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标一个子目录。
+
 ## 技能包
 
 在[技能包使用指南](docs/skill-guide.md)里可以按任务找技能。每项都写明要准备什么、能得到什么结果，并附有可复制的调用示例。
@@ -41,6 +43,7 @@ jacky-skills/
 │   ├── install.ps1
 │   └── install.sh
 ├── investing/                # 投研报告，每家公司一个目录
+├── learning-lab/             # 学习路线、进度和资料，每个目标一个目录
 └── docs/                     # 使用与维护文档
     ├── skill-guide.md
     └── skill-development.md

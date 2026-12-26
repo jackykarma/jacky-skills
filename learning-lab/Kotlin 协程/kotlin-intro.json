@@ -1,0 +1,328 @@
+{
+  "topic": "Kotlin 协程",
+  "title": "图片还没加载完，为什么有的界面还能点？",
+  "goal": "两边下载同一张图片，都要等 3 秒。第 0.5 秒同时点收藏，留意两颗心亮起的时刻。",
+  "method": "把同一段等待放在一起看",
+  "why": "这是一个简化的单线程界面模拟。两次下载用时相同，假设处理点击和显示图片的时间可以忽略。滑动时间轴可以比较两个时刻。实际调度和网络耗时会变化。",
+  "source": [
+    "Kotlin 官方协程指南",
+    "https://kotlinlang.org/docs/coroutines-guide.html"
+  ],
+  "retry": "回到第 1 秒，分别看两颗心和两张图片的状态，再观察第 3 秒的变化。",
+  "advance": "下次对照两种写法，看程序怎样记住等到图片以后要做的事。",
+  "routeGoal": "读懂并写出加载数据时仍能响应操作的程序，能处理取消和失败，能用日志和测试解释执行顺序。",
+  "week": "先看等待时界面能做什么，再了解回调，最后把画面对应到挂起函数中的一行代码。",
+  "route": [
+    {
+      "unit": "等待",
+      "id": "wait",
+      "name": "阻塞与挂起",
+      "requires": [],
+      "task": "下载图片时点收藏",
+      "learn": "对照两颗心亮起的时刻",
+      "check": "指出等待期间谁还能处理点击",
+      "optional": false,
+      "practice": "跟着示例做一步，拖到第 1 秒，比较两颗心的颜色。"
+    },
+    {
+      "unit": "等待",
+      "id": "callback",
+      "name": "回调",
+      "requires": [
+        "wait"
+      ],
+      "task": "图片回来后该执行哪一步",
+      "learn": "沿箭头看请求和返回通知",
+      "check": "从两次嵌套的回调中找出显示图片的位置",
+      "optional": false,
+      "practice": "跟着示例做一步，把显示图片的动作接在返回通知后面。"
+    },
+    {
+      "unit": "等待",
+      "id": "suspend",
+      "name": "挂起函数",
+      "requires": [
+        "callback"
+      ],
+      "task": "让代码按阅读顺序写下去",
+      "learn": "逐行标出暂停点和恢复位置",
+      "check": "能解释 suspend 允许暂停，不能保证函数一定暂停或自动换线程",
+      "optional": false,
+      "practice": "跟着示例做一步，标出拿到图片后执行的第一行。"
+    },
+    {
+      "unit": "启动",
+      "id": "scope",
+      "name": "作用域",
+      "requires": [
+        "suspend"
+      ],
+      "task": "把同一页面的任务组织在一起",
+      "learn": "圈出页面中的加载任务",
+      "check": "说清这组任务由谁管理",
+      "optional": false,
+      "practice": "跟着示例做一步，圈出离开页面就不再需要的任务。"
+    },
+    {
+      "unit": "启动",
+      "id": "job",
+      "name": "启动和跟踪任务",
+      "requires": [
+        "scope"
+      ],
+      "task": "用 launch 启动一次加载",
+      "learn": "观察 Job 从运行到完成",
+      "check": "用 Job 等待一项任务结束",
+      "optional": false,
+      "practice": "跟着示例做一步，在时间线上标出任务结束的时刻。"
+    },
+    {
+      "unit": "配合",
+      "id": "compose",
+      "name": "顺序与并发",
+      "requires": [
+        "job"
+      ],
+      "task": "辨认两个请求有没有依赖",
+      "learn": "拖动两个请求的起点",
+      "check": "能为独立请求和相互依赖的请求分别安排顺序",
+      "optional": false,
+      "practice": "跟着示例做一步，试着把第二个请求的起点往前移。"
+    },
+    {
+      "unit": "配合",
+      "id": "result",
+      "name": "等待结果",
+      "requires": [
+        "compose"
+      ],
+      "task": "拿到两份数据后合并显示",
+      "learn": "比较两种 async 与 await 的摆放方式",
+      "check": "指出哪个等待点推迟了第二个请求",
+      "optional": false,
+      "practice": "跟着示例做一步，把等待结果的那一行移到第二个请求之后。"
+    },
+    {
+      "unit": "配合",
+      "id": "context",
+      "name": "上下文和调度器",
+      "requires": [
+        "job"
+      ],
+      "task": "把耗时工作移出界面线程",
+      "learn": "按线程给执行片段着色",
+      "check": "解释 withContext 前后工作在哪执行",
+      "optional": false,
+      "practice": "跟着示例做一步，标出更新界面的那一行。"
+    },
+    {
+      "unit": "退出与失败",
+      "id": "parent",
+      "name": "结构化并发",
+      "requires": [
+        "scope",
+        "job"
+      ],
+      "task": "让相关任务一起结束",
+      "learn": "画出父子任务树",
+      "check": "从树上指出父任务会等哪些子任务",
+      "optional": false,
+      "practice": "跟着示例做一步，沿一条连线找到子任务的上级。"
+    },
+    {
+      "unit": "退出与失败",
+      "id": "cancel",
+      "name": "取消与清理",
+      "requires": [
+        "parent"
+      ],
+      "task": "离开页面时停止加载",
+      "learn": "观察取消信号经过哪些节点",
+      "check": "能停止不再需要的任务，说明清理发生在哪一步",
+      "optional": false,
+      "practice": "跟着示例做一步，在清理资源的位置加一条日志。"
+    },
+    {
+      "unit": "退出与失败",
+      "id": "timeout",
+      "name": "超时",
+      "requires": [
+        "cancel"
+      ],
+      "task": "限制一次等待的时间",
+      "learn": "在请求时间线上移动截止线",
+      "check": "用一次超时测试验证后续动作",
+      "optional": false,
+      "practice": "跟着示例做一步，把截止线移到数据返回之前。"
+    },
+    {
+      "unit": "退出与失败",
+      "id": "failure",
+      "name": "异常传播和隔离",
+      "requires": [
+        "parent",
+        "cancel"
+      ],
+      "task": "一张图片加载失败时保留其他结果",
+      "learn": "对照两棵任务树的变化",
+      "check": "解释普通作用域和监督作用域下其他任务的结果",
+      "optional": false,
+      "practice": "跟着示例做一步，只让一张图片加载失败，看另一张是否出现。"
+    },
+    {
+      "unit": "连续数据",
+      "id": "flow",
+      "name": "Flow 数据流",
+      "requires": [
+        "suspend",
+        "cancel"
+      ],
+      "task": "搜索词变化时更新结果",
+      "learn": "回放输入、请求和显示的先后",
+      "check": "新输入到来时避免显示过期结果",
+      "optional": false,
+      "practice": "跟着示例做一步，替换一个搜索词，找到应该丢弃的结果。"
+    },
+    {
+      "unit": "连续数据",
+      "id": "channel",
+      "name": "Channel 通道",
+      "requires": [
+        "job",
+        "cancel"
+      ],
+      "task": "在任务间传递一批图片",
+      "learn": "拖动收发速度，观察队列",
+      "check": "说明队列满时发送方的行为和关闭时机",
+      "optional": false,
+      "practice": "跟着示例做一步，放慢接收速度，观察还剩多少空位。"
+    },
+    {
+      "unit": "连续数据",
+      "id": "state",
+      "name": "共享状态与同步",
+      "requires": [
+        "context",
+        "compose"
+      ],
+      "task": "两个任务修改同一份计数",
+      "learn": "交错播放读取和写入",
+      "check": "复现更新丢失并验证修复",
+      "optional": false,
+      "practice": "跟着示例做一步，圈出两次读取到同一个旧值的位置。"
+    },
+    {
+      "unit": "验证",
+      "id": "debug",
+      "name": "协程调试",
+      "requires": [
+        "result",
+        "failure"
+      ],
+      "task": "找出页面长时间没有更新的原因",
+      "learn": "把日志和任务树对齐",
+      "check": "能区分正在等待、已经取消和执行失败的任务",
+      "optional": false,
+      "practice": "跟着示例做一步，从日志中找出最后一个完成的任务。"
+    },
+    {
+      "unit": "验证",
+      "id": "test",
+      "name": "可控时间测试",
+      "requires": [
+        "timeout",
+        "debug"
+      ],
+      "task": "不靠真实等待验证时序",
+      "learn": "分步推进测试时钟",
+      "check": "验证正常完成和超时两条路径",
+      "optional": false,
+      "practice": "跟着示例做一步，把测试时钟推进到超时前一刻。"
+    },
+    {
+      "unit": "验证",
+      "id": "app",
+      "name": "综合应用",
+      "requires": [
+        "test",
+        "flow",
+        "state"
+      ],
+      "task": "做一个可取消的图片搜索页",
+      "learn": "对照用户操作和请求时间线",
+      "check": "验证快速改词、请求失败和离开页面时的结果",
+      "optional": false,
+      "practice": "跟着示例做一步，在请求返回前离开页面，再检查日志。"
+    },
+    {
+      "unit": "选学",
+      "id": "select",
+      "name": "多路选择",
+      "requires": [
+        "channel",
+        "result"
+      ],
+      "task": "等待多个来源中的可用结果",
+      "learn": "交换两个来源就绪的时间",
+      "check": "能解释一个 select 表达式选择的分支",
+      "optional": true,
+      "practice": "跟着示例做一步，先让一个来源就绪，看哪个分支执行。"
+    }
+  ],
+  "steps": [
+    {
+      "name": "等图片的这几秒",
+      "min": 5,
+      "intro": {
+        "title": "既要界面能响应，又想把代码写得好懂",
+        "history": "以前，开发者常把“图片下载完以后做什么”写在另一段代码里。几个请求一环套一环，读代码就得来回跳。2017 年，Kotlin 1.1 引入实验性的协程支持，让人能按事情发生的顺序写代码，等待时还可以做别的事。2018 年，协程在 Kotlin 1.3 中成为稳定功能。",
+        "scene": "waiting",
+        "concept": "处理点击和更新画面的工作由界面线程负责。左边的界面线程一直等着图片，腾不出手来，这叫阻塞。右边暂停的是加载图片的任务，这叫挂起。界面线程仍然能处理点击。",
+        "example": [
+          "第 0.5 秒，右边的界面线程有空，立刻把心形点亮。左边的点击只能排队。",
+          "第 3 秒，右边的加载任务从暂停处接着做，把图片显示出来。这叫恢复。能这样暂停和继续的一段任务就是协程。",
+          "两边拿到图片的时间一样。右边省下的是用户等点击回应的 2.5 秒。协程里也可能写出阻塞代码，关键看这一步怎么等。"
+        ],
+        "links": [
+          [
+            "2017 · 初次引入",
+            "https://blog.jetbrains.com/kotlin/2017/03/kotlin-1-1/"
+          ],
+          [
+            "2018 · 正式稳定",
+            "https://blog.jetbrains.com/kotlin/2018/10/kotlin-1-3/"
+          ],
+          [
+            "挂起与恢复",
+            "https://kotlinlang.org/docs/coroutines-basics.html"
+          ]
+        ]
+      },
+      "prompt": "换成加载地图，用户同时点了返回。哪种等待方式能让界面线程及时处理这次点击？",
+      "options": [
+        "让界面线程停下来等地图",
+        "让加载任务暂停，把界面线程让出来"
+      ],
+      "answer": 1,
+      "errors": [
+        "界面线程停着时，返回操作也要排队。",
+        ""
+      ],
+      "hint": "看一下刚才两颗心亮起来的时刻。",
+      "reason": "只让加载任务挂起，界面线程就有机会处理返回。接下来还要考虑离开页面后，原来的加载任务由谁停止。",
+      "board": {
+        "title": "另一种等待",
+        "lines": [
+          "地图开始加载",
+          "用户点返回",
+          "地图数据到达"
+        ],
+        "frames": [
+          {
+            "text": "先只看用户点击时，界面线程有没有空。"
+          }
+        ]
+      }
+    }
+  ]
+}

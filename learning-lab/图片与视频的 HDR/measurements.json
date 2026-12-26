@@ -1,0 +1,274 @@
+{
+  "lake-pq.mp4": {
+    "file": "lake-pq.mp4",
+    "bytes": 100183,
+    "ffprobe": {
+      "frames": [
+        {
+          "pts_time": "0.000000",
+          "side_data_list": [
+            {
+              "side_data_type": "Mastering display metadata",
+              "red_x": "34000/50000",
+              "red_y": "16000/50000",
+              "green_x": "13250/50000",
+              "green_y": "34500/50000",
+              "blue_x": "7500/50000",
+              "blue_y": "3000/50000",
+              "white_point_x": "15635/50000",
+              "white_point_y": "16450/50000",
+              "min_luminance": "50/10000",
+              "max_luminance": "10000000/10000"
+            },
+            {
+              "side_data_type": "Content light level metadata",
+              "max_content": 1004,
+              "max_average": 79
+            },
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            },
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            }
+          ]
+        }
+      ],
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main 10",
+          "codec_tag_string": "hev1",
+          "width": 640,
+          "height": 360,
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "color_primaries": "bt2020",
+          "nb_frames": "48"
+        }
+      ]
+    },
+    "nclxOffset": 3074,
+    "nclxHex": "6e636c7800090010000900",
+    "grayYcodes": [
+      83,
+      119,
+      195,
+      327,
+      450,
+      509,
+      573,
+      636,
+      689,
+      723
+    ]
+  },
+  "lake-sdr.mp4": {
+    "file": "lake-sdr.mp4",
+    "bytes": 133295,
+    "ffprobe": {
+      "frames": [
+        {
+          "pts_time": "0.000000",
+          "side_data_list": [
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            },
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            }
+          ]
+        }
+      ],
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main 10",
+          "codec_tag_string": "hev1",
+          "width": 640,
+          "height": 360,
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "nb_frames": "48"
+        }
+      ]
+    },
+    "nclxOffset": 2943,
+    "nclxHex": "6e636c7800010001000100",
+    "grayYcodes": [
+      83,
+      113,
+      193,
+      400,
+      720,
+      876,
+      934,
+      940,
+      940,
+      940
+    ]
+  },
+  "lake-hlg.mp4": {
+    "file": "lake-hlg.mp4",
+    "bytes": 122890,
+    "ffprobe": {
+      "frames": [
+        {
+          "pts_time": "0.000000",
+          "side_data_list": [
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            },
+            {
+              "side_data_type": "H.26[45] User Data Unregistered SEI message"
+            }
+          ]
+        }
+      ],
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main 10",
+          "codec_tag_string": "hev1",
+          "width": 640,
+          "height": 360,
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "arib-std-b67",
+          "color_primaries": "bt2020",
+          "nb_frames": "48"
+        }
+      ]
+    },
+    "nclxOffset": 2944,
+    "nclxHex": "6e636c7800090012000900",
+    "grayYcodes": [
+      77,
+      97,
+      149,
+      287,
+      500,
+      615,
+      721,
+      816,
+      893,
+      940
+    ]
+  },
+  "lake-pq.avif": {
+    "file": "lake-pq.avif",
+    "bytes": 59418,
+    "ffprobe": {
+      "frames": [
+        {
+          "pts_time": "0.000000"
+        }
+      ],
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "av1",
+          "profile": "Main",
+          "codec_tag_string": "[0][0][0][0]",
+          "width": 640,
+          "height": 360,
+          "pix_fmt": "yuv420p10le",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "color_primaries": "bt2020",
+          "nb_frames": "1"
+        }
+      ]
+    },
+    "nclxOffset": 247,
+    "nclxHex": "6e636c7800090010000900",
+    "grayYcodes": [
+      83,
+      119,
+      195,
+      327,
+      450,
+      509,
+      573,
+      636,
+      689,
+      723
+    ]
+  },
+  "lake-ultra.jpg": {
+    "file": "lake-ultra.jpg",
+    "bytes": 48244,
+    "ffprobe": {
+      "frames": [
+        {
+          "pts_time": "0.000000",
+          "side_data_list": [
+            {
+              "side_data_type": "ICC profile",
+              "size": 600
+            }
+          ]
+        }
+      ],
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "mjpeg",
+          "profile": "Baseline",
+          "codec_tag_string": "[0][0][0][0]",
+          "width": 640,
+          "height": 360,
+          "pix_fmt": "yuvj444p",
+          "color_range": "pc",
+          "color_space": "bt470bg"
+        }
+      ]
+    },
+    "iso21496": {
+      "version": "1.0",
+      "baseRenditionIsHdr": false,
+      "gainMapMin": [
+        0,
+        0,
+        0
+      ],
+      "gainMapMax": [
+        5.622376441955566,
+        5.622376441955566,
+        5.622376441955566
+      ],
+      "gamma": [
+        1,
+        1,
+        1
+      ],
+      "offsetSdr": [
+        0,
+        0,
+        0
+      ],
+      "offsetHdr": [
+        0,
+        0,
+        0
+      ],
+      "hdrCapacityMin": 0,
+      "hdrCapacityMax": 5.622376441955566
+    },
+    "gainMapOffset": 44587,
+    "gainMapSize": [
+      160,
+      90
+    ]
+  }
+}

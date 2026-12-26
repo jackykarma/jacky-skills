@@ -259,7 +259,7 @@ $learning-coach 继续英语客户电话练习。今天只有 5 分钟，不能�
 用文字对话复测我上次漏掉的时区，结束后记下下次要练什么。
 ```
 
-每个目标默认放在 `~/.learning-coach/<主题或目标>/`。教练直接维护 [学习路线.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md) 和 [学习进度.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
+每个目标默认放在 [`learning-lab/`](../learning-lab/) 下，例如 `learning-lab/Kotlin 协程/`。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。教练直接维护 [学习路线.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md) 和 [学习进度.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)，讲义和实验也放在同一目录。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
 
 ## 产品需求开发技能包
 

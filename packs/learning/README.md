@@ -19,13 +19,12 @@
 每个目标一个目录。教练在对话里直接读写文件，你也可以用文本编辑器修改。无需启动服务或安装额外软件。
 
 ```text
-~/.learning-coach/Kotlin 协程/
+learning-lab/Kotlin 协程/
 ├── 学习路线.md
-└── 学习进度.md
+├── 学习进度.md
+└── 讲义、动画和实验代码
 ```
 
-也可以指定目录，或用 `LEARNING_COACH_HOME` 设置档案根目录。已有旧版 JSON 档案时，教练在续学时把相关内容整理到两份 Markdown 里，原件保留。换电脑时连同引用的本地材料一起备份。
-
-讲义、视频和实验代码默认按主题放在 `jacky-learning-lab/`。具体路径和旧档案的处理见[用文件管理学习](../../skills/learning-coach/references/library.md)。
+本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。也可以指定目录，或用 `LEARNING_COACH_HOME` 设置档案根目录。已有旧版 JSON 档案时，教练在续学时把相关内容整理到两份 Markdown 里，原件保留。换电脑时备份整个目标目录。具体路径和旧档案的处理见[用文件管理学习](../../skills/learning-coach/references/library.md)。
 
 [包清单](pack.json)依赖[基础包](../core/README.md)。安装方法见[仓库说明](../../README.md#安装)。

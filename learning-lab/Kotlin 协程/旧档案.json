@@ -1,0 +1,330 @@
+{
+  "version": 2,
+  "id": "ca8c4e6b-208d-4413-a948-ac156df7f835",
+  "topic": "Kotlin 协程",
+  "goal": "独立实现可取消的首页加载和搜索模块。能从挂起点解释运行顺序，能用测试复现并修好请求串行、取消失效和旧结果覆盖新结果的问题。",
+  "baseline": "待测。先看首页的时间预测、理由和独立改写。",
+  "prefs": "先用通用 Kotlin/JVM 示例，后续根据实际项目调整。",
+  "week": "先判断 feed 何时开始，再改写 loadHome。然后换成订单报价，比较预测和日志。若已独立完成，下一次改用图片下载复测。",
+  "cadence": "暂按每次 20 分钟安排。借助提示完成就隔天换题，独立通过则隔几天再测。",
+  "minutes": 20,
+  "method": "先写预测和依据，运行测试找出第一处偏差。改完再换一组依赖关系，保留前后两版代码。",
+  "stages": [
+    {
+      "id": "await",
+      "name": "看出请求在等谁",
+      "task": "判断 feed 的开始时刻和首页的返回时刻，解释第一处等待。随后改写并验证。",
+      "learn": "对照两次 async 调用和 runTest 时间线。",
+      "practice": "移动 await，换成有数据依赖的订单报价，再从空白函数写一遍。",
+      "check": "在新例子中写出每个请求的起止时间。实际返回值、调用次数、总时间均通过测试，能解释哪些等待无法重叠。"
+    },
+    {
+      "id": "resume",
+      "name": "跟踪挂起与恢复",
+      "task": "解释同一线程如何交替执行两个协程，定位一次阻塞。",
+      "learn": "对照协程上下文、调度器和日志，再用 javap 查看带两个挂起点的函数，找出 Continuation 保存的状态。",
+      "practice": "单线程下对比 delay 与 Thread.sleep，给阻塞调用选合适的调度器。换一个可直接返回的挂起函数。",
+      "check": "能从字节码指出恢复位置和跨挂起点保留的变量，用日志说明挂起、阻塞和切换线程的差别。"
+    },
+    {
+      "id": "jobs",
+      "name": "让请求随调用方结束",
+      "task": "取消首页加载，为慢请求设超时，让失败的可选推荐不影响必需数据。",
+      "learn": "画 Job 父子关系，对照 coroutineScope 和 supervisorScope 的异常传播。",
+      "practice": "分别注入取消、超时和异常。检查 finally、CPU 循环的取消检查及 await 抛出的异常。",
+      "check": "测试覆盖主动取消、必需项失败和可选项失败。没有遗留任务，资源只释放一次，取消没有被当成普通失败。"
+    },
+    {
+      "id": "stream",
+      "name": "让搜索只显示最新结果",
+      "task": "实现输入变化、请求取消和结果订阅。",
+      "learn": "跟踪 Flow 的收集与取消，比较 StateFlow 和 SharedFlow 在重新订阅时的行为。",
+      "practice": "让旧请求慢于新请求，模拟连续输入、清空和重新订阅。对照 flatMapLatest 和普通顺序收集的事件记录。",
+      "check": "旧结果不覆盖新结果，重新订阅能读到约定状态。能解释收集者取消时上游何时结束。"
+    },
+    {
+      "id": "ship",
+      "name": "交付可测的加载与搜索模块",
+      "task": "独立整合首页、搜索和共享缓存，再诊断一次未见过的故障。",
+      "learn": "读共享状态示例，比较状态隔离、原子更新和 Mutex。回看首版请求时间线。",
+      "practice": "给业务逻辑注入依赖，分别用虚拟时间和真实多线程测试。把超时、失败、快速重试和并发写入加入测试。",
+      "check": "交付可运行代码、回归测试和一次故障复盘。对照首版验证结果正确、耗时合理、取消后无遗留、缓存无丢失更新。"
+    }
+  ],
+  "current": "await",
+  "paused": false,
+  "created": 1798289259212,
+  "materials": [
+    {
+      "stage": "await",
+      "type": "离线练习",
+      "location": "D:\\Jacky\\Projects\\jacky-skills\\jacky-learning-lab\\kotlin-coroutines\\01-await\\index.html",
+      "note": "自拟案例。打开后先做时间预测。独立页面把进度存在浏览器里，复盘可复制到对话。",
+      "state": "正在用",
+      "title": "首页什么时候能显示？",
+      "id": "e6d0877c-36cd-4974-b93d-bc4338052500",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "await",
+      "type": "Kotlin 源码",
+      "location": "D:\\Jacky\\Projects\\jacky-skills\\jacky-learning-lab\\kotlin-coroutines\\01-await\\Load.kt",
+      "note": "在本目录用 .\\Run.ps1 观察原版。改完加 -Check，订单题加 -Task quote。",
+      "state": "正在用",
+      "title": "首页与订单实验",
+      "id": "b5d98071-547c-4165-9035-1f35e4096799",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "await",
+      "type": "课程数据",
+      "location": "D:\\Jacky\\Projects\\jacky-skills\\jacky-learning-lab\\kotlin-coroutines\\01-await\\lesson.json",
+      "note": "可导入学习工作台。",
+      "state": "正在用",
+      "title": "练习数据",
+      "id": "e85c979f-d689-487d-a78b-d2869e24cd07",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "ship",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/docs/topics/shared-mutable-state-and-concurrency.md",
+      "note": "2026-12-26 核对。kotlinx.coroutines 1.7.3。用并发计数实验比较同步方式。",
+      "state": "候选",
+      "title": "共享可变状态与并发",
+      "id": "a5c82049-328b-4089-9217-9eff1b01407e",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "stream",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/docs/topics/flow.md",
+      "note": "2026-12-26 核对。kotlinx.coroutines 1.7.3。比较流的收集与取消。",
+      "state": "候选",
+      "title": "异步流",
+      "id": "3a651f12-5614-4189-a5db-c31f1d6a2905",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "jobs",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/docs/topics/exception-handling.md",
+      "note": "2026-12-26 核对。kotlinx.coroutines 1.7.3。跟踪异常传播与监督。",
+      "state": "候选",
+      "title": "协程异常处理",
+      "id": "8fda8182-ce4c-4cc0-9ccd-706cf9f5b539",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "jobs",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/docs/topics/cancellation-and-timeouts.md",
+      "note": "2026-12-26 核对。kotlinx.coroutines 1.7.3。检查协作式取消和超时处理。",
+      "state": "候选",
+      "title": "取消与超时",
+      "id": "cdb2fd2b-d85b-4333-9e83-ba379dbc0381",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "resume",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/docs/topics/coroutine-context-and-dispatchers.md",
+      "note": "2026-12-26 核对。kotlinx.coroutines 1.7.3。对照 Dispatchers and threads。",
+      "state": "候选",
+      "title": "协程上下文与调度器",
+      "id": "336e3ef4-1996-48e4-b029-a7120b3b9e8a",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "resume",
+      "type": "官方资料",
+      "location": "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html",
+      "note": "2026-12-26 核对。参照 Coroutine state machine，在 Kotlin/JVM 2.4.0 产物中找恢复点。",
+      "state": "候选",
+      "title": "Kotlin 语言规范 · 协程状态机",
+      "id": "ad560317-742d-4958-afe2-9f4605ace788",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "await",
+      "type": "官方资料",
+      "location": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.7.3/kotlinx-coroutines-test/README.md",
+      "note": "2026-12-26 核对。runTest 和虚拟时钟。用 TestCoroutineScheduler 核对请求时刻。",
+      "state": "正在用",
+      "title": "kotlinx-coroutines-test 1.7.3",
+      "id": "70eb620c-966a-4d8c-8844-deffaab8ff05",
+      "updated": 1798289259212
+    },
+    {
+      "stage": "await",
+      "type": "官方资料",
+      "location": "https://kotlinlang.org/docs/composing-suspending-functions.html",
+      "note": "2026-12-26 核对。参照 Sequential by default 和 Concurrent using async 两节。练习用 kotlinx.coroutines 1.7.3 实测。",
+      "state": "正在用",
+      "title": "Kotlin 官方指南 · 组合挂起函数",
+      "id": "db278d7d-3ef6-436b-b514-48a13c8c0cc5",
+      "updated": 1798289259212
+    }
+  ],
+  "changes": [],
+  "log": [],
+  "sessions": [
+    {
+      "course": {
+        "topic": "Kotlin 协程",
+        "title": "首页什么时候能显示？",
+        "goal": "先算出首页要等多久，再改写代码，缩短等待时间。",
+        "method": "预测、改代码、看日志",
+        "why": "Kotlin 官方指南用两次挂起调用比较顺序执行和并发执行。这节课改用虚构的首页和订单接口。在 runTest 中只改调用顺序，对照虚拟时间，找出哪个结果让调用方停下来等了。",
+        "retry": "把两次请求都换成 100 ms。只画调用方的执行顺序，标出它执行到第二个 async 的时刻，再跑一次。",
+        "advance": "隔几天试一次图片加载。先取图片地址，再下载原图，另有独立的水印配置。自己写出函数和时间断言，再取消父任务，观察还有哪些请求在运行。",
+        "source": [
+          "Kotlin 官方指南 · 组合挂起函数",
+          "https://kotlinlang.org/docs/composing-suspending-functions.html"
+        ],
+        "steps": [
+          {
+            "name": "预测时间",
+            "min": 4,
+            "prompt": "feed() 何时开始？loadHome() 何时返回？",
+            "options": [
+              "0 ms 开始，300 ms 返回",
+              "300 ms 开始，500 ms 返回",
+              "200 ms 开始，500 ms 返回"
+            ],
+            "answer": 1,
+            "errors": [
+              "想想要让 feed 在 0 ms 开始，调用方得先执行到哪一行。",
+              "",
+              "200 ms 是 feed 开始后要等的时长。哪一行决定它何时能开始？"
+            ],
+            "hint": "执行第一行赋值时，user 里要放的是请求结果，还是一个将来可取结果的对象？",
+            "reason": "第一个 await() 等 profile 返回，调用方到 300 ms 才执行第二个 async。feed 再等 200 ms，首页在 500 ms 返回。暂停的是调用方协程，线程仍能执行其他任务。",
+            "board": {
+              "title": "首页 · 两个独立请求",
+              "lines": [
+                "suspend fun loadHome() = coroutineScope {",
+                "    val user = async { profile() }.await()",
+                "    val news = async { feed() }.await()",
+                "    Home(user, news)",
+                "}"
+              ],
+              "frames": [
+                {
+                  "text": "从 0 ms 开始计时。profile() 用 delay 等 300 ms，feed() 等 200 ms。其余操作不耗时。"
+                },
+                {
+                  "focus": 1,
+                  "text": "0 ms · profile 开始。调用方要拿到 user 的值才能完成这行赋值。"
+                },
+                {
+                  "focus": 2,
+                  "text": "300 ms · profile 返回，调用方继续执行。现在才创建第二个子协程，feed 开始。"
+                },
+                {
+                  "focus": 3,
+                  "text": "500 ms · feed 返回。两个结果都已拿到，loadHome 返回 Home。"
+                }
+              ]
+            }
+          },
+          {
+            "name": "改写首页",
+            "min": 7,
+            "prompt": "保留两个 async，只移动两处 await()，让首页尽早返回。写出函数体和返回时间，说明先取 user 会不会耽误 feed。",
+            "hint": "先保留两个 async 返回的对象，想想哪一行真正需要两个字符串。",
+            "reason": "一种写法是先写 val user = async { profile() } 和 val news = async { feed() }，最后写 Home(user.await(), news.await())。两个请求在 0 ms 都开始了。feed 在 200 ms 就绪，调用方在 300 ms 拿到 user，再取 news 时结果已就绪。",
+            "checks": [
+              "两个 async 都在第一次 await() 之前，且仍在同一作用域里。",
+              "把两个请求的结果按原顺序交给 Home，预测 300 ms 返回。",
+              "说清先等 user 时，feed 为什么仍能完成。"
+            ],
+            "board": {
+              "title": "改写这三行 · 请求耗时不变",
+              "lines": [
+                "suspend fun loadHome() = coroutineScope {",
+                "    val user = async { profile() }.await()",
+                "    val news = async { feed() }.await()",
+                "    Home(user, news)",
+                "}"
+              ],
+              "frames": [
+                {
+                  "text": "profile 等 300 ms，feed 等 200 ms。可在答题区写代码。要实测，请修改 Load.kt 里的 loadHome，在同一目录用 PowerShell 运行 .\\Run.ps1 -Check。"
+                },
+                {
+                  "focus": 1,
+                  "text": "先读这行的类型。async 返回 Deferred，await() 才取出其中的值。"
+                },
+                {
+                  "focus": 3,
+                  "text": "构造 Home 时才需要两个结果。想想能否把取值放到这里。"
+                }
+              ]
+            }
+          },
+          {
+            "name": "订单实战",
+            "min": 9,
+            "prompt": "运费要用本次订单的 id，优惠券可以单独查。每个接口只调一次，怎样尽早返回 Quote？写出函数体，标明三个请求的起止时间，并解释为什么不能再快。",
+            "hint": "先标出必须先后执行的两个请求，再看剩下的请求最早可以放在哪里。",
+            "reason": "例如先写 val discount = async { coupon() }，再按顺序取 val item = order()、val fee = freight(item.id)，最后返回 Quote(item, fee, discount.await())。订单从 0 到 240 ms，运费从 240 到 400 ms，优惠券从 0 到 350 ms。拿到订单后才能查运费，两次请求至少要用 400 ms。",
+            "checks": [
+              "freight 拿到了当次订单的 id，三个接口各调用一次。",
+              "优惠券和订单都从 0 ms 开始，结果按 Quote 的参数顺序返回。",
+              "三个时间段都写对了，能用依赖关系解释 400 ms 的下限。"
+            ],
+            "board": {
+              "title": "订单 · 改写 loadQuote",
+              "lines": [
+                "suspend fun loadQuote() = coroutineScope {",
+                "    val item = order()         // 240 ms",
+                "    val fee = freight(item.id) // 160 ms",
+                "    val discount = coupon()    // 350 ms",
+                "    Quote(item, fee, discount)",
+                "}"
+              ],
+              "frames": [
+                {
+                  "text": "仍用同一个虚拟时钟，只有 delay 耗时。修改 Load.kt 后，用 .\\Run.ps1 -Task quote -Check 验证。"
+                },
+                {
+                  "focus": 2,
+                  "text": "这行需要一个来自本次请求的 id。先判断何时能拿到它。"
+                },
+                {
+                  "focus": 3,
+                  "text": "查询优惠券没有参数。它需要等到哪一步才可以开始？"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "stageId": "await",
+      "id": 1798289259394,
+      "pos": 0,
+      "results": [
+        {
+          "tries": [],
+          "marks": [],
+          "picks": []
+        },
+        {
+          "tries": [],
+          "marks": [],
+          "picks": []
+        },
+        {
+          "tries": [],
+          "marks": [],
+          "picks": []
+        }
+      ]
+    }
+  ],
+  "revision": "6bcdfa3b-b3e5-4119-9cfe-951860d8828a",
+  "updated": 1798289259396,
+  "active": 1798289259394,
+  "view": "path"
+}
