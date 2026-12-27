@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<!-- 投资研究报告 | investing-report | 贵州茅台 | 离线单文件 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="report-state" content="%7B%22asOf%22%3A%222026-12-27%22%2C%22decision%22%3A%22%E5%85%A5%E6%B1%A0%EF%BC%8C%E7%AD%89%E5%BE%85%E3%80%82%E5%95%86%E4%B8%9A%E6%A8%A1%E5%BC%8F%E5%A5%BD%EF%BC%8C%E6%96%87%E5%8C%96%E5%92%8C%E7%AE%A1%E7%90%86%E5%B1%82%E4%B8%80%E8%88%AC%E3%80%82%E4%BF%9D%E5%AE%88%E6%AF%8F%E8%82%A1%20727.09%20%E5%85%83%EF%BC%8C%E5%9F%BA%E5%87%86%201%2C112.16%20%E5%85%83%EF%BC%8C12%20%E6%9C%88%2025%20%E6%97%A5%E6%94%B6%E7%9B%98%201%2C531.49%20%E5%85%83%E3%80%82%E9%87%8D%E6%9F%A5%E5%90%A8%E6%AF%9B%E5%88%A9%E3%80%81%E7%8E%B0%E9%87%91%E5%9B%9E%E6%94%B6%E3%80%81%E8%B5%84%E6%9C%AC%E9%85%8D%E7%BD%AE%E5%92%8C%E9%97%A8%E5%BA%97%E5%B1%A5%E7%BA%A6%E3%80%82%22%2C%22id%22%3A%22600519.SH%22%7D">
+<title>贵州茅台｜飞天提价后，股东能多拿多少钱？</title>
+<style>:root {
+  --ink:#152e4b; --sub:#50627a; --blue:#204fbe; --line:#d9e2ef;
+  --tide:#82f1d2; --sand:#ffd092; --paper:#fff; --bar:68px;
+  scroll-padding-top:calc(var(--bar) + 14px);
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere;
+  font:17px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+p {max-width:44em;margin:0 0 14px}
+a {color:var(--blue);text-underline-offset:.23em}
+a:hover {color:#006e60}
+:focus-visible {outline:3px solid #2475d8;outline-offset:3px}
+.skip {position:fixed;top:-200px;left:12px;background:white;padding:10px;z-index:10}
+.skip:focus {top:10px}
+.mast {position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line)}
+.mast-in,.layout {max-width:1456px;margin:auto;padding:0 36px}
+.mast-in,.mast strong,footer,figcaption {display:flex;align-items:center;gap:16px}
+.mast-in {height:calc(var(--bar) - 1px)}
+.mast strong {font-size:22px;gap:10px;white-space:nowrap}
+.mast svg,.subject {color:var(--blue)}
+.dates {display:flex;gap:0 18px;flex-wrap:wrap;margin-left:auto;color:var(--sub);font-size:14px}
+.dates time {white-space:nowrap}
+.mast button {font:inherit;font-size:14px;font-weight:600;background:white;color:var(--blue);
+  border:1px solid var(--line);padding:6px 14px;cursor:pointer;border-radius:7px;white-space:nowrap}
+.mast button:hover {background:#eef4ff}
+.progress {position:absolute;bottom:-1px;width:100%;height:2px;background:var(--blue);
+  transform-origin:left;transform:scaleX(0)}
+.layout {display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,4.2vw,68px)}
+.menu {display:none}
+.outline {position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));
+  height:calc(100dvh - var(--bar));overflow:auto;border-right:1px solid var(--line);padding:26px 18px 32px 0}
+.outline div {font-size:13px;letter-spacing:.08em;font-weight:650;color:var(--sub);margin:0 12px 10px}
+.outline a {display:flex;align-items:baseline;text-wrap:balance;gap:12px;font-size:15px;line-height:1.55;
+  padding:8px 12px;color:#344c68;border-radius:7px;text-decoration:none}
+.outline a span {color:#61758e;font:13px/1.6 Consolas,monospace;min-width:1.4em}
+.outline a:hover {background:#f3f7fc}
+.outline a[aria-current] {color:var(--blue);font-weight:650;background:#eaf1ff}
+.outline a[aria-current] span {color:inherit}
+main {min-width:0;max-width:1030px;width:100%;justify-self:center;padding-top:36px}
+.related {display:flex;gap:12px 28px;flex-wrap:wrap;font-size:15px;margin-bottom:16px}
+th a,.related a {font-weight:600}
+.lead {padding:clamp(24px,3vw,46px);border-radius:16px;background:#eff5ff;border:1px solid #dee9fa}
+.lead p:last-child {margin-bottom:0}
+.split {display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+.subject {font-size:14px;font-weight:650;letter-spacing:.04em}
+h1 {font-size:clamp(33px,3.4vw,52px);line-height:1.25;letter-spacing:-.03em;color:#112c54;
+  margin:14px 0 20px;max-width:17em;text-wrap:balance}
+.decision {font-weight:650;font-size:21px;line-height:1.55;color:var(--blue);text-wrap:balance}
+.ratings {display:flex;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;border-top:1px solid #d0def5;padding:16px 0 0}
+.ratings div {display:flex;align-items:baseline;gap:10px}
+.ratings dt {font-size:14px;color:var(--sub)}
+.ratings dd {font-weight:650;margin:0}
+.scope {font-size:15px;color:var(--sub);max-width:none;margin:18px 0}
+.chapter {padding-top:38px;margin-top:48px;border-top:1px solid var(--line)}
+.folio {display:flex;align-items:center;gap:14px;color:var(--blue);font-size:14px;
+  font-weight:650;letter-spacing:.06em;margin-bottom:9px;break-after:avoid}
+.folio::after {content:"";width:36px;height:2px;background:#94b5ff}
+h2 {font-size:clamp(28px,2.5vw,36px);font-weight:720;letter-spacing:-.025em;line-height:1.34;
+  margin:0 0 20px;break-after:avoid;text-wrap:balance}
+h3 {font-size:21px;line-height:1.5;margin:24px 0 12px;break-after:avoid}
+.chapter p {color:#2d4661}
+.assessment strong {color:var(--blue);margin-right:.75em}
+.reading {display:flex;gap:10px 24px;flex-wrap:wrap;font-size:16px}
+.reading a {max-width:100%}
+sup {font-size:12px;font-weight:600;line-height:0;margin-left:.25em}
+sup a {text-decoration:none;padding:2px}
+sup a:hover {text-decoration:underline}
+figure {margin:0;background:var(--ink);color:var(--paper);padding:28px 32px 24px;
+  border-radius:4px 26px 4px 4px;print-color-adjust:exact}
+figcaption {justify-content:space-between;font-size:19px;font-weight:bold;margin-bottom:20px}
+figcaption small {font-weight:400;font-size:14px}
+.bar {display:grid;grid-template-columns:7em 1fr minmax(3em,auto);gap:12px;
+  align-items:center;margin:8px 0;font-size:15px}
+.bar span:last-child {text-align:right;font-weight:bold;font-size:18px}
+.bar i {height:18px;background:#ffffff11;position:relative}
+.bar i:before {content:'';position:absolute;left:var(--zero);height:100%;width:1px;background:#ffffff99}
+.bar b {position:absolute;inset-block:0;background:currentColor}
+.out {color:var(--sand)}
+.in {color:var(--tide)}
+.bar:last-of-type {border-top:1px solid #ffffff55;padding-top:10px}
+figure p {font-size:14px;line-height:1.68;margin:14px 0 0;color:#e3effa}
+figure a {color:var(--tide)}
+table {border-collapse:collapse;font-size:16px;width:100%;line-height:1.7;margin-top:18px}
+td,th {padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead {background:#edf3fb;color:#203f6a;print-color-adjust:exact}
+th:first-child {width:17%}
+table:not(.screening) td:nth-child(2):not(:last-child) {color:var(--blue);font-weight:600;width:17%}
+.screening {table-layout:fixed}
+.screening th:first-child {width:14%}
+.screening:has(th:nth-child(5)) th:first-child {width:12%}
+.screening:has(th:nth-child(5)) thead th:nth-child(4) {width:18%}
+.screening:has(th:nth-child(5)) thead th:last-child {width:25%}
+.screening:has(th:nth-child(6)) thead th:first-child {width:9%}
+.screening:has(th:nth-child(6)) thead th:nth-child(4) {width:13%}
+.screening:has(th:nth-child(6)) thead th:last-child {width:34%}
+tbody tr:hover,li:target {background:#f3f7fc}
+ol {padding:0;list-style:none}
+li {display:flex;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+li b {color:var(--blue);min-width:2em}
+li time {font-size:14px;margin-left:16px}
+.chapter li p {margin:4px 0 0;font-size:15px;color:var(--sub)}
+li time,footer {color:var(--sub)}
+footer {border-top:1px solid var(--line);justify-content:space-between;
+  font-size:15px;padding:20px 0 36px;margin-top:36px}
+footer a {white-space:nowrap}
+@media screen and (max-width:1200px) {
+  .mast-in,.layout {padding:0 24px}
+  .layout {grid-template-columns:202px minmax(0,1fr);gap:28px}
+  .outline {padding-right:12px}
+  td,th {padding:12px 9px}
+  .split {display:block}
+  .split figure {margin-top:22px}
+}
+@media screen and (max-width:1024px) {
+  .layout {display:block;max-width:920px}
+  .outline {position:relative;height:auto;top:0;display:grid;grid-template-columns:repeat(2,1fr);
+    padding:18px 0;border:0;border-bottom:1px solid var(--line)}
+  .outline div {grid-column:1/-1}
+  .js .menu {display:block}
+  .js .outline {display:none}
+  .js .outline.open {display:block;position:fixed;inset:var(--bar) 0 auto auto;padding:14px;
+    background:white;z-index:4;width:min(350px,100%);max-height:calc(100vh - var(--bar));
+    max-height:calc(100dvh - var(--bar));box-shadow:0 12px 30px #102c5626}
+  .outline a {min-height:44px}
+}
+@media screen and (max-width:760px) {
+  :root {--bar:80px}
+  .mast-in,.layout {padding:0 18px}
+  .mast-in {flex-wrap:wrap;gap:0 12px;align-content:center}
+  .dates {order:3;width:100%;font-size:13px;gap:0 12px}
+  .mast strong {font-size:18px;gap:6px}
+  .mast svg {width:23px;height:22px}
+  .mast button {font-size:13px;padding:5px 10px}
+  .print {margin-left:auto}
+  body {font-size:16px}
+  main {padding-top:22px}
+  .lead {padding:22px 18px;border-radius:12px}
+  h1 {font-size:30px;margin:12px 0 16px}
+  .decision {font-size:18px}
+  .ratings {gap:6px 18px}
+  .ratings div {gap:6px}
+  figure {padding:18px 12px}
+  figcaption {font-size:16px;gap:8px}
+  .bar {grid-template-columns:6.5em 1fr minmax(2.4em,auto);gap:6px;font-size:14px}
+  .bar span:last-child {font-size:16px}
+  h2 {font-size:27px;margin-bottom:16px}
+  .folio {margin-bottom:6px}
+  .chapter {margin-top:34px;padding-top:28px}
+  table,tbody,tr,td,th {display:block}
+  thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table :is(th,td) {width:100%!important}
+  tr {padding-bottom:14px}
+  tbody th {padding:8px 12px;border:none;background:#eef4fb;font-size:17px}
+  td {display:grid;grid-template-columns:5.3em minmax(0,1fr);padding:6px 0;border:none}
+  td:before {content:attr(data-label);font-size:14px;font-weight:400;color:var(--sub);padding:2px 8px 0 0}
+  li {gap:6px}
+  li time {display:block;margin:4px 0}
+  li b {min-width:1.3em}
+}
+@media screen and (max-width:390px) {
+  .mast-in {gap:0 6px}
+  .dates {font-size:12px;gap:0 8px}
+  .mast button {padding:5px 7px}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@page {size:A4;margin:15mm}
+@media print {
+  body,table {font-size:10pt;line-height:1.55}
+  .layout,main,.mast-in {max-width:none;padding:0}
+  .layout {display:block}
+  .mast {position:static}
+  .mast-in {height:auto;padding-bottom:8px}
+  .outline,.mast button,.progress,footer,.related,.skip {display:none}
+  .lead {padding:14px 0;gap:4%;border:none}
+  .ratings {margin-top:8px;padding-top:6px}
+  h1 {font-size:23pt}
+  h2 {font-size:17pt;margin-bottom:8px}
+  .decision {font-size:13pt}
+  .subject,.scope,li,.chapter li p,li time,.dates,.ratings dt,figure p {font-size:9pt}
+  .bar, .bar span:last-child,figcaption small {font-size:9pt}
+  .bar {margin:4px 0;gap:6px}
+  figure {padding:14px}
+  figcaption {font-size:12pt;margin-bottom:10px}
+  .chapter {margin-top:16px;padding-top:12px}
+  .folio {font-size:9pt;margin-bottom:4px}
+  .chapter h3 {font-size:12pt;margin:12px 0 6px}
+  .reading {font-size:9pt}
+  table {margin-top:8px}
+  th,td {padding:6px}
+  li {padding:4px 0}
+  tr,li,.lead,figure,p {break-inside:avoid}
+  thead {display:table-header-group;break-after:avoid}
+  a {text-decoration:none}
+}
+
+.figtext {font-size:14px;line-height:1.68;color:#e3effa;margin-top:16px}
+.chapter figure {margin:22px 0;max-width:800px}
+.bar span:last-child{white-space:nowrap}.lead figure {padding:25px 22px}.lead h1{font-size:clamp(31px,2.95vw,43px)}
+.lead{margin-bottom:22px}
+.lead .bar {grid-template-columns:6em minmax(0,1fr) 5.7em;gap:8px}
+h1{font-size:clamp(33px,3vw,46px);line-height:1.29}
+.lead p{line-height:1.72}
+.split{grid-template-columns:1fr 1.05fr}
+.lead .decision{margin-bottom:14px}
+.figtext a{display:inline-block;margin-left:.35em}
+figure a:hover{color:#fff}
+table{margin-bottom:20px}
+.words th[scope=row]{font-weight:650}
+.numbers thead th:not(:first-child),.numbers td{text-align:right}
+.numbers td div{white-space:normal}
+.numbers tbody tr:last-child{background:#f2f7ff}
+.modelbox{display:none;background:#f1f6ff;padding:22px;border:1px solid #d4e3fb;border-radius:12px}
+.js .modelbox{display:block}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}
+.inputs label{display:block;font-size:16px}
+.inputs input{display:block;width:100%;accent-color:#204fbe;cursor:pointer;min-height:25px;margin:0}
+output{float:right;color:var(--blue);font-weight:bold}
+.result{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid #c9d9ee;padding-top:14px}
+.result strong{font-size:24px;white-space:nowrap;color:var(--blue)}
+.result button{font:inherit;background:white;color:var(--blue);border:1px solid #adc4e3;border-radius:6px;cursor:pointer;padding:5px 12px;margin-left:auto}
+@media print{#discount-rate{break-before:page}}
+@media screen and (min-width:761px),print{
+  .rate-inputs thead th:nth-child(2){width:16%}
+  .words:not(:has(th:nth-child(4))) thead th:nth-child(2){width:36%}
+  table.numbers.screening thead th:nth-child(n){width:auto}
+  .numbers td,.numbers th{padding:11px 8px}
+  .numbers thead th,.numbers td{font-size:15px}
+  .words:has(th:nth-child(6)) thead th:nth-child(n){width:11.5%}
+  .words:has(th:nth-child(6)) thead th:nth-child(6){width:42.5%}
+  .words:has(th:nth-child(6)) td:not(:last-child){text-align:right}
+  .words:has(th:nth-child(6)) thead th:not(:last-child):not(:first-child){text-align:right}
+  .words:has(th:nth-child(6)) td,.words:has(th:nth-child(6)) th{padding:10px 8px}
+}
+@media screen and (max-width:760px){
+  .lead h1{font-size:clamp(25px,7.4vw,29px)}
+  .lead figure{padding:16px 12px}
+  .lead .bar{grid-template-columns:5.5em 1fr 5.6em;gap:6px}
+  .numbers td{text-align:left}
+  .inputs{grid-template-columns:1fr}
+  .modelbox{padding:16px}
+  .result{gap:6px 14px}
+  .result button{margin:8px 0 0;font-size:15px}
+  .screening td{grid-template-columns:6.4em 1fr}
+  .chapter p{margin-bottom:14px}
+  .numbers td{padding:3px 0}
+  .mast-in,.layout{padding:0 15px}
+}
+@media print{
+  .modelbox,.js .modelbox,.tryhead{display:none}
+  .lead,.chapter{break-inside:auto}
+  .lead h1{font-size:23pt}.lead h1 br{display:none}
+  .lead{padding:12pt;margin-bottom:8pt;print-color-adjust:exact}
+  .lead figure{padding:14px}
+  .split{display:block}
+  .lead .decision{margin-bottom:8px}
+  .split figure{margin-top:12px}
+  .figtext,table.numbers td,.numbers thead th,table.facts td{font-size:9pt}
+  .words:has(th:nth-child(6)) td,.words:has(th:nth-child(6)) th,.numbers td,.numbers th{padding:5px}
+  table{margin-bottom:8pt}
+  .chapter{margin-top:12px;padding-top:12px}
+  .bar{max-width:100%}
+  p{max-width:none;margin-bottom:6pt}
+  .chapter figure{margin:8pt 0}
+  .chapter li p{font-size:9pt;margin-top:2px} #sources li{padding:3px 0}
+  .folio,h2,h3{break-inside:avoid;page-break-after:avoid}
+  li b {min-width:2.1em}
+  ol{margin-top:6px}
+  .mast-in{display:flex}
+}
+</style></head>
+<body id="top"><a href="#report" class="skip">跳到正文</a>
+<header class="mast"><div class="mast-in"><strong><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="currentColor"><path d="M1 4h6v20H1zm10 5h6v15h-6zM21 0h6v24h-6z"/></svg>投资研究笔记</strong>
+<div class="dates"><time datetime="2026-12-27">研究日 2026-12-27</time><time datetime="2026-12-27">资料截至 2026-12-27</time></div>
+<button class="print" type="button" onclick="window.print()">打印报告</button><button class="menu" type="button" aria-controls="outline" aria-expanded="false">目录</button></div><div class="progress"></div></header>
+<div class="layout"><nav class="outline" id="outline" aria-label="报告目录"><div>报告目录</div><a href="#top">研究摘要</a><a href="#longterm"><span>01</span>每股自由现金流能增长多久？</a><a href="#sales"><span>02</span>商业模式</a><a href="#industry"><span>03</span>行业与护城河</a><a href="#culture"><span>04</span>企业文化</a><a href="#management"><span>05</span>管理层</a><a href="#ledger"><span>06</span>经营记录</a><a href="#cash"><span>07</span>利润与现金流</a><a href="#risk"><span>08</span>最强反证</a><a href="#model"><span>09</span>估值假设与再投资</a><a href="#value"><span>10</span>每股估值</a><a href="#buy"><span>11</span>买入策略</a><a href="#act"><span>12</span>复核条件</a><a href="#sources"><span>13</span>资料来源</a></nav>
+<main id="report"><section class="lead"><div class="split"><div><div class="subject">贵州茅台　600519.SH　上交所 A 股</div><h1>飞天提价后，<br>股东能多拿多少钱？</h1>
+<p class="decision">贵州茅台通过初筛，现价先等。</p>
+<p>2026 年前三季，营业收入比上年同期多了 25.17 亿元，营业成本也多了 24.62 亿元。毛利只多了 0.55 亿元。提价能留下多少，要看销量结构和吨成本。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+</div>
+<figure><figcaption>估值与收盘价<small>人民币元 / 股</small></figcaption>
+<div class="bar in"><span>保守估值</span><i style="--zero:0%"><b style="left:0;width:47.47569%"></b></i><span>727.09</span></div>
+<div class="bar in"><span>基准估值</span><i style="--zero:0%"><b style="left:0;width:72.61949%"></b></i><span>1,112.16</span></div>
+<div class="bar out"><span>12 月 25 日</span><i style="--zero:0%"><b style="left:0;width:100.00000%"></b></i><span>1,531.49</span></div>
+<div class="figtext">按 7% 折现，收盘价高于基准约 37.7%。两项估值均按除息后口径计算。<a href="#value">查看反推过程</a><sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup><sup><a href="#ref-close" title="证券之星，贵州茅台收盘行情" aria-label="资料 3">[3]</a></sup></div></figure>
+</div><dl class="ratings"><div><dt>商业模式</dt><dd>好</dd></div><div><dt>企业文化</dt><dd>一般</dd></div><div><dt>管理层</dt><dd>一般</dd></div><div><dt>护城河</dt><dd>有限，正在收窄</dd></div></dl></section>
+<p><strong>平台订单增长，喝酒的人未必变多。</strong>下一份年报要看茅台酒吨收入能否跑赢吨成本，以及扣除财务公司资金进出后的回款能否跟上。老客户仍然愿意付高价，才有理由把增长期往后延。</p>
+<div class="scope">首次研究贵州茅台酒股份有限公司。资料截至 2026 年 12 月 27 日，财务数据到 9 月 30 日。三个独立研究任务分别核查订单、竞争和治理，主研究者复核原件、核算财务并估值。只用公开材料，未访谈门店，未取得消费者复购和全国库存明细。除每股、单价及另注外，金额均为人民币亿元。</div>
+<section id="longterm" class="chapter" aria-labelledby="t-longterm"><div class="folio">第 01 章</div><h2 id="t-longterm">每股自由现金流能增长多久？</h2>
+<p><strong>维持现有生意的把握较大。未来五年有机会小幅增长，十年连续快增的证据还不够。</strong>以截至 2026 年 9 月的十二个月收入计，若销量和价格不变，设备按期更新，基酒库存维持稳定，扣掉少数股东应得部分，估计每年能留下约 771 亿元，折合每股 61.68 元。考虑到在建工程，前五年每年再留 40 亿元，每股余约 58.48 元。两笔都是模型估算。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+<p>过去的增量主要来自卖酒。2017 至 2024 年股本基本不变，剔除财务公司几项本金变动后，每股现金从约 22 元升至 55 元。2025 年回购注销约 0.31% 股份，对每股现金的影响有限。新酒库和基酒占用的资金还在增加，没法从全公司利润中分出每个新车间赚的钱。<sup><a href="#ref-17" title="贵州茅台 2017 年年度报告" aria-label="资料 6">[6]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>基准假设每年多卖约 1%，产品组合和净价再贡献约 1.5%，合计按 2.5% 试算五年。扣除追加投入，每股现金由 2027 年的 58.31 元增至 2031 年的 64.70 元。这五年取自基酒成熟周期，并无对应年限的客户采购承诺。若第二年后收入增速就降至 1%，每股只值 1,074.74 元。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-shop" title="华致酒行招股说明书" aria-label="资料 8">[8]</a></sup></p>
+<p>按最近收盘价买入，哪怕把收入增速提高到 5%，也要持续约 16 年才够。比起再建多少厂房，我更关心同一款酒提价后，宴席上还有多少人点名要它。<sup><a href="#ref-close" title="证券之星，贵州茅台收盘行情" aria-label="资料 3">[3]</a></sup></p>
+<h3>对照上一版</h3>
+<p>本次补充了<a href="#discount-rate">7% 折现率的计算依据</a>和取整对每股价值的影响。现金流预测、估值和等待的判断均与<a href="%E8%B4%B5%E5%B7%9E%E8%8C%85%E5%8F%B0-2026-12-27.html">同日初版</a>一致。</p>
+</section>
+<section id="sales" class="chapter" aria-labelledby="t-sales"><div class="folio">第 02 章</div><h2 id="t-sales">商业模式</h2>
+<p><strong>好。</strong>宴请者愿意为宾客认得的品牌、稳定的口味和真伪保障多付钱。经销商愿意提前打款，还要看转手能赚多少。酿酒、贮存、勾兑、灌装要花数年，交货后回款通常快。生产和销售由上市公司及子公司完成，茅台酒销售公司持股 95%，旗下财务公司持股 51%。持有股票能分享的是上市公司合并范围内归母的收益。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-risk" title="贵州茅台对集团财务公司的风险评估" aria-label="资料 9">[9]</a></sup></p>
+<h3>同一个客户为什么续单</h3>
+<p>华致酒行的特约经销合同一年一签，先款后货，厂家承担运费。2015、2016、2017 年和 2018 年上半年，华致向酒企采购 53 度 500 毫升飞天分别为 33.75、50.07、18.46、10.56 万瓶，平均每瓶 699.98、746.56、700.16、829.77 元。2017 年曾因跨区销售暂停供货，8 月恢复，次年续约。供给约束也能让采购量下降。下游愿意继续拿货，最终谁开了瓶仍未知。<sup><a href="#ref-shop" title="华致酒行招股说明书" aria-label="资料 8">[8]</a></sup></p>
+<h3>一瓶飞天的价差归谁</h3>
+<p>2026 年两次调价后，同一款飞天的销售合同价从 1,169 元升到 1,269 元，再到 1,369 元。自营价先从 1,499 元升至 1,539 元，7 月 18 日起 i 茅台卖 1,639 元。假设两端均含 13% 增值税且无折让，每瓶不含税收入约为 1,211.50 和 1,450.44 元。转直销多出的 238.94 元还要覆盖服务、履约和税负差异。<sup><a href="#ref-p1" title="贵州茅台重大事项公告，临 2026-006" aria-label="资料 10">[10]</a></sup><sup><a href="#ref-p2" title="贵州茅台重大事项公告，临 2026-028" aria-label="资料 11">[11]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>年初一位买家连续两天买到整箱飞天，每箱六瓶付 8,994 元，提货时以 9,494 元转卖。那 500 元归买家。厂家若按原价直销，每箱不含税约 7,959 元。用上半年茅台酒平均成本率分摊约 615 元，再按合并销售费率及税金附加率分摊约 281 和 1,288 元，暂余 5,775 元，尚需扣管理研发、所得税、资金占用和少数股东份额。单品实账未披露，这笔估算只说明钱怎么分。<sup><a href="#ref-case" title="时代财经对 i 茅台购酒者的采访" aria-label="资料 12">[12]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+<p>客户取得控制权后，公司按扣除应付客户对价后的净额确认收入。王莉解释，传统经销商改到投放前打款，代售商不取得物权，自营和代售少了渠道预收。7 月起平台由当天清分改为下一交易日，9 月应收账款升至 3.65 亿元。要核对期后到账与账龄，再判断信用风险。<sup><a href="#ref-op" title="贵州茅台酒市场化运营方案" aria-label="资料 13">[13]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-nov" title="王莉在第三季度业绩说明会答问" aria-label="资料 14">[14]</a></sup></p>
+<h3>直销增加了多少新收入</h3>
+<table class="screening numbers"><thead><tr><th scope="col">前三季酒类收入</th><th scope="col">2025 年</th><th scope="col">2026 年</th><th scope="col">同比增加</th></tr></thead><tbody><tr><th scope="row">i 茅台</th><td data-label="2025 年"><div>126.92</div></td><td data-label="2026 年"><div>585.62</div></td><td data-label="同比增加"><div>+458.71</div></td></tr><tr><th scope="row">其余直销</th><td data-label="2025 年"><div>428.64</div></td><td data-label="2026 年"><div>152.11</div></td><td data-label="同比增加"><div>−276.52</div></td></tr><tr><th scope="row">批发代理</th><td data-label="2025 年"><div>728.42</div></td><td data-label="2026 年"><div>571.20</div></td><td data-label="同比增加"><div>−157.22</div></td></tr><tr><th scope="row">合计</th><td data-label="2025 年"><div>1,283.98</div></td><td data-label="2026 年"><div>1,308.94</div></td><td data-label="同比增加"><div>+24.96</div></td></tr></tbody></table>
+<p>按两份三季报原始万元数相减，显示值有舍入。直销占比从 43.27% 升至 56.36%，2026 年直销口径包括代售。其他渠道少卖的金额抵消了平台增量的约 95%。各渠道客户会重叠，不能逐笔认定订单转移。若要靠补贴和赊销才能维持净价，且去库存后现金回报仍接近资金成本，我会把商业模式降为一般。<sup><a href="#ref-qold" title="贵州茅台 2025 年第三季度报告" aria-label="资料 15">[15]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+</section>
+<section id="industry" class="chapter" aria-labelledby="t-industry"><div class="folio">第 03 章</div><h2 id="t-industry">行业与护城河</h2>
+<p><strong>我把护城河评为有限，厂家每吨获利的优势已有收窄迹象。</strong>飞天的品牌溢价经受过两轮调整。对手短期内很难让一瓶新酒获得同样的认可，但办宴席的人今天就能换酒、少喝或不喝。厂家能留住多少溢价，取决于消费者愿意掏多少钱，以及渠道要分走多少。</p>
+<p>2025 年全国白酒产量 354.9 万千升，同比下降 12.1%，销售收入和利润总额分别下降 7.5% 和 13.3%。2026 年前 11 个月折 65 度商品量为 287.3 万千升，同比又降 4.4%。行业产量下降，头部酒厂仍在扩产。产量衡量不了开瓶数，也不能和公司的成品酒吨数直接相除来算份额。<sup><a href="#ref-wly" title="五粮液 2025 年年度报告" aria-label="资料 16">[16]</a></sup><sup><a href="#ref-ind" title="中商产业研究院，2026 年 11 月全国白酒产量" aria-label="资料 17">[17]</a></sup></p>
+<h3>两个低谷里，谁把毛利留了下来</h3>
+<table class="screening numbers"><thead><tr><th scope="col">公司</th><th scope="col">2014 年</th><th scope="col">2024 年</th><th scope="col">2025 年</th></tr></thead><tbody><tr><th scope="row">贵州茅台</th><td data-label="2014 年"><div>92.59 / 48.62</div></td><td data-label="2024 年"><div>91.93 / 50.46</div></td><td data-label="2025 年"><div>91.18 / 48.76 <sup><a href="#ref-y15" title="贵州茅台 2015 年年报" aria-label="资料 18">[18]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></div></td></tr><tr><th scope="row">五粮液</th><td data-label="2014 年"><div>72.53 / 27.77</div></td><td data-label="2024 年"><div>77.05 / 35.72</div></td><td data-label="2025 年"><div>77.54 / 22.09 <sup><a href="#ref-w14" title="五粮液 2014 年年度报告修订版" aria-label="资料 19">[19]</a></sup><sup><a href="#ref-wly" title="五粮液 2025 年年度报告" aria-label="资料 16">[16]</a></sup></div></td></tr><tr><th scope="row">泸州老窖</th><td data-label="2014 年"><div>47.61 / 16.43</div></td><td data-label="2024 年"><div>87.54 / 43.19</div></td><td data-label="2025 年"><div>86.62 / 42.09 <sup><a href="#ref-l14" title="泸州老窖 2015 年年报" aria-label="资料 20">[20]</a></sup><sup><a href="#ref-lz" title="泸州老窖 2025 年年度报告" aria-label="资料 21">[21]</a></sup></div></td></tr><tr><th scope="row">山西汾酒</th><td data-label="2014 年"><div>67.44 / 9.08</div></td><td data-label="2024 年"><div>76.20 / 34.00</div></td><td data-label="2025 年"><div>74.85 / 31.63 <sup><a href="#ref-f14" title="山西汾酒 2014 年年报摘要" aria-label="资料 22">[22]</a></sup><sup><a href="#ref-fen" title="山西汾酒 2025 年年度报告" aria-label="资料 23">[23]</a></sup></div></td></tr></tbody></table>
+<p>每格依次为合并毛利率和归母净利率，单位为 %。两项均以营业收入为分母，毛利扣营业成本，归母利润仍含金融业务。2024 年取 2025 年报比较栏。五粮液更正了 2025 年前三份定期报告的部分收入确认，全年变动不能直接用来推算份额。公司产品档次、早年税费分类也有差异。<sup><a href="#ref-err" title="五粮液前期会计差错更正公告" aria-label="资料 24">[24]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>2014 年茅台的归母净利率领先最近对手约 21 个百分点，2025 年约 7 个百分点。茅台仍有余力，2025 年销售费用只占营业收入 4.30%，三家对手依次为 18.82%、12.58%、10.59%。但茅台自身这一比率已由 3.30% 上升了一个百分点。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-wly" title="五粮液 2025 年年度报告" aria-label="资料 16">[16]</a></sup><sup><a href="#ref-lz" title="泸州老窖 2025 年年度报告" aria-label="资料 21">[21]</a></sup><sup><a href="#ref-fen" title="山西汾酒 2025 年年度报告" aria-label="资料 23">[23]</a></sup></p>
+<h3>宴请者有哪些替代选择</h3>
+<table class="screening words"><thead><tr><th scope="col">对手</th><th scope="col">争夺的是哪笔预算</th><th scope="col">同日零售样本与供给条件</th></tr></thead><tbody><tr><th scope="row">五粮液</th><td data-label="争夺的是哪笔预算"><div>熟悉浓香酒的商务宴请</div></td><td data-label="同日零售样本与供给条件"><div>12 月 25 日普五八代每瓶 784 元，比飞天少 969 元。五粮液公司 2025 年酒类设计产能 21.02 万吨，含其他产品，不必等新厂建成才争夺客户。<sup><a href="#ref-retail" title="新浪财经《酒价内参》终端零售样本" aria-label="资料 25">[25]</a></sup><sup><a href="#ref-wly" title="五粮液 2025 年年度报告" aria-label="资料 16">[16]</a></sup></div></td></tr><tr><th scope="row">泸州老窖</th><td data-label="争夺的是哪笔预算"><div>想保留知名高端品牌的宴席</div></td><td data-label="同日零售样本与供给条件"><div>国窖 1573 每瓶 870 元。公司 2022 年公布智能酿造一期，预算 47.83 亿元，拟年产基酒 8 万吨，2026 年中工程进度 70%。这是扩产成本，买不到同样的品牌认同。<sup><a href="#ref-retail" title="新浪财经《酒价内参》终端零售样本" aria-label="资料 25">[25]</a></sup><sup><a href="#ref-lza" title="泸州老窖智能酿造技改项目一期投资公告" aria-label="资料 26">[26]</a></sup><sup><a href="#ref-lzb" title="泸州老窖 2026 年半年度报告" aria-label="资料 27">[27]</a></sup></div></td></tr><tr><th scope="row">山西汾酒</th><td data-label="争夺的是哪笔预算"><div>缩减预算的宴席和系列酒消费</div></td><td data-label="同日零售样本与供给条件"><div>青花汾 20 每瓶 376 元，茅台 1935 为 679 元。清香型、价位和使用场景有别，顾客若降低预算，两者都可能替代更贵的酒。<sup><a href="#ref-retail" title="新浪财经《酒价内参》终端零售样本" aria-label="资料 25">[25]</a></sup><sup><a href="#ref-fen" title="山西汾酒 2025 年年度报告" aria-label="资料 23">[23]</a></sup></div></td></tr></tbody></table>
+<p>同日约 200 个采集点统计的飞天零售样本均价 1,753 元，含部分平台成交。7 月公布的线上价为 1,639 元，11 月北京团购有 1,766 元报价。渠道和时间不同，不能把 114 元全算成经销利润。相比之下，2025 年 12 月 12 日的散瓶批发参考价曾降到 1,485 元，低于当时的自营价。价差会消失。<sup><a href="#ref-retail" title="新浪财经《酒价内参》终端零售样本" aria-label="资料 25">[25]</a></sup><sup><a href="#ref-p2" title="贵州茅台重大事项公告，临 2026-028" aria-label="资料 11">[11]</a></sup><sup><a href="#ref-shop2" title="北京市场团购渠道走访" aria-label="资料 28">[28]</a></sup><sup><a href="#ref-batch" title="澎湃新闻跟踪飞天批发价" aria-label="资料 29">[29]</a></sup></p>
+<p>12 月 26 日渠道商会披露的 2027 年方案，对精品、陈年和部分生肖酒按基础 5%、超额部分分档 6.5% 或 8% 计佣。普通飞天不在报道列举的五款之中。厂家可能承担更多销售费用和存货风险。若连续两个旺季同款净价、复购和回款都稳，返利未增加，才有理由上调护城河评级。若继续靠增加推广费换销量，缩短估值里的增长期。<sup><a href="#ref-comm" title="全国渠道商会现场报道，2027 年代售提佣安排" aria-label="资料 30">[30]</a></sup></p>
+</section>
+<section id="culture" class="chapter" aria-labelledby="t-culture"><div class="folio">第 04 章</div><h2 id="t-culture">企业文化</h2>
+<p><strong>一般。</strong>公司会为纠错花钱，但两次跨门店的服务失误表明，消费者能否得到承诺的处理，仍取决于去哪家店。</p>
+<table class="screening words"><thead><tr><th scope="col">时间与事件</th><th scope="col">公司做了什么</th><th scope="col">代价、后续与缺口</th></tr></thead><tbody><tr><th scope="row">2024 年 5 至 6 月<br>假酒误鉴</th><td data-label="公司做了什么"><div>合肥、武汉自营店口头将假兔年酒判真，未按规定留全记录。媒体曝光后，公司派专家复鉴并确认是假货。</div></td><td data-label="代价、后续与缺口"><div>公司承担复核和整改，原鉴定结果让消费者承担误信风险。2025 年已试点线上预约鉴定，未见复核误判率和个案赔付结果。<sup><a href="#ref-fake" title="茅台对两家自营店鉴定失误的说明" aria-label="资料 31">[31]</a></sup><sup><a href="#ref-esg25" title="贵州茅台 2025 年环境、社会及治理报告" aria-label="资料 32">[32]</a></sup></div></td></tr><tr><th scope="row">2024 年售后</th><td data-label="公司做了什么"><div>有库存时可先换货，缺货时由公司补货。</div></td><td data-label="代价、后续与缺口"><div>公司称全年处理投诉 6,555 起，平均换货周期降到 1.12 天。处理投诉与实际赔偿应当分开。<sup><a href="#ref-esg" title="贵州茅台 2024 年环境、社会及治理报告" aria-label="资料 33">[33]</a></sup></div></td></tr><tr><th scope="row">2025 年底<br>批价下跌</th><td data-label="公司做了什么"><div>公司在次年业绩会上称，12 月价格波动时停止向渠道分销。</div></td><td data-label="代价、后续与缺口"><div>厂家承担部分当期少发货的代价，可能减轻经销商库存压力。停发规模、终端去库速度未披露，不能用这件事解释全年业绩差额。<sup><a href="#ref-batch" title="澎湃新闻跟踪飞天批发价" aria-label="资料 29">[29]</a></sup><sup><a href="#ref-may" title="茅台业绩说明会回顾 2025 年市场变化" aria-label="资料 34">[34]</a></sup></div></td></tr><tr><th scope="row">2026 年 1 至 3 月<br>马年酒印错字</th><td data-label="公司做了什么"><div>公司修正包装并安排换货。3 月 3 日开放换内盒，有门店可换，也有门店缺货或要求回原店。</div></td><td data-label="代价、后续与缺口"><div>公司负责重印和服务，消费者仍可能白跑一趟。首日走访只证明执行有差异，全国换货率未知。<sup><a href="#ref-offer" title="每日经济新闻报道马年经典版印刷错误" aria-label="资料 35">[35]</a></sup><sup><a href="#ref-fix" title="每日经济新闻回访多地自营店" aria-label="资料 36">[36]</a></sup></div></td></tr></tbody></table>
+<h3>谁能决定渠道和商标的利益分配</h3>
+<p>袁仁国曾利用经销权、增配等事项为他人谋利，2021 年一审被判无期徒刑。2026 年最高检披露丁雄军被提起公诉。两案处于不同法律阶段，也不能据此前任的行为给现任定责。值得持续检查的是，名额和稀缺产品的分配能否被追查，投诉能否独立处理。<sup><a href="#ref-court" title="新华社，袁仁国受贿案一审宣判" aria-label="资料 37">[37]</a></sup><sup><a href="#ref-ding" title="最高人民检察院披露丁雄军案" aria-label="资料 38">[38]</a></sup></p>
+<p>集团在 9 月末直接持有 54.50% 股份。股东会已通过 2027 至 2029 年续用 106 件商标的协议，集团及关联公司回避，赞成票占有效表决权 99.6256%。按许可范围内本部销售收入及两家销售子公司对应购销差额等计收 1.5%，2025 年费用约 24.81 亿元，已进经营成本费用。程序可核，缺少无关联第三方的对价参照，2030 年以后的费率仍需复核。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-brand" title="贵州茅台关于续签商标许可使用协议的公告" aria-label="资料 39">[39]</a></sup><sup><a href="#ref-vote" title="贵州茅台 2025 年年度股东会决议" aria-label="资料 40">[40]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>若跨店换货记录一致、复核差错持续下降且关联交易可独立比价，可上调评价。若查实现任决策层纵容重大欺骗、侵占或明知损害消费者仍反复实施，立即排除。</p>
+</section>
+<section id="management" class="chapter" aria-labelledby="t-management"><div class="folio">第 05 章</div><h2 id="t-management">管理层</h2>
+<p><strong>团队评为一般。</strong>同一批经营者既有分红兑现记录，也低估过市场下行。陈华任上市公司董事长约一年，他个人的长期资本配置能力还没有足够记录。</p>
+<table class="screening words"><thead><tr><th scope="col">人物与职责</th><th scope="col">履历和公开表态</th><th scope="col">后来做到了多少</th></tr></thead><tbody><tr><th scope="row">张德芹<br>前董事长</th><td data-label="履历和公开表态"><div>曾任习酒负责人。2024 年 5 月至 2025 年 10 月任股份公司董事长。2024 年 9 月 9 日介绍三年现金分红规划。<sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-old" title="张德芹谈股东回报" aria-label="资料 41">[41]</a></sup></div></td><td data-label="后来做到了多少"><div>股东大会 11 月通过。2024 至 2026 年每年两次，合计至少为当年归母净利的 75%。2025 年约为 79%，2026 全年尚待结算。<sup><a href="#ref-plan" title="贵州茅台 2024 年第一次临时股东大会" aria-label="资料 42">[42]</a></sup><sup><a href="#ref-divm" title="贵州茅台 2025 年中期权益分派实施公告" aria-label="资料 43">[43]</a></sup><sup><a href="#ref-div25" title="贵州茅台 2025 年年度权益分派实施公告" aria-label="资料 44">[44]</a></sup></div></td></tr><tr><th scope="row">陈华<br>董事长</th><td data-label="履历和公开表态"><div>曾任盘江煤电董事长、贵州省能源局局长。2025 年 11 月 28 日起任职，12 月 28 日向经销商谈便利、公平购酒。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-chen" title="陈华在全国经销商大会谈市场化改革" aria-label="资料 45">[45]</a></sup></div></td><td data-label="后来做到了多少"><div>飞天上线 i 茅台，公司称平台已转向日常售卖。渠道协同、退换货仍要改进。平台收入增长可核，用户留存未披露。<sup><a href="#ref-dec" title="贵州茅台酒市场工作会" aria-label="资料 46">[46]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></div></td></tr><tr><th scope="row">王莉<br>董事、代行总经理职责</th><td data-label="履历和公开表态"><div>曾任总工程师，2023 年 8 月起代行股份公司总经理职责。2025 年 5 月说明增长目标，2026 年 11 月解释回款及分红进度。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-board" title="贵州茅台领导介绍" aria-label="资料 47">[47]</a></sup><sup><a href="#ref-target" title="王莉在 2024 年度及 2025 年一季度业绩说明会答问" aria-label="资料 48">[48]</a></sup><sup><a href="#ref-nov" title="王莉在第三季度业绩说明会答问" aria-label="资料 14">[14]</a></sup></div></td><td data-label="后来做到了多少"><div>2025 年营业总收入目标约增 9%，实际由 1,741.44 降至 1,720.54 亿元，降 1.20%。该口径含利息。原目标早于陈华上任。2026 年中期股息如期发放。<sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup></div></td></tr><tr><th scope="row">余思明<br>财务总监、董秘</th><td data-label="履历和公开表态"><div>历任集团和上市公司审计岗位，2026 年 4 月任财务总监、代董秘，6 月换届后兼任董秘。参与 11 月业绩会。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-lead" title="贵州茅台第五届董事会第一次会议决议" aria-label="资料 49">[49]</a></sup><sup><a href="#ref-nov" title="王莉在第三季度业绩说明会答问" aria-label="资料 14">[14]</a></sup></div></td><td data-label="后来做到了多少"><div>三季报解释了财务公司对经营现金的影响。公开答问由王莉代表公司，无法据此归功于个人。还要核对集团存款与贷款风险。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-risk" title="贵州茅台对集团财务公司的风险评估" aria-label="资料 9">[9]</a></sup></div></td></tr></tbody></table>
+<h3>激励、监督和问责</h3>
+<p>3 月 13 日时任财务总监兼董秘蒋焰被留置，次日公司披露，3 月 30 日董事会全票免去三项职务。本次未查到最终处理结论，留置本身不足以认定财务造假。若后续披露涉及报表或资金占用，先停用估值，再核责任和金额。<sup><a href="#ref-inve" title="贵州茅台关于高级管理人员被留置的公告" aria-label="资料 50">[50]</a></sup><sup><a href="#ref-ym" title="贵州茅台第四届董事会 2026 年第四次会议决议" aria-label="资料 51">[51]</a></sup></p>
+<p>集团原定 2017 年底前推进的股权激励仍未如期落实，公司解释为上级措施未出台。陈华、王莉在关联方领薪。新办法规定高管绩效年薪原则上至少占基本与绩效年薪之和的一半，列明追索条款。每股现金、顾客利益在考核中各占多大权重，尚未核实。<sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-benef" title="贵州茅台董事、高级管理人员薪酬管理办法" aria-label="资料 52">[52]</a></sup></p>
+<p>若新渠道连续改善净回款，投产项目能在扣除占款后收回资本成本，且管理层公开纠正预算偏差，可调高评价。若证实现任造假或侵占，直接判差并撤销入池判断。</p>
+</section>
+<section id="ledger" class="chapter" aria-labelledby="t-ledger"><div class="folio">第 06 章</div><h2 id="t-ledger">经营记录</h2>
+<p>先看低谷。2012 至 2014 年，合并预收款从 50.91 亿元降至 14.76 亿元，2013 年销售费用跳升 51.74%。2014 年一度有经销商以接近 819 元出厂价的价格批发飞天，个别市场倒挂。2015 年预收款恢复到 82.62 亿元，2016 年又升至 175.41 亿元。恢复用了约一年，既有去库后的补货，也有预收增加，无法全算作当年消费。<sup><a href="#ref-y13" title="贵州茅台 2013 年年报" aria-label="资料 53">[53]</a></sup><sup><a href="#ref-2014" title="每日经济新闻，飞天茅台经销商调查" aria-label="资料 54">[54]</a></sup><sup><a href="#ref-y15" title="贵州茅台 2015 年年报" aria-label="资料 18">[18]</a></sup><sup><a href="#ref-16" title="贵州茅台 2016 年年度报告" aria-label="资料 55">[55]</a></sup></p>
+<p>2013、2014、2015 年经营现金减购建支出分别约 72、82、154 亿元。上一轮下行中，公司仍能用经营回款覆盖购建支出。这一次直销和代售已经改变预收条件，不能再把预收款恢复到旧水平当作复苏的必要条件。<sup><a href="#ref-y13" title="贵州茅台 2013 年年报" aria-label="资料 53">[53]</a></sup><sup><a href="#ref-y15" title="贵州茅台 2015 年年报" aria-label="资料 18">[18]</a></sup><sup><a href="#ref-nov" title="王莉在第三季度业绩说明会答问" aria-label="资料 14">[14]</a></sup></p>
+<h3>十年量价与现金</h3>
+<table class="screening numbers"><thead><tr><th scope="col">财年</th><th scope="col">茅台酒销量 / 吨收入</th><th scope="col">销售收现</th><th scope="col">合并自由现金</th><th scope="col">调整后 / 每股</th><th scope="col">资产回报 / ROE</th></tr></thead><tbody><tr><th scope="row">2016 <sup><a href="#ref-16" title="贵州茅台 2016 年年度报告" aria-label="资料 55">[55]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>22,918 / 160.20</div></td><td data-label="销售收现"><div>610.1</div></td><td data-label="合并自由现金"><div>364.32</div></td><td data-label="调整后 / 每股"><div>327.91 / 26.10</div></td><td data-label="资产回报 / ROE"><div>17.14 / 24.44</div></td></tr><tr><th scope="row">2017 <sup><a href="#ref-17" title="贵州茅台 2017 年年度报告" aria-label="资料 6">[6]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>30,206 / 173.46</div></td><td data-label="销售收现"><div>644.2</div></td><td data-label="合并自由现金"><div>210.28</div></td><td data-label="调整后 / 每股"><div>281.16 / 22.38</div></td><td data-label="资产回报 / ROE"><div>21.62 / 32.95</div></td></tr><tr><th scope="row">2018 <sup><a href="#ref-18" title="贵州茅台 2018 年年度报告" aria-label="资料 56">[56]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>32,464 / 201.72</div></td><td data-label="销售收现"><div>842.7</div></td><td data-label="合并自由现金"><div>397.78</div></td><td data-label="调整后 / 每股"><div>370.66 / 29.51</div></td><td data-label="资产回报 / ROE"><div>24.08 / 34.46</div></td></tr><tr><th scope="row">2019 <sup><a href="#ref-19" title="贵州茅台 2019 年年度报告" aria-label="资料 57">[57]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>34,562 / 219.32</div></td><td data-label="销售收现"><div>949.8</div></td><td data-label="合并自由现金"><div>420.62</div></td><td data-label="调整后 / 每股"><div>354.45 / 28.22</div></td><td data-label="资产回报 / ROE"><div>24.07 / 33.09</div></td></tr><tr><th scope="row">2020 <sup><a href="#ref-20" title="贵州茅台 2020 年年度报告" aria-label="资料 58">[58]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>34,313 / 247.23</div></td><td data-label="销售收现"><div>1,070.2</div></td><td data-label="合并自由现金"><div>495.79</div></td><td data-label="调整后 / 每股"><div>442.37 / 35.21</div></td><td data-label="资产回报 / ROE"><div>23.70 / 31.41</div></td></tr><tr><th scope="row">2021 <sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>36,261 / 257.75</div></td><td data-label="销售收现"><div>1,193.2</div></td><td data-label="合并自由现金"><div>606.20</div></td><td data-label="调整后 / 每股"><div>504.04 / 40.12</div></td><td data-label="资产回报 / ROE"><div>22.32 / 29.90</div></td></tr><tr><th scope="row">2022 <sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>37,901 / 284.51</div></td><td data-label="销售收现"><div>1,406.9</div></td><td data-label="合并自由现金"><div>313.92</div></td><td data-label="调整后 / 每股"><div>513.57 / 40.88</div></td><td data-label="资产回报 / ROE"><div>24.13 / 30.26</div></td></tr><tr><th scope="row">2023 <sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>42,110 / 300.62</div></td><td data-label="销售收现"><div>1,637.0</div></td><td data-label="合并自由现金"><div>639.73</div></td><td data-label="调整后 / 每股"><div>638.92 / 50.86</div></td><td data-label="资产回报 / ROE"><div>27.81 / 34.19</div></td></tr><tr><th scope="row">2024 <sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>46,413 / 314.41</div></td><td data-label="销售收现"><div>1,826.5</div></td><td data-label="合并自由现金"><div>877.85</div></td><td data-label="调整后 / 每股"><div>687.85 / 54.76</div></td><td data-label="资产回报 / ROE"><div>29.78 / 36.02</div></td></tr><tr><th scope="row">2025 <sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></th><td data-label="茅台酒销量 / 吨收入"><div>46,751 / 313.36</div></td><td data-label="销售收现"><div>1,839.9</div></td><td data-label="合并自由现金"><div>583.95</div></td><td data-label="调整后 / 每股"><div>715.41 / 57.06</div></td><td data-label="资产回报 / ROE"><div>27.21 / 32.53</div></td></tr></tbody></table>
+<p>销量单位为吨，吨收入为茅台酒收入除以销量，单位万元。含不同规格、年份和渠道的组合，无法逐年追到同一批消费者的净成交价与复购。销售收现含税，覆盖公司全部商品和劳务。合并自由现金扣了全部购建支出，连扩产也扣了。调整后列再去掉四笔金融本金变动、租赁付款和少数股东份额，见第七章。每股为人民币元。</p>
+<p>两项回报均为百分数。前项用营业收入减营业成本、税金附加、销售、管理和单列研发费用，按统一 26% 所得税率折成税后经营利润，除以期初期末平均总资产。早期未单列的研发不重复扣。分母连现金和财务公司资产都算，分子不取利息，刻意压低回报，不能等同于精确的经营投入资本回报率。后项为披露的加权平均净资产收益率。各年沿用当期报告口径。2023 年报对前两年的追溯调整另列说明。<sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>即使用这套偏严的算法，十年最低约 17%，高于本次人民币资金成本 6% 至 9% 的测试区间。若 2025 年税后经营利润再减去三成，总资产不变，回报仍约 19%。这是存量生意的检验，不能据此给新酒库许诺同样的回报。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-rate" title="中债国债收益率曲线" aria-label="资料 62">[62]</a></sup><sup><a href="#ref-erp" title="纽约大学 Stern 商学院，Damodaran 国家风险溢价表" aria-label="资料 63">[63]</a></sup></p>
+<h3>每年补多少库存、花多少工程款</h3>
+<table class="screening numbers"><thead><tr><th scope="col">财年</th><th scope="col">存货增加占款</th><th scope="col">经营现金</th><th scope="col">全部购建</th><th scope="col">固定资产折旧</th><th scope="col">金融本金影响</th></tr></thead><tbody><tr><th scope="row">2016 <sup><a href="#ref-16" title="贵州茅台 2016 年年度报告" aria-label="资料 55">[55]</a></sup></th><td data-label="存货增加占款"><div>26.09</div></td><td data-label="经营现金"><div>374.51</div></td><td data-label="全部购建"><div>10.19</div></td><td data-label="固定资产折旧"><div>8.43</div></td><td data-label="金融本金影响"><div>+24.28</div></td></tr><tr><th scope="row">2017 <sup><a href="#ref-17" title="贵州茅台 2017 年年度报告" aria-label="资料 6">[6]</a></sup></th><td data-label="存货增加占款"><div>14.35</div></td><td data-label="经营现金"><div>221.53</div></td><td data-label="全部购建"><div>11.25</div></td><td data-label="固定资产折旧"><div>10.35</div></td><td data-label="金融本金影响"><div>-90.15</div></td></tr><tr><th scope="row">2018 <sup><a href="#ref-18" title="贵州茅台 2018 年年度报告" aria-label="资料 56">[56]</a></sup></th><td data-label="存货增加占款"><div>14.49</div></td><td data-label="经营现金"><div>413.85</div></td><td data-label="全部购建"><div>16.07</div></td><td data-label="固定资产折旧"><div>10.85</div></td><td data-label="金融本金影响"><div>+0.87</div></td></tr><tr><th scope="row">2019 <sup><a href="#ref-19" title="贵州茅台 2019 年年度报告" aria-label="资料 57">[57]</a></sup></th><td data-label="存货增加占款"><div>17.78</div></td><td data-label="经营现金"><div>452.11</div></td><td data-label="全部购建"><div>31.49</div></td><td data-label="固定资产折旧"><div>11.50</div></td><td data-label="金融本金影响"><div>+38.53</div></td></tr><tr><th scope="row">2020 <sup><a href="#ref-20" title="贵州茅台 2020 年年度报告" aria-label="资料 58">[58]</a></sup></th><td data-label="存货增加占款"><div>35.84</div></td><td data-label="经营现金"><div>516.69</div></td><td data-label="全部购建"><div>20.90</div></td><td data-label="固定资产折旧"><div>11.96</div></td><td data-label="金融本金影响"><div>+25.17</div></td></tr><tr><th scope="row">2021 <sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup></th><td data-label="存货增加占款"><div>45.25</div></td><td data-label="经营现金"><div>640.29</div></td><td data-label="全部购建"><div>34.09</div></td><td data-label="固定资产折旧"><div>13.45</div></td><td data-label="金融本金影响"><div>+68.68</div></td></tr><tr><th scope="row">2022 <sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup></th><td data-label="存货增加占款"><div>54.30</div></td><td data-label="经营现金"><div>366.99</div></td><td data-label="全部购建"><div>53.07</div></td><td data-label="固定资产折旧"><div>14.44</div></td><td data-label="金融本金影响"><div>-226.78</div></td></tr><tr><th scope="row">2023 <sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup></th><td data-label="存货增加占款"><div>76.11</div></td><td data-label="经营现金"><div>665.93</div></td><td data-label="全部购建"><div>26.20</div></td><td data-label="固定资产折旧"><div>16.51</div></td><td data-label="金融本金影响"><div>-28.28</div></td></tr><tr><th scope="row">2024 <sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup></th><td data-label="存货增加占款"><div>79.08</div></td><td data-label="经营现金"><div>924.64</div></td><td data-label="全部购建"><div>46.79</div></td><td data-label="固定资产折旧"><div>17.21</div></td><td data-label="金融本金影响"><div>+157.83</div></td></tr><tr><th scope="row">2025 <sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></th><td data-label="存货增加占款"><div>70.84</div></td><td data-label="经营现金"><div>615.22</div></td><td data-label="全部购建"><div>31.28</div></td><td data-label="固定资产折旧"><div>18.93</div></td><td data-label="金融本金影响"><div>-161.98</div></td></tr></tbody></table>
+<p>存货变动取现金流量表补充资料，已经计入经营现金，不再扣。折旧只用来对照设备消耗，无法据此精确划分维护和扩产。2017 年预收从 175.41 亿元回落至 144.29 亿元，存放央行及同业又占用 87.27 亿元，解释了部分现金下滑。<sup><a href="#ref-17" title="贵州茅台 2017 年年度报告" aria-label="资料 6">[6]</a></sup></p>
+<h3>新产能要等多久</h3>
+<p>2025 年茅台酒销量多了 338 吨，按上年每吨毛利约多赚 9.99 亿元。吨收入从 314.41 降至 313.36 万元，少赚约 4.90 亿元。吨成本从 18.66 升至 20.29 万元，又少赚约 7.60 亿元。三项合计，毛利减少约 2.51 亿元。系列酒销量增 3.88%，收入却降 9.76%，折合吨收入下滑约 13%。<sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>厂内成品酒含系列酒，从 17,760 吨升至 24,770 吨，增加约 39%。另有 315,208 吨半成品及基酒。茅台酒从生产到出厂至少五年，不同年份还要勾兑。2025 年生产 58,473 吨基酒，不能用它直接减去当年销量来推算积压。渠道库存另需经销商进销存佐证。<sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>“十四五”茅台酒技改预算 155.16 亿元，拟新增实际产能约 1.98 万吨。2026 年中工程进度 36%，累计投入占预算 17%。只看建厂投资，投产稳定后每年至少需新增约 10.86 亿元税后经营利润才相当于 7% 的资金成本。算上五年陈放、库存和挤掉的旧产品，实际要求更高。项目收益无法单独归因，估值不按新增吨数计收入。<sup><a href="#ref-plant" title="茅台酒“十四五”技改建设项目公告" aria-label="资料 64">[64]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+</section>
+<section id="cash" class="chapter" aria-labelledby="t-cash"><div class="folio">第 07 章</div><h2 id="t-cash">利润与现金流</h2>
+<p><strong>先把财务公司存款的进出分开。</strong>2025 年经营现金净额下降 33.46%，2026 年前三季反过来增长 120.07%。前后两次，大部分波动来自集团成员存款和同业资金进出。同期销售商品、提供劳务收到的现金只增长了 3.41%。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<h3>近五年，合并净利润怎样变成现金</h3>
+<p>从含少数股东的合并净利润开始，经营现金净额减去购建固定资产、无形资产和其他长期资产的现金，得到下表自由现金。最后一列按现金影响写正负，应收、应付均按附注的经营性项目，包含金融业务。</p>
+<table class="screening words"><thead><tr><th scope="col">年份</th><th scope="col">净利润</th><th scope="col">经营现金</th><th scope="col">购建支出</th><th scope="col">自由现金</th><th scope="col">利润与现金为何不同</th></tr></thead><tbody><tr><th scope="row">2021 <sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup></th><td data-label="净利润"><div>557.21</div></td><td data-label="经营现金"><div>640.29</div></td><td data-label="购建支出"><div>34.09</div></td><td data-label="自由现金"><div>606.20</div></td><td data-label="利润与现金为何不同"><div>应付类增加 118.81，存货占用 45.25。经营现金多 123.60，购建多花 13.19，自由现金增约 110.41。</div></td></tr><tr><th scope="row">2022 <sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup></th><td data-label="净利润"><div>653.75</div></td><td data-label="经营现金"><div>366.99</div></td><td data-label="购建支出"><div>53.07</div></td><td data-label="自由现金"><div>313.92</div></td><td data-label="利润与现金为何不同"><div>应收类占 150.52，应付类减少 86.45，存货再占 54.30。经营现金少 273.30，购建多 18.98。</div></td></tr><tr><th scope="row">2023 <sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup></th><td data-label="净利润"><div>775.21</div></td><td data-label="经营现金"><div>665.93</div></td><td data-label="购建支出"><div>26.20</div></td><td data-label="自由现金"><div>639.73</div></td><td data-label="利润与现金为何不同"><div>存货占 76.11，应收类占用缩至 34.65，应付类减少 5.92。经营现金增 298.95，购建少 26.87。</div></td></tr><tr><th scope="row">2024 <sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup></th><td data-label="净利润"><div>893.35</div></td><td data-label="经营现金"><div>924.64</div></td><td data-label="购建支出"><div>46.79</div></td><td data-label="自由现金"><div>877.85</div></td><td data-label="利润与现金为何不同"><div>应付类增加 80.66，应收类释放 17.61，抵过存货占用 79.08。经营现金增 258.70，购建多 20.59。</div></td></tr><tr><th scope="row">2025 <sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></th><td data-label="净利润"><div>853.10</div></td><td data-label="经营现金"><div>615.22</div></td><td data-label="购建支出"><div>31.28</div></td><td data-label="自由现金"><div>583.95</div></td><td data-label="利润与现金为何不同"><div>应收类占 109.84，应付类减少 68.06，存货占 70.84。经营现金少 309.41，工程付款少 15.51，抵消了一小部分。</div></td></tr></tbody></table>
+<p>用原表未舍入数字计算。五年折旧和摊销（含使用权资产）依次约为 15.81、16.88、19.37、20.85、22.59 亿元。2025 年净利润加折旧摊销，再减上表三笔占款，得到约 627 亿元，余下约 −12 亿元主要是递延所得税和其他调节项。2025 年归母净利 823.20 亿元，扣非后 822.93 亿元，一次性利润解释不了收现变化。<sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup><sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<h3>从合并自由现金到普通股东</h3>
+<p>下表按现金流量表原行保留正负号。金融本金合计影响等于客户存款净增加额，减客户贷款净增加额、存放央行及同业款项净增加额、拆出资金净增加额。先从经营现金中剔除这个影响，再扣购建、租赁付款和少数股东损益。后者近似少数股东对本期现金的权利，和实际分红有时间差。</p>
+<table class="screening numbers"><thead><tr><th scope="col">财年</th><th scope="col">存款 / 贷款</th><th scope="col">同业等 / 拆出</th><th scope="col">调整后经营现金</th><th scope="col">租赁 / 少数损益</th><th scope="col">股东现金估算</th></tr></thead><tbody><tr><th scope="row">2021 <sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup></th><td data-label="存款 / 贷款"><div>+75.11 / +4.84</div></td><td data-label="同业等 / 拆出"><div>+5.59 / -4.00</div></td><td data-label="调整后经营现金"><div>571.61</div></td><td data-label="租赁 / 少数损益"><div>0.88 / 32.60</div></td><td data-label="股东现金估算"><div>504.04</div></td></tr><tr><th scope="row">2022 <sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup></th><td data-label="存款 / 贷款"><div>-89.16 / +7.24</div></td><td data-label="同业等 / 拆出"><div>+130.38 / +0.00</div></td><td data-label="调整后经营现金"><div>593.76</div></td><td data-label="租赁 / 少数损益"><div>0.54 / 26.59</div></td><td data-label="股东现金估算"><div>513.57</div></td></tr><tr><th scope="row">2023 <sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup></th><td data-label="存款 / 贷款"><div>-8.10 / -20.52</div></td><td data-label="同业等 / 拆出"><div>+15.70 / +25.00</div></td><td data-label="调整后经营现金"><div>694.22</div></td><td data-label="租赁 / 少数损益"><div>1.22 / 27.87</div></td><td data-label="股东现金估算"><div>638.92</div></td></tr><tr><th scope="row">2024 <sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup></th><td data-label="存款 / 贷款"><div>+110.60 / +2.62</div></td><td data-label="同业等 / 拆出"><div>-45.85 / -4.00</div></td><td data-label="调整后经营现金"><div>766.81</div></td><td data-label="租赁 / 少数损益"><div>1.10 / 31.07</div></td><td data-label="股东现金估算"><div>687.85</div></td></tr><tr><th scope="row">2025 <sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></th><td data-label="存款 / 贷款"><div>-50.99 / -8.48</div></td><td data-label="同业等 / 拆出"><div>+128.47 / -9.00</div></td><td data-label="调整后经营现金"><div>777.21</div></td><td data-label="租赁 / 少数损益"><div>0.62 / 29.90</div></td><td data-label="股东现金估算"><div>715.41</div></td></tr></tbody></table>
+<p>例如 2025 年，615.22 加 50.99，减 8.48，加 128.47，再减 9.00，得到约 777.21 亿元。扣除购建 31.28、租赁 0.62 和少数损益 29.90 后约剩 715.41 亿元。它保留了利息和税款的收付时差，未扣非经营性基金出资，不能全作可分红余额。2025 年财务业务净收息及手续费约 23.84 亿元，另收自有资金利息 27.45 亿元。粗按税后 74% 剔除两项，剩约 677 亿元，这一算法也会多扣少数股东那部分利息。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>2021 至 2025 年，合并净利润合计 3,732.62 亿元，扣购建后合并自由现金 3,021.65 亿元，调整后股东现金约 3,059.78 亿元。2023 年若再扣两只产业基金的首期出资 40 亿元，当年剩约 598.92 亿元。<sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup> 利润最高是 2024 年，五年合并自由现金最低是 2022 年。拉长到十年，最低是 2017 年，部分因为上一年已预收货款。<sup><a href="#ref-16" title="贵州茅台 2016 年年度报告" aria-label="资料 55">[55]</a></sup><sup><a href="#ref-17" title="贵州茅台 2017 年年度报告" aria-label="资料 6">[6]</a></sup><sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup><sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>合并现金流量表的取得借款和偿还债务栏未见普通借款本金收支，净借款按零。旧租赁准则下的经营租金不再扣，2021 年起另扣偿还租赁负债的金额。未见需要另扣的优先股股利或可转债。2016 至 2024 年用 12.561978 亿股，2025 年按归母利润与稀释每股收益倒算约 12.54 亿股。2023 年执行会计准则解释第 16 号，2022 年合并净利重列为约 653.76 亿元，2021 年归母净利由 524.60 调至 524.36 亿元，两年经营现金均未变。<sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<h3>到 2026 年 9 月，改善了多少</h3>
+<table class="screening numbers"><thead><tr><th scope="col">累计期间</th><th scope="col">营业收入</th><th scope="col">归母净利</th><th scope="col">报表经营现金</th><th scope="col">调整后经营现金</th><th scope="col">购建现金</th></tr></thead><tbody><tr><th scope="row">一季度 <sup><a href="#ref-q1" title="贵州茅台 2026 年第一季度报告" aria-label="资料 65">[65]</a></sup></th><td data-label="营业收入"><div>539.09 / 506.01</div></td><td data-label="归母净利"><div>272.43 / 268.47</div></td><td data-label="报表经营现金"><div>269.10 / 88.09</div></td><td data-label="调整后经营现金"><div>214.33 / 249.44</div></td><td data-label="购建现金"><div>6.05 / 9.01</div></td></tr><tr><th scope="row">上半年 <sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></th><td data-label="营业收入"><div>907.03 / 893.89</div></td><td data-label="归母净利"><div>445.17 / 454.03</div></td><td data-label="报表经营现金"><div>706.91 / 131.19</div></td><td data-label="调整后经营现金"><div>393.42 / 386.92</div></td><td data-label="购建现金"><div>8.32 / 15.96</div></td></tr><tr><th scope="row">前三季 <sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></th><td data-label="营业收入"><div>1,309.71 / 1,284.54</div></td><td data-label="归母净利"><div>644.67 / 646.27</div></td><td data-label="报表经营现金"><div>840.59 / 381.97</div></td><td data-label="调整后经营现金"><div>611.41 / 576.23</div></td><td data-label="购建现金"><div>14.50 / 22.83</div></td></tr></tbody></table>
+<p>每格为 2026 年 / 2025 年同期，三行不能相加。前三季经营现金多了 458.62 亿元，四项金融本金变化解释约 423.44 亿元，调整后只多约 35.18 亿元。剔除后仍有利息、票据到期和缴税节奏的影响。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<figure><figcaption>2026 年前三季经营现金增量<small>亿元</small></figcaption>
+<div class="bar in"><span>报表增量</span><i style="--zero:0%"><b style="left:0;width:100.00000%"></b></i><span>458.62</span></div>
+<div class="bar out"><span>本金变动影响</span><i style="--zero:0%"><b style="left:0;width:92.32916%"></b></i><span>423.44</span></div>
+<div class="bar in"><span>调整后增量</span><i style="--zero:0%"><b style="left:0;width:7.67084%"></b></i><span>35.18</span></div>
+<div class="figtext">从报表增量中减去金融本金的影响。销售收现同期由 1,387.92 增至 1,435.23 亿元。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></div></figure>
+<p>2025 年现金及等价物从 1,699.70 亿元起步，加经营 615.22，减投资 316.42、筹资 734.27，加汇率影响 0.02，期末约 1,264.26 亿元。2026 年前三季加经营 840.59、投资 258.25，减筹资 403.16，汇率影响约 −0.025，期末约 1,959.91 亿元。到期同业存单回笼也影响投资流量，不能当成卖酒所得。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<h3>分红、回购和留存现金</h3>
+<p>按现金支付年度，2021 至 2025 年分配股利、利润或偿付利息栏减子公司付少数股东款，约为 242.36、547.51、565.50、687.87、646.72 亿元。另按权益归属年度，2025 年中期每股 23.957 元，末期实际每股 28.02423 元，共派约 650.33 亿元。股本变动后以实施公告为准。2026 年 12 月 18 日另派中期每股 25.60 元，全年分配尚未确定。<sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup><sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-divm" title="贵州茅台 2025 年中期权益分派实施公告" aria-label="资料 43">[43]</a></sup><sup><a href="#ref-div25" title="贵州茅台 2025 年年度权益分派实施公告" aria-label="资料 44">[44]</a></sup><sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup></p>
+<p>2025 年购回股份付现 61.21 亿元，2026 年上半年 28.80 亿元，跨越两轮回购。第二轮合计约 30 亿元，均价 1,370.70 元，注销 218.86 万股。在总现金不变时每股现金只提高约 0.175%，投入同样的钱相当于每旧股派约 2.40 元。能否创造价值还要看回购时股价相对当时价值，本次未对回购当日的价值作判断。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-buy" title="贵州茅台回购实施结果及股份变动公告" aria-label="资料 66">[66]</a></sup></p>
+<p>两只产业基金各认缴 50 亿元、上市公司各实缴 20 亿元。半年报仍有 60 亿元待付，折合每股 4.80 元。分期缴款日不明。基金有管理费和执行事务报酬，2023 年表决有 20.47% 的有效票反对。赎回金额不能直接当成投资收益。截至 6 月末，私募基金账面约 39.18 亿元，半年内出售或赎回约 2.10 亿元。下文预留全部待缴金额，不为已投项目另加价值。<sup><a href="#ref-mtfund" title="贵州茅台 2022 年度股东大会决议" aria-label="资料 67">[67]</a></sup><sup><a href="#ref-funddoc" title="贵州茅台 2022 年度股东大会会议资料" aria-label="资料 68">[68]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+</section>
+<section id="risk" class="chapter" aria-labelledby="t-risk"><div class="folio">第 08 章</div><h2 id="t-risk">最强反证</h2>
+<p><strong>买家愿意为稀缺性付的钱，可能比愿意为饮用付的钱多。</strong>一旦转手无利可图，原来反复下单的买家可能同时退出。经销商减少订货，厂家转做直销，仍要负担物流、鉴真和服务，已投产的基酒继续占用现金。即使销量随后恢复，产品组合变便宜，股东每年分到的钱也可能长期低于买入时的预期。<sup><a href="#ref-case" title="时代财经对 i 茅台购酒者的采访" aria-label="资料 12">[12]</a></sup><sup><a href="#ref-batch" title="澎湃新闻跟踪飞天批发价" aria-label="资料 29">[29]</a></sup><sup><a href="#ref-comm" title="全国渠道商会现场报道，2027 年代售提佣安排" aria-label="资料 30">[30]</a></sup></p>
+<p>已经能看到代价。2025 年销售费用增加约 16.14 亿元，其中广告和市场推广服务合计多约 14.14 亿元。2026 年前三季，营业收入增加 25.17 亿元，成本多 24.62 亿元，毛利只增 0.55 亿元。销售费用又多 3.52 亿元。公司解释销量增加、综合吨收入下降。两次调价只覆盖特定产品和部分月份，不能把全公司毛利变化全归因于调价。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-latest" title="证券时报报道贵州茅台三季度业绩会" aria-label="资料 69">[69]</a></sup></p>
+<p>反过来，若愿意指定飞天的客人仍在，直营可能把一部分经销利润留在上市公司。三季度单季归母利润增长 3.78%，销售收现累计也在增长。这个解释要靠下一轮同价复购、厂家吨毛利和开瓶后的补货来验证。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-nov" title="王莉在第三季度业绩说明会答问" aria-label="资料 14">[14]</a></sup></p>
+<h3>最坏的情形从哪里开始</h3>
+<p>假设收入永久少两成，维持投入后的现金占收入 38%，每年前五年还要做 40 亿元工程，之后不增长，也不计富余现金。仍按 7% 折现，每股只值约 582 元，较报价低约 62%。这是永久损失的压力测试，实际股价可能在此之上或之下。</p>
+<p>原料和人员支出尚有缓冲。9 月末无列示短期、长期借款，租赁负债非流动部分约 1.96 亿元。半年报未列重大担保。假如按前三季均值计算的三个月销售款全部延后，少收现金约 478 亿元。下章预留的半年经营支出约 567 亿元可作数量对照。若集团资金被限制，合并现金未必能调到付款主体，要重新查母公司账户和清偿时点。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+</section>
+<section id="model" class="chapter" aria-labelledby="t-model"><div class="folio">第 09 章</div><h2 id="t-model">估值假设与再投资</h2>
+<p>估值日为 2026 年 12 月 27 日。以归属于普通股的自由现金流（FCFE）折现。先估算卖酒产生的现金，再单列今天可能归股东的富余资金。按年末取得现金折现，未计个人税费。</p>
+<h3>从最近十二个月推到常态</h3>
+<p>用 2025 全年加 2026 年前三季、减 2025 年前三季，得到营业收入 1,713.55 亿元。扣营业成本 173.54、税金及附加 274.85、销售 76.05、管理 81.39、研发 2.25，余约 1,105.47 亿元。按 26% 所得税再扣少数股东损益 29.68 亿元，约为 788.37 亿元，占收入 46.01%。这是按业务估的常态起点，剔除了金融和存款利息，也多扣了部分金融子公司的少数损益。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<p>近三年按上述方法算得 47.74%、47.98%、46.80%。2025 年实际所得税占利润总额约 25.66%。基准把维护后、扩张前的现金率取为 45%，比滚动数再留约 17 亿元。2025 年折旧摊销约 22.59 亿元，购建付现 31.28 亿元。按设备和无形资产每年更新 22 至 30 亿元估计，折旧已覆盖大半，差额、租赁和经常性周转资金都含在这 17 亿元里。公司没拆出精确维持开支。<sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup></p>
+<p>再用现金流量表交叉核对。最近十二个月按第七章调整的经营现金约 812.39 亿元，减购建约 22.95 亿元，再减少数股东损益约 29.68 亿元，约余 759.76 亿元，尚未剔除收息和租赁付款。2025 年去掉利息后约 677 亿元。两者之间的差距说明，不能把最近工程支出较少、存货占款放缓的好处一直算下去。基准首年 728.96 亿元仍依赖部分提价兑现。<sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<h3>两个情景都给工程留钱</h3>
+<table class="screening words"><thead><tr><th scope="col">变量</th><th scope="col">保守情景</th><th scope="col">基准情景</th></tr></thead><tbody><tr><th scope="row">收入</th><td data-label="保守情景"><div>首年比最近十二个月收入少 10%，此后持平。相当于销量和组合净价各下降约 5%。</div></td><td data-label="基准情景"><div>前五年每年增长 2.5%，之后 1%。假设成熟市场以小幅提价和组合改善为主，实际销量逐渐走平。</div></td></tr><tr><th scope="row">维护后现金率</th><td data-label="保守情景"><div>42%。系列酒价格承压、服务开销抬高，退回接近 2017 年水平。</div></td><td data-label="基准情景"><div>45%。未假定所有直销价差都归上市公司。分红、回购在可分配现金之外不再另加。</div></td></tr><tr><th scope="row">净增加的工程支出</th><td data-label="保守情景"><div>前五年各 40 亿元，即使销量不增也照付。以后无新增。</div></td><td data-label="基准情景"><div>前五年每年取 40 亿元和当年收入增量的 40% 中较高者。其后按正增量的 40%。</div></td></tr><tr><th scope="row">新增周转占款</th><td data-label="保守情景"><div>不把滞销带来的库存或资金释放当成收益。</div></td><td data-label="基准情景"><div>每增加 1 元收入再占用 0.50 元。成熟期也照扣，只对正增量计。</div></td></tr><tr><th scope="row">年末可用富余资金</th><td data-label="保守情景"><div>不给未证实能交给股东的现金计价。</div></td><td data-label="基准情景"><div>按三季末资产、已付中期股息和资金预留，约计 500 亿元，折合每股约 40 元。</div></td></tr></tbody></table>
+<p>2026 年中，茅台酒技改和包装物流园一期预算分别为 155.16 亿和 78.33 亿元，累计投入分别占 17% 和 23%。未投入预算合计约 189 亿元，按五年取整预留 200 亿元，实际付款日取决于工程进度，已投入的部分不再扣除。前三季已付购建款覆盖哪些后续项目仍待年报拆分。<sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<p>2025 年末存货约为收入的 36%。2021 至 2025 年存货增加约 280 亿元，相当于同期收入增量的 45%。考虑代售减少预收，用 50% 估算周转。扩产系数 40% 用同期累计购建约 191 亿元与收入增量约 626 亿元的比率 31% 作参照，再给扩建和储酒留余量。历史购建包含维护，用它估净扩产偏严。两者均为研究假设。<sup><a href="#ref-21" title="贵州茅台 2021 年年度报告" aria-label="资料 59">[59]</a></sup><sup><a href="#ref-22" title="贵州茅台 2022 年年度报告" aria-label="资料 60">[60]</a></sup><sup><a href="#ref-23" title="贵州茅台 2023 年年度报告" aria-label="资料 61">[61]</a></sup><sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+<p>基准情景下，五年累计新增工程和周转约 313 亿元，对应维护后年度现金增加约 101 亿元。用增量现金除以投入约为 32%。这包含原有品牌提价的好处，无法据此求出新车间的内部收益率。若只剩下价格战，保守情景依旧支付工程款。</p>
+<h3>账上有多少钱真能拿出来</h3>
+<p>9 月末现金及等价物 1,959.91 亿元，先留出全部负债 378.83 亿元（含吸收存款等 172.72 亿元）、少数股东权益 92.17 亿元、12 月股息 320.02 亿元、两只基金尚欠的 60 亿元。再留约 566.83 亿元，等于 2025 年采购、职工、税费、其他经营现金支出合计的一半。余约 542 亿元，基准只记 500 亿元。沿用三季末余额，未预估第四季度经营现金净流入。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup><sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup></p>
+<p>这笔预留有保守重叠，例如应付款与半年支出。负债在这里用来限定可动用的存量现金，后面不再扣债。半年末母公司货币资金 615.97 亿元，与合并现金不能相加。财务公司资本充足率 20.94%，监管要求至少 10.5%，公司报告的不良贷款率为零，贷款减值准备约 0.13 亿元。受限法定准备金 83.55 亿元在现金等价物之外。资本达标也不能证明现金随时可分。<sup><a href="#ref-h1" title="贵州茅台 2026 年半年度报告" aria-label="资料 5">[5]</a></sup><sup><a href="#ref-risk" title="贵州茅台对集团财务公司的风险评估" aria-label="资料 9">[9]</a></sup></p>
+<h3 id="discount-rate">折现率为什么取 7%</h3>
+<p>本报告预测的是股东能拿到的人民币现金，金额含预期物价变化，因此用人民币名义股权资本成本折现。长期国债利率是起点，股东承担的市场风险还需要额外补偿。</p>
+<table class="screening rate-inputs"><thead><tr><th scope="col">参数</th><th scope="col">本次取值</th><th scope="col">取值依据</th></tr></thead><tbody>
+<tr><th scope="row">无风险利率</th><td data-label="本次取值"><div>1.5497%</div></td><td data-label="取值依据"><div>用 2026 年 12 月 25 日中债十年期人民币国债收益率近似。茅台的现金流延续多年，选长期国债作参照。<sup><a href="#ref-rate" title="中债国债收益率曲线" aria-label="资料 62">[62]</a></sup></div></td></tr>
+<tr><th scope="row">股票风险溢价</th><td data-label="本次取值"><div>5.14%</div></td><td data-label="取值依据"><div>取自 Damodaran 2026 年 1 月 5 日更新的中国股票风险溢价。已包含 0.91% 的国家风险溢价，无需再加一次。<sup><a href="#ref-erp" title="纽约大学 Stern 商学院，Damodaran 国家风险溢价表" aria-label="资料 63">[63]</a></sup></div></td></tr>
+<tr><th scope="row">风险系数 β</th><td data-label="本次取值"><div>1（假设）</div></td><td data-label="取值依据"><div>β 衡量股票收益对市场波动的敏感度。本次没有单独估计茅台的 β，暂按市场平均水平计算。</div></td></tr>
+</tbody></table>
+<p><strong>股权资本成本 ≈ 无风险利率 + β × 股票风险溢价</strong><br>代入本次取值，1.5497% + 1 × 5.14% = <strong>6.6897%</strong>。</p>
+<p>两项市场数据相隔近一年，国债收益率里也可能含有一部分主权信用风险，直接相加可能略高估资金成本。考虑到估算误差，本次取整到 <strong>7%</strong>。保守和基准情景都用这个数，销量和利润率的风险已分别计入现金流。酒业借款很少，第六章检验经营回报时也用股权资本成本作近似。<sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<p>按 6.6897% 折现，基准情景每股值 1,171.74 元。取 7% 后降至 1,112.16 元，少了 59.58 元。两者都低于 12 月 25 日的收盘价 1,531.49 元，仍然选择等待。<sup><a href="#ref-close" title="证券之星，贵州茅台收盘行情" aria-label="资料 3">[3]</a></sup></p>
+<h3>国债利率降了，估值就会上升吗？</h3>
+<p>如果 β 和风险溢价都不变，十年期国债收益率每下降 1 个百分点，取整前的股权资本成本也下降 1 个百分点。但政策降息未必使十年期国债收益率等幅下降。若经济转弱，股东可能要求更高的风险补偿，茅台未来能分的钱也可能减少。复核时要分别重估这几项。</p>
+<p>只改折现率，保持基准现金流和 1% 的长期增速不变，降到 6% 时每股值 1,330.72 元，升到 8% 时值 956.19 元。<a href="#rate-sensitivity">第十章列出 6% 至 9% 的试算结果</a>。</p>
+<p><strong>7% 用来估算价值。</strong>按收盘价反推，基准现金流对应的年化回报约为 5.34%。个人最低回报率由投资者自己定。可在<a href="#try">每股估值试算</a>中把折现率改成目标回报率，看看在同一组现金流假设下，今天最多愿意付多少。</p>
+<h3>逐年现金流</h3>
+<p>当年现金＝收入 × 维护后现金率 − 净新增工程 − 新增周转。股本固定为 12.50081601 亿股，前三季基本和稀释每股收益同为 51.53 元。未假定未来回购或增发。若出现激励稀释或新增融资，两边重算。<sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup><sup><a href="#ref-q3" title="贵州茅台 2026 年第三季度报告" aria-label="资料 1">[1]</a></sup></p>
+<table class="screening numbers"><thead><tr><th scope="col">年末</th><th scope="col">基准收入</th><th scope="col">工程 / 周转</th><th scope="col">基准现金</th><th scope="col">基准每股</th><th scope="col">保守每股</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-label="基准收入"><div>1,756.39</div></td><td data-label="工程 / 周转"><div>40.00 / 21.42</div></td><td data-label="基准现金"><div>728.96</div></td><td data-label="基准每股"><div>58.31</div></td><td data-label="保守每股"><div>48.61</div></td></tr><tr><th scope="row">2028</th><td data-label="基准收入"><div>1,800.30</div></td><td data-label="工程 / 周转"><div>40.00 / 21.95</div></td><td data-label="基准现金"><div>748.18</div></td><td data-label="基准每股"><div>59.85</div></td><td data-label="保守每股"><div>48.61</div></td></tr><tr><th scope="row">2029</th><td data-label="基准收入"><div>1,845.31</div></td><td data-label="工程 / 周转"><div>40.00 / 22.50</div></td><td data-label="基准现金"><div>767.88</div></td><td data-label="基准每股"><div>61.43</div></td><td data-label="保守每股"><div>48.61</div></td></tr><tr><th scope="row">2030</th><td data-label="基准收入"><div>1,891.44</div></td><td data-label="工程 / 周转"><div>40.00 / 23.07</div></td><td data-label="基准现金"><div>788.08</div></td><td data-label="基准每股"><div>63.04</div></td><td data-label="保守每股"><div>48.61</div></td></tr><tr><th scope="row">2031</th><td data-label="基准收入"><div>1,938.72</div></td><td data-label="工程 / 周转"><div>40.00 / 23.64</div></td><td data-label="基准现金"><div>808.78</div></td><td data-label="基准每股"><div>64.70</div></td><td data-label="保守每股"><div>48.61</div></td></tr><tr><th scope="row">2032</th><td data-label="基准收入"><div>1,958.11</div></td><td data-label="工程 / 周转"><div>7.75 / 9.69</div></td><td data-label="基准现金"><div>863.70</div></td><td data-label="基准每股"><div>69.09</div></td><td data-label="保守每股"><div>51.81</div></td></tr></tbody></table>
+<p>保守收入 1,542.20 亿元，前五年每年可分配 607.72 亿元，第六年 647.72 亿元。基准第六年现金跳升，主要因为假设工程高峰已过。此后仍为 1% 的名义增长留出新增投入。若实际工程拖延，终值也要下调。</p>
+</section>
+<section id="value" class="chapter" aria-labelledby="t-value"><div class="folio">第 10 章</div><h2 id="t-value">每股估值</h2>
+<p><strong>保守每股 727.09 元，基准 1,112.16 元。</strong>12 月 25 日收盘 1,531.49 元，已经除去中期股息。按 1 减报价除以基准价值，折让为 −37.70%。换个方向算，从报价回到基准价值相差 27.38%。两者都不代表下一年的涨跌。<sup><a href="#ref-close" title="证券之星，贵州茅台收盘行情" aria-label="资料 3">[3]</a></sup><sup><a href="#ref-px2" title="同花顺，贵州茅台历史资金数据" aria-label="资料 70">[70]</a></sup><sup><a href="#ref-div" title="贵州茅台 2026 年中期权益分派实施公告" aria-label="资料 2">[2]</a></sup></p>
+<table class="screening numbers"><thead><tr><th scope="col">情景</th><th scope="col">五年现值</th><th scope="col">后续现值</th><th scope="col">另加现金</th><th scope="col">每股价值</th><th scope="col">后续占比</th></tr></thead><tbody><tr><th scope="row">保守</th><td data-label="五年现值"><div>2,491.78</div></td><td data-label="后续现值"><div>6,597.38</div></td><td data-label="另加现金"><div>0</div></td><td data-label="每股价值"><div>727.09</div></td><td data-label="后续占比"><div>72.6%</div></td></tr><tr><th scope="row">基准</th><td data-label="五年现值"><div>3,139.45</div></td><td data-label="后续现值"><div>10,263.46</div></td><td data-label="另加现金"><div>500</div></td><td data-label="每股价值"><div>1,112.16</div></td><td data-label="后续占比"><div>73.8%</div></td></tr></tbody></table>
+<p>第 1 至 5 年逐笔按 7% 折现。将第 6 年现金除以（折现率 − 长期增速），得到第 5 年末的终值，再除以 1.07 的五次方。加上单列的现金，最后除以总股数。两种情景中，五年以后的现金都占七成以上。若品牌溢价只能保持十年，永续算法就会高估。</p>
+<h3>1,531.49 元要求茅台做到什么</h3>
+<p>保持基准的维护后现金率、投入规则和 1% 的成熟期增速。若收入只增长 2.5%，即使一直延续、往后也按公式投入，每股约值 1,369 元，仍不够。若年增 5%，增长 15 年值 1,528 元，16 年才到 1,555 元。每延长一年都要增加配套资金，不能把最后一年现金原样延续。</p>
+<table class="screening numbers"><thead><tr><th scope="col">收入较快增长的年数</th><th scope="col">支撑报价所需年增速</th><th scope="col">末年营业收入</th><th scope="col">末年每股现金</th></tr></thead><tbody><tr><th scope="row">5 年</th><td data-label="支撑报价所需年增速"><div>10.86%</div></td><td data-label="末年营业收入"><div>2,869.81 亿元</div></td><td data-label="末年每股现金"><div>83.06 元</div></td></tr><tr><th scope="row">10 年</th><td data-label="支撑报价所需年增速"><div>6.43%</div></td><td data-label="末年营业收入"><div>3,195.43 亿元</div></td><td data-label="末年每股现金"><div>101.13 元</div></td></tr><tr><th scope="row">15 年</th><td data-label="支撑报价所需年增速"><div>5.02%</div></td><td data-label="末年营业收入"><div>3,573.31 亿元</div></td><td data-label="末年每股现金"><div>116.33 元</div></td></tr></tbody></table>
+<p>以十年为例，收入接近翻倍。按同样的再投资公式，第十年须新增工程约 77.22 亿元、周转资金约 96.52 亿元。若销量年增 1%，产品组合和净价还得每年改善约 5.38%。若沿用五年基准收入路径，只靠利润率来补差，维护后现金率要到约 62%，高于近三年约 46% 至 48%。2025 年吨收入已微降，2026 年前三季管理层也提到综合吨收入下降。这是我暂时不愿按报价买入的主要原因。<sup><a href="#ref-24" title="贵州茅台 2024 年年度报告" aria-label="资料 7">[7]</a></sup><sup><a href="#ref-25" title="贵州茅台 2025 年年度报告" aria-label="资料 4">[4]</a></sup><sup><a href="#ref-latest" title="证券时报报道贵州茅台三季度业绩会" aria-label="资料 69">[69]</a></sup></p>
+<h3 id="rate-sensitivity">什么假设能改变结论</h3>
+<table class="screening numbers"><thead><tr><th scope="col">折现率</th><th scope="col">保守</th><th scope="col">基准长期 0%</th><th scope="col">基准长期 1%</th><th scope="col">基准长期 2%</th></tr></thead><tbody><tr><th scope="row">6%</th><td data-label="保守"><div>850.09</div></td><td data-label="基准长期 0%"><div>1,167.31</div></td><td data-label="基准长期 1%"><div>1,330.72</div></td><td data-label="基准长期 2%"><div>1,575.83</div></td></tr><tr><th scope="row">7%</th><td data-label="保守"><div>727.09</div></td><td data-label="基准长期 0%"><div>1,001.98</div></td><td data-label="基准长期 1%"><div>1,112.16</div></td><td data-label="基准长期 2%"><div>1,266.41</div></td></tr><tr><th scope="row">8%</th><td data-label="保守"><div>634.90</div></td><td data-label="基准长期 0%"><div>878.16</div></td><td data-label="基准长期 1%"><div>956.19</div></td><td data-label="基准长期 2%"><div>1,060.23</div></td></tr><tr><th scope="row">9%</th><td data-label="保守"><div>563.27</div></td><td data-label="基准长期 0%"><div>782.00</div></td><td data-label="基准长期 1%"><div>839.32</div></td><td data-label="基准长期 2%"><div>913.03</div></td></tr></tbody></table>
+<p>表中均为元 / 股。若折现率降至 6%、长期增长提高到 2%，算得 1,575.83 元，报价才略有折让。每次只改一项基准假设，现金率降至 42% 时值 1,038.21 元，富余现金不计价时值 1,072.16 元，前五年工程支出提高至每年 60 亿元时值 1,105.60 元。长期盈利能力比某一年的工程付款更关键。</p>
+<h3 class="tryhead">自己改一组假设</h3>
+<form id="try" class="modelbox"><p>试算沿用基准收入起点、股本、工程和周转规则。拖动滑块可查看估值如何变化。</p><div class="inputs">
+<label for="rate">折现率<output for="rate" id="out-rate">7%</output><input type="range" id="rate" min="5" max="10" step="0.1" value="7" data-unit="%"></label>
+<label for="g">收入年增速<output for="g" id="out-g">2.5%</output><input type="range" id="g" min="0" max="12" step="0.1" value="2.5" data-unit="%"></label>
+<label for="years">增长年数<output for="years" id="out-years">5 年</output><input type="range" id="years" min="1" max="20" step="1" value="5" data-unit=" 年"></label>
+<label for="m">维护后现金率<output for="m" id="out-m">45%</output><input type="range" id="m" min="36" max="50" step="0.5" value="45" data-unit="%"></label>
+<label for="end">长期增长率<output for="end" id="out-end">1%</output><input type="range" id="end" min="0" max="3.5" step="0.1" value="1" data-unit="%"></label>
+<label for="net">另计现金<output for="net" id="out-net">500 亿元</output><input type="range" id="net" min="0" max="600" step="50" value="500" data-unit=" 亿元"></label>
+</div><div class="result"><span>每股价值 <strong id="est">1,112.16 元</strong></span><span id="edge" aria-live="polite">报价高出估值 37.70%</span><button type="reset">恢复基准</button></div></form><noscript><p>脚本已关闭。上表保留了全部固定情景。</p></noscript>
+<h3>同一笔钱也可以等</h3>
+<p>令现金流现值等于报价，反解年化回报。假设股东能及时取得全部自由现金，保守约 3.35%，基准约 5.34%，较快增长两年就放缓约 5.18%。模型把富余资金当作今天即可取得，若公司迟迟不分配，回报会低一些。静态零增长、仍付五年工程款且计 500 亿元现金时，每股约值 908.07 元，隐含年化约 4.10%。这些是税费前的股权现金回报，留存资金长期低效会压低实际回报。</p>
+<p>同币种十年国债约 1.55%，基准多约 3.79 个百分点。国债有到期日，股票要承担数十年需求和资金配置风险，这个差额只作参照。等下一份年报可能错过涨价收益和分红，却能先看到直销后的单位毛利。未提供其他可投机会，我选择保留资金，不给等待虚构一个收益率。<sup><a href="#ref-rate" title="中债国债收益率曲线" aria-label="资料 62">[62]</a></sup></p>
+</section>
+<section id="buy" class="chapter" aria-labelledby="t-buy"><div class="folio">第 11 章</div><h2 id="t-buy">买入策略</h2>
+<p><strong>等待，现价不新买，也不建议凭跌幅加仓。</strong>即使按基准，现金回报也达不到本次模型采用的 7% 折现率。若未来证据能支持更长的增长期，或者报价相对更新后的估值留出足够余地，再评估第一笔。</p>
+<table class="screening words"><thead><tr><th scope="col">选择</th><th scope="col">何时考虑</th><th scope="col">目前的取舍</th></tr></thead><tbody><tr><th scope="row">继续等</th><td data-label="何时考虑"><div>跟踪年度销量、净价、同业资金变动以及两轮旺季后的退换货和回款。</div></td><td data-label="目前的取舍"><div>不承担业务走弱的损失，代价是可能错过分红和上涨。</div></td></tr><tr><th scope="row">一次买入</th><td data-label="何时考虑"><div>经营者的疑点消除，报价符合自己的回报和误差要求，且能承担压力情景。</div></td><td data-label="目前的取舍"><div>当前报价高于基准。1,112 元附近只够匹配基准假设，尚未给误判留折让。</div></td></tr><tr><th scope="row">分批或加仓</th><td data-label="何时考虑"><div>首笔条件已成立，下一笔要等新的回款、终端补货或工程收益证据。</div></td><td data-label="目前的取舍"><div>拆单改变不了出价过高的问题。没有持仓与资金期限信息，不定金额或比例。</div></td></tr></tbody></table>
+<h3>对照不为清单</h3>
+<p>在本次研究方法内，第 1、2、3、5、9 条未发现违反。可以说明谁付钱和钱的去向，估值不靠短期转售、跌幅、名人持仓或单年净利润。第 4 条是等待的理由。按 7% 折现，今天的报价需要更快、更持久的增长。若显著降低折现率，结论也会变化。</p>
+<p>第 6 条缺融资、备用金、资金期限和组合集中度资料。第 7 条要有原持仓理由才能复核。第 8 条未见既往决策记录。个人动机和风险承受力都未知，以上不构成下单安排。</p>
+</section>
+<section id="act" class="chapter" aria-labelledby="t-act"><div class="folio">第 12 章</div><h2 id="t-act">复核条件</h2>
+<p>本次为首次建档，没有可比较的旧估值或已确认交易。默认在 2026 年年报披露后复核，先把全年股东现金与 2025 年的 715.41 亿元估算同口径比较。到 2027 年报再核对本次首年预测 728.96 亿元，分别解释价格、销量、费用、再投资与实际股数的影响。</p>
+<table class="screening words"><thead><tr><th scope="col">观察项</th><th scope="col">查什么</th><th scope="col">什么会改变判断</th></tr></thead><tbody><tr><th scope="row">收入质量</th><td data-label="查什么"><div>年报分产品、分渠道表及经营数据公告。交叉看同款成交价、吨毛利、折扣和回款。</div></td><td data-label="什么会改变判断"><div>量价、回款共同改善且未加大补贴，才延长增长期。若吨毛利和收现再降，先改用保守情景并追查顾客流失。</div></td></tr><tr><th scope="row">资本使用</th><td data-label="查什么"><div>在建工程、存货附注、基金实缴、回购价格及后续分红规划。</div></td><td data-label="什么会改变判断"><div>若建设期拉长或基酒积压，推后现金回收。新增资金连续赚不回成本，下调管理层和增长判断。</div></td></tr><tr><th scope="row">服务与治理</th><td data-label="查什么"><div>查跨店换货、鉴定复核、留置后续公告及关联交易的独立定价。</div></td><td data-label="什么会改变判断"><div>如查实重大欺骗、侵占或分配受阻，立即复核，必要时撤下估值并移出候选池。</div></td></tr><tr><th scope="row">已有持仓时</th><td data-label="查什么"><div>若有持仓，对照原始买入理由、用钱期限、税费和同风险替代机会。</div></td><td data-label="什么会改变判断"><div>逻辑仍成立且能承受波动，可继续跟踪。集中度超限时评估减仓。若溢价永久消失或股东现金无法合理估算，停止加仓并复核退出，不等回本。</div></td></tr></tbody></table>
+<p>纯粹的价格变化只重算回报与机会成本。经营和治理出现新证据，另存一版研究，保留这次预测供对照。</p>
+</section>
+<section id="sources" class="chapter" aria-labelledby="t-sources"><div class="folio">第 13 章</div><h2 id="t-sources">资料来源</h2>
+<p>编号按正文首次引用排序。年报优先沿用披露当期口径，金额由原表人民币元或万元换算。季度数单列，销售与股价分开。原文链接需要联网，正文、数据、目录与试算均可离线使用。</p>
+<ol>
+<li id="ref-q3"><b>01</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-11/10/2cc56d1a831c4563abd5f9fc75f45116.pdf">贵州茅台 2026 年第三季度报告</a><time datetime="2026-10-31">2026-10-31</time><p>第 1–3 页主要指标及渠道。第 5–12 页合并资产负债表、利润表和现金流量表，未经审计。</p></div></li>
+<li id="ref-div"><b>02</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-12-12/1225720858.PDF">贵州茅台 2026 年中期权益分派实施公告</a><time datetime="2026-12-12">2026-12-12</time><p>第 1–2 页，股本、除息日、含税金额。</p></div></li>
+<li id="ref-close"><b>03</b><div><a target="_blank" rel="noopener noreferrer" href="https://m.sohu.com/a/1119896200_121319643">证券之星，贵州茅台收盘行情</a><time datetime="2026-12-25">2026-12-25</time><p>搜狐转载，当日 A 股人民币收盘价及成交额。</p></div></li>
+<li id="ref-25"><b>04</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-04/17/1b9fae59825c41bf9a776892a00565f7.pdf">贵州茅台 2025 年年度报告</a><time datetime="2026-04-17">2026-04-17</time><p>第 6、9–18、20、25–29、32–34、47、57–66、83、91、107–116、120 页。主要指标、产品量价、合并报表及现金流量表补充资料。另见存货、利息、费用、租赁及子公司持股。</p></div></li>
+<li id="ref-h1"><b>05</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-08/17/277c9b776bff4ae89dde75e987437760.pdf">贵州茅台 2026 年半年度报告</a><time datetime="2026-08-15">2026-08-15</time><p>第 5–10、13–15、21、26–35、50–53、60–61、65、74–75、79–82、101 页。含代售、税项、现金、基金承诺与在建工程。</p></div></li>
+<li id="ref-17"><b>06</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2018-03-28/1204526780.PDF">贵州茅台 2017 年年度报告</a><time datetime="2018-03-28">2018-03-28</time><p>第 4、7、11、45、48–52、85 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-24"><b>07</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2025-04/08/8055b7bed7db41bdbc617f4c9b9ec591.pdf">贵州茅台 2024 年年度报告</a><time datetime="2025-04-03">2025-04-03</time><p>第 5、9、14–15、21、25–26、63–68、114–116 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-shop"><b>08</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2018-12-25/1205688043.PDF">华致酒行招股说明书</a><time datetime="2018-12-25">2018-12-25</time><p>第 209、294、308、535、674 页，茅台经销条款、飞天按来源采购的数量和均价、恢复供货。</p></div></li>
+<li id="ref-risk"><b>09</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-08-15/1225475863.PDF">贵州茅台对集团财务公司的风险评估</a><time datetime="2026-08-15">2026-08-15</time><p>第 1、7–8 页，股权、监管指标、存贷款。董事会自行评估。</p></div></li>
+<li id="ref-p1"><b>10</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-03-31/1225055491.PDF">贵州茅台重大事项公告，临 2026-006</a><time datetime="2026-03-31">2026-03-31</time><p>第 1 页，飞天 53 度 500 毫升（2026）合同价与自营零售价。</p></div></li>
+<li id="ref-p2"><b>11</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-07-18/1225431263.PDF">贵州茅台重大事项公告，临 2026-028</a><time datetime="2026-07-18">2026-07-18</time><p>第 1 页，同款合同价和 i 茅台零售价。</p></div></li>
+<li id="ref-case"><b>12</b><div><a target="_blank" rel="noopener noreferrer" href="https://finance.sina.com.cn/jjxw/2026-01-19/doc-inhhuvac8145979.shtml">时代财经对 i 茅台购酒者的采访</a><time datetime="2026-01-19">2026-01-19</time><p>1 月初整箱下单及提货后转卖，受访者自述。新浪转载。</p></div></li>
+<li id="ref-op"><b>13</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/attachDir/2026/01/2026011517203741701.pdf">贵州茅台酒市场化运营方案</a><time datetime="2026-01-14">2026-01-14</time><p>第 2–4 页，经销、代售与寄售的物权及渠道安排。</p></div></li>
+<li id="ref-nov"><b>14</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/2026-11/10/article_2026111021184532076.html">王莉在第三季度业绩说明会答问</a><time datetime="2026-11-10">2026-11-10</time><p>问题一、三至六，渠道库存、日常售卖、应收清分、预收政策与分红。</p></div></li>
+<li id="ref-qold"><b>15</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2025-10-30/1224764517.PDF">贵州茅台 2025 年第三季度报告</a><time datetime="2025-10-30">2025-10-30</time><p>第 3 页，销售情况及平台口径。</p></div></li>
+<li id="ref-wly"><b>16</b><div><a target="_blank" rel="noopener noreferrer" href="https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-30/7b179575-3e07-4607-8d7e-d1bb9c4c8786.PDF">五粮液 2025 年年度报告</a><time datetime="2026-04-30">2026-04-30</time><p>第 7、11、56–57 页，行业数据、产能和合并利润表。</p></div></li>
+<li id="ref-ind"><b>17</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.askci.com/news/data/chanxiao/20261221/151249279783716915370376.shtml">中商产业研究院，2026 年 11 月全国白酒产量</a><time datetime="2026-12-21">2026-12-21</time><p>正文，1 至 11 月折 65 度商品量及同比。</p></div></li>
+<li id="ref-y15"><b>18</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2016-03-24/1202072290.PDF">贵州茅台 2015 年年报</a><time datetime="2016-03-24">2016-03-24</time><p>第 7–9、38、44 页。2014–2015 年预收款及合并现金流。</p></div></li>
+<li id="ref-w14"><b>19</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2015-05-04/1200957805.PDF">五粮液 2014 年年度报告修订版</a><time datetime="2015-05-04">2015-05-04</time><p>第 7、47–48 页，合并利润表。</p></div></li>
+<li id="ref-l14"><b>20</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2016-04-28/1202259365.PDF">泸州老窖 2015 年年报</a><time datetime="2016-04-28">2016-04-28</time><p>第 6、64–65 页，合并利润表上年栏。</p></div></li>
+<li id="ref-lz"><b>21</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-04-29/1225240660.PDF">泸州老窖 2025 年年度报告</a><time datetime="2026-04-29">2026-04-29</time><p>第 79–80 页，合并利润表。</p></div></li>
+<li id="ref-f14"><b>22</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2015-03-31/1200765954.PDF">山西汾酒 2014 年年报摘要</a><time datetime="2015-03-31">2015-03-31</time><p>第 2–3 页，主要财务数据及收入成本。</p></div></li>
+<li id="ref-fen"><b>23</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-04-23/1225156714.PDF">山西汾酒 2025 年年度报告</a><time datetime="2026-04-23">2026-04-23</time><p>第 53–54 页，合并利润表。</p></div></li>
+<li id="ref-err"><b>24</b><div><a target="_blank" rel="noopener noreferrer" href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-30/fa947a59-9cc8-40c5-aac9-33e1b86f39e3.PDF">五粮液前期会计差错更正公告</a><time datetime="2026-04-30">2026-04-30</time><p>更正范围及 2025 年一季、半年、前三季影响。</p></div></li>
+<li id="ref-retail"><b>25</b><div><a target="_blank" rel="noopener noreferrer" href="https://finance.sina.com.cn/chanjing/jync/2026-12-25/doc-inkfikve7143211.shtml">新浪财经《酒价内参》终端零售样本</a><time datetime="2026-12-25">2026-12-25</time><p>过去 24 小时按成交量加权，包含可计量的 i 茅台成交。</p></div></li>
+<li id="ref-lza"><b>26</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2022-07-13/1214013283.PDF">泸州老窖智能酿造技改项目一期投资公告</a><time datetime="2022-07-13">2022-07-13</time><p>项目概况、预算与产能目标。</p></div></li>
+<li id="ref-lzb"><b>27</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-08-26/1225501255.PDF">泸州老窖 2026 年半年度报告</a><time datetime="2026-08-26">2026-08-26</time><p>重大非股权投资表，智能酿造一期项目进度。</p></div></li>
+<li id="ref-shop2"><b>28</b><div><a target="_blank" rel="noopener noreferrer" href="https://finance.sina.com.cn/roll/2026-11-30/doc-inkappxe9940718.shtml">北京市场团购渠道走访</a><time datetime="2026-11-30">2026-11-30</time><p>新浪财经转载，单一城市线下报价。</p></div></li>
+<li id="ref-batch"><b>29</b><div><a target="_blank" rel="noopener noreferrer" href="https://m.thepaper.cn/newsDetail_forward_32162078">澎湃新闻跟踪飞天批发价</a><time datetime="2025-12-12">2025-12-12</time><p>当日散瓶、原箱参考报价。</p></div></li>
+<li id="ref-comm"><b>30</b><div><a target="_blank" rel="noopener noreferrer" href="https://finance.eastmoney.com/a/202612263965117473.html">全国渠道商会现场报道，2027 年代售提佣安排</a><time datetime="2026-12-26">2026-12-26</time><p>21 财经现场报道，东方财富转载。产品范围、基础和激励费率，以日后执行合同为准。</p></div></li>
+<li id="ref-fake"><b>31</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtjt/2024-06/22/article_2024062211160213169.html">茅台对两家自营店鉴定失误的说明</a><time datetime="2024-06-22">2024-06-22</time><p>核实过程、复鉴与整改。</p></div></li>
+<li id="ref-esg25"><b>32</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/attachDir/2026/04/2026041715553489911.pdf">贵州茅台 2025 年环境、社会及治理报告</a><time datetime="2026-04-17">2026-04-17</time><p>印刷页 48–49，线上预约鉴定和溯源。</p></div></li>
+<li id="ref-esg"><b>33</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/attachDir/2025/04/2025040817533888085.pdf">贵州茅台 2024 年环境、社会及治理报告</a><time datetime="2025-04-03">2025-04-03</time><p>印刷页 101，消费者投诉与先行换货，数据由公司披露。</p></div></li>
+<li id="ref-may"><b>34</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtjt/2026-05/12/article_2026051211582697533.html">茅台业绩说明会回顾 2025 年市场变化</a><time datetime="2026-05-12">2026-05-12</time><p>5 月 11 日会议，年末价格和暂停分销。</p></div></li>
+<li id="ref-offer"><b>35</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.nbd.com.cn/articles/2026-01-23/4232774.html">每日经济新闻报道马年经典版印刷错误</a><time datetime="2026-01-23">2026-01-23</time><p>公司修正与换货方案。</p></div></li>
+<li id="ref-fix"><b>36</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.nbd.com.cn/articles/2026-03-03/4276931.html">每日经济新闻回访多地自营店</a><time datetime="2026-03-03">2026-03-03</time><p>当地库存与能否跨店换内盒。</p></div></li>
+<li id="ref-court"><b>37</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.news.cn/2021-09/23/c_1127894231.htm">新华社，袁仁国受贿案一审宣判</a><time datetime="2021-09-23">2021-09-23</time><p>经销权和增配等事实，区分前任与现任责任。</p></div></li>
+<li id="ref-ding"><b>38</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.spp.gov.cn/spp/qwfb/202605/t20260508_727029.shtml">最高人民检察院披露丁雄军案</a><time datetime="2026-05-08">2026-05-08</time><p>检察机关提起公诉，限于公告所载进展。</p></div></li>
+<li id="ref-brand"><b>39</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/articleFileDir/2026-05/22/5f80dd926cc040b2ade67fd916be41ce.pdf">贵州茅台关于续签商标许可使用协议的公告</a><time datetime="2026-05-22">2026-05-22</time><p>第 2–4 页，许可范围、收费基数与表决回避。</p></div></li>
+<li id="ref-vote"><b>40</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-06/12/c28431c0a622470f9eda2b06c8050e2e.pdf">贵州茅台 2025 年年度股东会决议</a><time datetime="2026-06-12">2026-06-12</time><p>第 4–6 页，第六项议案的表决结果和关联方回避。</p></div></li>
+<li id="ref-old"><b>41</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/2024-09/10/article_2024091000045812216.html">张德芹谈股东回报</a><time datetime="2024-09-10">2024-09-10</time><p>9 月 9 日半年度业绩说明会，现金分红规划。</p></div></li>
+<li id="ref-plan"><b>42</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtjt/2024-11/27/article_2024112721203337241.html">贵州茅台 2024 年第一次临时股东大会</a><time datetime="2024-11-27">2024-11-27</time><p>2024 至 2026 年现金分红回报规划获批。</p></div></li>
+<li id="ref-divm"><b>43</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/articleFileDir/2025-12/24/ae7bce82cd4d48328d993c00ac6f6882.pdf">贵州茅台 2025 年中期权益分派实施公告</a><time datetime="2025-12-11">2025-12-11</time><p>第 1–2 页，实际派息基数及金额。</p></div></li>
+<li id="ref-div25"><b>44</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-06-22/1225379934.PDF">贵州茅台 2025 年年度权益分派实施公告</a><time datetime="2026-06-22">2026-06-22</time><p>第 1–2 页，最终每股分配额及除息日。</p></div></li>
+<li id="ref-chen"><b>45</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/2025-12/28/article_2025122823530898850.html">陈华在全国经销商大会谈市场化改革</a><time datetime="2025-12-28">2025-12-28</time><p>便利、公平购酒与渠道调整。</p></div></li>
+<li id="ref-dec"><b>46</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/2026-12/19/article_2026121915335276623.html">贵州茅台酒市场工作会</a><time datetime="2026-12-19">2026-12-19</time><p>12 月 14 日会议，公司对渠道协同、服务与未来工作的说明。</p></div></li>
+<li id="ref-board"><b>47</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/qygk/ldjs/index.html">贵州茅台领导介绍</a><time datetime="2026-12-27">2026-12-27</time><p>访问日。用于核实集团与上市公司现职，任职起点见定期报告。</p></div></li>
+<li id="ref-target"><b>48</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/mtgf/2025-05/13/article_2025051300424723320.html">王莉在 2024 年度及 2025 年一季度业绩说明会答问</a><time datetime="2025-05-13">2025-05-13</time><p>5 月 12 日会议，营业总收入目标与产能释放。</p></div></li>
+<li id="ref-lead"><b>49</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-06/12/d7a4edcf1975466585f4c631bfa3296f.pdf">贵州茅台第五届董事会第一次会议决议</a><time datetime="2026-06-12">2026-06-12</time><p>第 1–5 页，董事长与高管聘任、简历。</p></div></li>
+<li id="ref-inve"><b>50</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-03-14/1225009431.PDF">贵州茅台关于高级管理人员被留置的公告</a><time datetime="2026-03-14">2026-03-14</time><p>第 1 页，蒋焰被留置。</p></div></li>
+<li id="ref-ym"><b>51</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-03-31/1225055453.PDF">贵州茅台第四届董事会 2026 年第四次会议决议</a><time datetime="2026-03-31">2026-03-31</time><p>第 1 页，免职表决。</p></div></li>
+<li id="ref-benef"><b>52</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-06/12/4fd2842bc7c94891905398b463ebc6cd.pdf">贵州茅台董事、高级管理人员薪酬管理办法</a><time datetime="2026-06-12">2026-06-12</time><p>第 15、22–23 条，绩效结构、追索扣回。</p></div></li>
+<li id="ref-y13"><b>53</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2014-03-25/63720184.PDF">贵州茅台 2013 年年报</a><time datetime="2014-03-25">2014-03-25</time><p>第 9、50–51、99–100 页。2012–2013 年预收款、销售费用及资本支出。</p></div></li>
+<li id="ref-2014"><b>54</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.nbd.com.cn/articles/2014-12-24/885752.html">每日经济新闻，飞天茅台经销商调查</a><time datetime="2014-12-24">2014-12-24</time><p>批价接近出厂价，局部倒挂。</p></div></li>
+<li id="ref-16"><b>55</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/uploadfile/2017/0417/20170417031611269.pdf">贵州茅台 2016 年年度报告</a><time datetime="2017-04-15">2017-04-15</time><p>第 5、8、11–12、41–50、83 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-18"><b>56</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2019-03-29/1205958206.PDF">贵州茅台 2018 年年度报告</a><time datetime="2019-03-29">2019-03-29</time><p>第 5–6、9、14、55–60、96 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-19"><b>57</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2020-04-22/1207552562.PDF">贵州茅台 2019 年年度报告</a><time datetime="2020-04-22">2020-04-22</time><p>第 5、8、13、56–61、103–104 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-20"><b>58</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2021-03-31/1209495421.PDF">贵州茅台 2020 年年度报告</a><time datetime="2021-03-31">2021-03-31</time><p>第 5、8、13、53–58、100–101 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-21"><b>59</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2022-03/31/526984.pdf">贵州茅台 2021 年年度报告</a><time datetime="2022-03-31">2022-03-31</time><p>第 5、8、14、54–59、104–105 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-22"><b>60</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2023-03/31/555219.pdf">贵州茅台 2022 年年度报告</a><time datetime="2023-03-31">2023-03-31</time><p>第 5、9、14、58–63、105–107 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-23"><b>61</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2024-05/07/e7471b99e4e84c7e9dcf1e591174c08e.pdf">贵州茅台 2023 年年度报告</a><time datetime="2024-04-03">2024-04-03</time><p>第 5、9、15、63–68、114–117 页。主要指标、产品量价、合并报表及现金流量表补充资料。</p></div></li>
+<li id="ref-rate"><b>62</b><div><a target="_blank" rel="noopener noreferrer" href="https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=cn_ZH">中债国债收益率曲线</a><time datetime="2026-12-25">2026-12-25</time><p>中债国债收益率曲线，10 年期为 1.5497%。网页滚动更新，本文记录当日值。</p></div></li>
+<li id="ref-erp"><b>63</b><div><a target="_blank" rel="noopener noreferrer" href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html">纽约大学 Stern 商学院，Damodaran 国家风险溢价表</a><time datetime="2026-01-05">2026-01-05</time><p>China 行，评级法股票风险溢价为 5.14%，其中国家风险溢价为 0.91%。日期取自表头。</p></div></li>
+<li id="ref-plant"><b>64</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2022-12-15/1215359784.PDF">茅台酒“十四五”技改建设项目公告</a><time datetime="2022-12-15">2022-12-15</time><p>第 1–2 页，预算、建设规模及拟新增产能。</p></div></li>
+<li id="ref-q1"><b>65</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutai.com.cn/mtgf/articleFileDir/2026-04/27/caf6cef38da94e9e9e71949ad0064f77.pdf">贵州茅台 2026 年第一季度报告</a><time datetime="2026-04-25">2026-04-25</time><p>第 1、8–12 页，主要指标和合并报表。</p></div></li>
+<li id="ref-buy"><b>66</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-05-28/1225333825.PDF">贵州茅台回购实施结果及股份变动公告</a><time datetime="2026-05-28">2026-05-28</time><p>第 1–3 页，第二轮回购、均价与注销数量。</p></div></li>
+<li id="ref-mtfund"><b>67</b><div><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2023-06-14/1217056279.PDF">贵州茅台 2022 年度股东大会决议</a><time datetime="2023-06-14">2023-06-14</time><p>第 4、8 页，出资设立产业基金投票及回避。</p></div></li>
+<li id="ref-funddoc"><b>68</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.moutaichina.com/maotaigf/fileDir/resource/cms/article/408428/559704/2023060614143257837.pdf">贵州茅台 2022 年度股东大会会议资料</a><time datetime="2023-06-03">2023-06-03</time><p>印刷页 36–37、44–47、50–53，商标、基金收费与实缴安排。</p></div></li>
+<li id="ref-latest"><b>69</b><div><a target="_blank" rel="noopener noreferrer" href="https://www.stcn.com/article/detail/4330957.html">证券时报报道贵州茅台三季度业绩会</a><time datetime="2026-11-11">2026-11-11</time><p>销售量和产品结构对平均吨价的影响。</p></div></li>
+<li id="ref-px2"><b>70</b><div><a target="_blank" rel="noopener noreferrer" href="https://f10.10jqka.com.cn/600519/Funds/">同花顺，贵州茅台历史资金数据</a><time datetime="2026-12-25">2026-12-25</time><p>20261225 行，收盘价。行情页会滚动更新。</p></div></li>
+</ol></section><footer>贵州茅台　600519.SH　首次研究<a href="#top">回到摘要</a></footer></main></div>
+<script>// 没有脚本时保留普通锚点目录，正文和引用照常可读。
+(() => {
+  const outline = document.getElementById('outline');
+  const menu = document.querySelector('.menu');
+  const mast = document.querySelector('.mast');
+  const progress = document.querySelector('.progress');
+  const links = [...outline.querySelectorAll('a')];
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+  document.documentElement.classList.add('js');
+  function toggle(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    outline.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => toggle(!outline.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && outline.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== menu && !outline.contains(event.target)) toggle(false);
+  });
+
+  let current, frame;
+  function update() {
+    frame = null;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const position = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    progress.style.transform = 'scaleX(' + position + ')';
+    let index = chapters.length - 1;
+    const threshold = mast.offsetHeight + 32;
+    if (position < 1) {
+      while (index > 0 && chapters[index].getBoundingClientRect().top > threshold) index--;
+    } else {
+      // 文末短章可能无法滚到页顶。点击目录时仍应标出读者选中的章节。
+      const target = links.findIndex(link => link.hash === location.hash);
+      if (target > 0 && chapters[target].getBoundingClientRect().top >= 0) index = target;
+    }
+    const link = links[index];
+    if (link === current) return;
+    current?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    current = link;
+    if (link.offsetTop < outline.scrollTop ||
+        link.offsetTop + link.offsetHeight > outline.scrollTop + outline.clientHeight) {
+      outline.scrollTop = link.offsetTop - outline.clientHeight / 2;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  update();
+})();
+</script>
+<script type="application/json" id="cashflow-model">{"basis": "FCFE", "shares": 12.50081601, "unit": "亿元人民币、亿股、元/股", "conservative": {"flows": [607.7219, 607.7219, 607.7219, 607.7219, 607.7219], "rate": 0.07, "terminal": {"cash": 647.7219, "growth": 0}, "adjustment": 0, "value": 727.0855034816318}, "base": {"flows": [728.9555625, 748.1794515624999, 767.8839378515625, 788.0810362978515, 808.7830622052976], "rate": 0.07, "terminal": {"cash": 863.701783995034, "growth": 0.01}, "adjustment": 500, "value": 1112.1601545445758}}</script>
+<script>
+(() => {
+ const form=document.getElementById('try'), $=id=>document.getElementById(id);
+ function show(){
+  const [r,g,n,m,t,extra]=Array.from(form.querySelectorAll('input')).map((el,i)=>{
+   $('out-'+el.id).textContent=el.value+el.dataset.unit;
+   return +el.value/([0,1,3,4].includes(i)?100:1);
+  });
+  let sales=1713.55,pv=extra;
+  const last=Math.max(5,n);
+  for(let i=1;i<=last;i++){
+   const gain=sales*(i<=n?g:t);
+   sales+=gain;
+   pv+=(sales*m-Math.max(i<=5?40:0,0.4*gain)-0.5*gain)/Math.pow(1+r,i);
+  }
+  pv+=sales*((1+t)*m-.9*t)/(r-t)/Math.pow(1+r,last);
+  const v=pv/12.50081601,delta=1531.49/v-1;
+  $('est').textContent=v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 元';
+  $('edge').textContent=(delta>0?'报价高出估值 ':'报价低于估值 ')+Math.abs(delta*100).toFixed(2)+'%';
+ }
+ form.addEventListener('input',show);
+ form.addEventListener('reset',()=>requestAnimationFrame(show));
+ show();
+})();
+</script></body></html>

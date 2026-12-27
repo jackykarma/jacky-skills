@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, dirname, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { presentValue } from './discount.mjs';
+import { presentValue, rateSensitivity } from './discount.mjs';
 
 const renderer = fileURLToPath(new URL('render.mjs', import.meta.url));
 const sample = name => JSON.parse(readFileSync(new URL('../assets/' + name + '.json', import.meta.url), 'utf8'));
@@ -255,6 +255,7 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   for (const member of [report, files['衡材/衡材-2026-05-06.html']]) {
     assert.doesNotMatch(member, /现有资料没有逐项记录|缺少逐年的利润与现金流|原记录未单列买入策略/);
     assert.match(member, /逐年对照/);
+    assert.match(member, /<h3>折现率怎么定<\/h3>/);
   }
   assert.match(report, /每股折现值 36/);
   assert.match(report, /每股折现值 48/);
@@ -367,6 +368,42 @@ test('商业模式和文化都好也不能绕过股东现金流，缺少依据�
   render({...data,screening:[{...company,dcf:['无法估算','新支出待核实'],research}]}, /折现依据/);
   data.sources.find(s => s.id === 'F').date = null;
   invalid(['可折现','净现金[F]']);
+});
+
+test('折现率依据写进估值假设，单独列示只改变折现率的结果', () => {
+  const data = sample('annual');
+  const [html] = Object.values(render(data));
+  const model = html.match(/>估值假设与再投资<\/h2>(.*?)<\/section>/s)[1];
+  assert.match(model, /<h3>折现率怎么定<\/h3>.*利率基准.*href="#src-F".*风险补偿.*β.*3% \+ 1 × 7% = 10%.*利率变化与局限/s);
+  assert.match(html, /9% 时为 52\.22\d*，10% 时为 47，11% 时为 42\.72\d*/);
+});
+
+test('归档前核对折现率说明和利率出处，初筛不要求填写估值', () => {
+  const data = sample('annual');
+  const v = data.screening[0].research.valuation;
+  const basis = v.rateBasis;
+  delete v.rateBasis;
+  assert.deepEqual(render(data, null, true).research, ['安材 X04']);
+  render(data, /折现率依据缺少利率基准/);
+  for (const field of ['benchmark','risk','calculation','review']) {
+    v.rateBasis = {...basis, [field]:' [F] '};
+    render(data, /折现率依据缺少/);
+  }
+  v.rateBasis = {...basis, benchmark:'十年期国债 3%'};
+  render(data, /利率基准须有注明日期的出处/);
+  data.sources.push({id:'R',date:null,title:'未注明日期的利率',detail:'练习数据'});
+  v.rateBasis.benchmark += '[R]';
+  render(data, /利率基准须有注明日期的出处/);
+});
+
+test('利率试算保留权益调整和终值，接近永续增长率或零时自动缩小幅度', () => {
+  const model = {basis:'FCFF', shares:2, adjustment:-10, unit:'元、股',
+    base:{flows:[], rate:0.025, terminal:{cash:1, growth:0.02}}};
+  const before = structuredClone(model);
+  assert.match(rateSensitivity(model), /2\.25% 时为 195，2\.5% 时为 95，2\.75% 时为 61\.666.*高于永续增长率.*0\.25 个百分点/);
+  assert.deepEqual(model, before);
+  model.base = {flows:[101],rate:0.01,terminal:null};
+  assert.match(rateSensitivity(model), /0\.5% 时为 .*1% 时为 45，1\.5% 时为 .*高于零.*0\.5 个百分点/);
 });
 
 test('折现包含明确预测期、剩余现金、权益调整和稀释股数，允许前期现金流为负', () => {

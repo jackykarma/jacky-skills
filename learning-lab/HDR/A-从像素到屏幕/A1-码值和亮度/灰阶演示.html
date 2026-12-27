@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个 573，能有多亮？ · HDR 影像课</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#172f39;font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(900px,92%);margin:4vh auto}header,section,.bar{display:flex;justify-content:space-between;gap:16px}header{border-bottom:1px solid #cdd3cb;padding-bottom:12px;letter-spacing:.05em}
+h1{font:700 clamp(26px,4vw,38px)/1.4 SimSun,serif;margin-bottom:0}p{margin:12px 0}header,small,footer{font-size:14px;color:#4e6368}
+section{background:#142e39;color:white;padding:22px;border-radius:10px;margin:22px 0}
+article{flex:1;min-width:0}article b{font:700 clamp(20px,4vw,32px)/1.3 Consolas,monospace;display:inline-block}article small{color:#dae5e4}
+.patch{height:clamp(80px,20vh,185px);border-radius:5px;margin:12px 0}
+.bar{align-items:center;margin-top:20px;flex-wrap:wrap;gap:8px}
+output{font:bold 22px Consolas,monospace;color:#ae431c}
+input{width:100%;height:24px;margin:8px 0 0;accent-color:#ae431c;cursor:pointer}
+button{font:inherit;color:#172f39;border:1px solid #a8b9ba;background:none;padding:5px 12px;cursor:pointer;border-radius:6px}
+button:hover{border-color:#ae431c}
+button:focus-visible,input:focus-visible{outline:3px solid #168193;outline-offset:3px}
+footer{border-top:1px solid #cdd3cb;padding-top:14px;margin-top:24px}
+#note{min-height:3.6em}a{color:#28616a}
+@media(max-width:550px){body{font-size:15px}section{padding:12px;gap:12px}.bar{margin-top:8px}article b{display:block}small{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>HDR 影像课</strong><span>A1　中性灰</span></header>
+<h1>同一个 573，能有多亮？</h1>
+<p>假设两个视频都用 10 位窄范围编码。拖动滑块，左右两边读同一个灰阶码值，分别按 PQ 和一种简化的 SDR 规则算亮度。</p>
+<section>
+<article>PQ 参考曲线<div id="a" class="patch"></div><b id="pq"></b> 尼特<br><small>码值 <span id="left"></span></small></article>
+<article>SDR 示例曲线<div id="b" class="patch"></div><b id="sdr"></b> 尼特<br><small>码值 <span id="right"></span></small></article>
+</section>
+<div class="bar"><label for="code">中性灰码值　<output id="value" for="code"></output></label><button id="reset">回到 573</button></div>
+<input type="range" id="code" min="64" max="940" value="573" aria-label="中性灰码值">
+<div class="bar" style="margin-top:0"><small>64　黑</small><small>940　标称上限</small></div>
+<p id="note"></p>
+<p>上次记录的 SDR 副本做过亮度映射，同一位置的码值变成了 934。点下面的按钮，只换右侧的码值，看它怎样接近 100 尼特。</p>
+<button id="mapped">看两份文件的记录值</button>
+<footer>只比较中性灰。左侧按 <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I%21%21PDF-E.pdf">ITU-R BT.2100-3</a> 的 PQ 参考曲线计算。右侧假设理想黑、峰值 100 尼特、指数 2.4。灰块用同一个对数刻度压缩到网页能显示的范围，方便对照。读数是计算值，实际发光亮度要另测。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(compare=false){
+ const code=+el('code').value,right=compare?934:code;
+ const n=(code-64)/876,r=n**(32/2523);
+ const pq=10000*(Math.max(0,r-3424/4096)/(2413/128-2392/128*r))**(16384/2610);
+ const sdr=100*((right-64)/876)**2.4;
+ for(const [id,v] of Object.entries({pq:pq.toFixed(1),sdr:sdr.toFixed(1),left:code,right,value:code}))el(id).textContent=v;
+ for(const [id,v] of [['a',pq],['b',sdr]]){
+  const g=Math.round(255*Math.log1p(v)/Math.log1p(10000));
+  el(id).style.backgroundColor='rgb('+g+','+g+','+g+')';
+ }
+ el('note').textContent=compare?'左侧保留 573，右侧换成 SDR 副本里的 934。两份文件存的数已经不同了。拖动滑块，恢复同码值对照。':
+ code===573?'左侧约 203.7 尼特，右侧约 27.2 尼特。只知道视频是 10 位，还得查文件用哪条曲线，才能把 573 换成亮度。':
+ '两边都先算 ('+code+' − 64) ÷ 876 ≈ '+n.toFixed(4)+'，再按各自的曲线换算。'+(code===64?'在这个模型里，两条曲线都从零开始。':'');
+ el('value').textContent=compare?'573 / 934':code;
+}
+el('code').oninput=()=>draw();
+el('reset').onclick=()=>{el('code').value=573;draw()};
+el('mapped').onclick=()=>{el('code').value=573;draw(true)};
+draw();
+</script>
+</body>
+</html>

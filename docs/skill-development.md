@@ -8,7 +8,7 @@
 
 ## 添加技能
 
-以计划中的 `video-storyboard` 为例。
+以已有的 [video-storyboard](../skills/video-storyboard/SKILL.md) 为例。
 
 1. 创建 `skills/video-storyboard/SKILL.md`，按[技能格式](../skills/README.md)填写名称、触发场景与执行步骤。目录名与 `name` 保持一致。
 2. 有分镜表模板时，放在该技能的 `assets/` 中，在 `SKILL.md` 中说明使用时机。专用脚本放在 `scripts/`，按需读取的资料放在 `references/`。

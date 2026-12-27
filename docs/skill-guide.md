@@ -6,7 +6,7 @@
 | [股票投资](#股票投资技能包) · `investing` | [完整投研](#从一份名单开始)、[核对投资原则](#核对投资原则)、[筛选](#筛选候选公司)、[公司研究](#深入研究公司)、[行业](#看行业利润流向)、[商业模式](#算清一笔订单)、[护城河](#检验竞争优势)、[企业文化](#核实管理层的承诺)、[财务](#追查利润去了哪里)、[估值](#估算每股价值)、[买入计划](#检查买入计划)、[持仓复核](#复核已有持仓)、[出报告](#归档投研报告) |
 | [学习成长](#学习成长技能包) · `learning` | [开始学习](#开始学习)、[续学和复测](#续学和复测) |
 | [产品需求开发](#产品需求开发技能包) · `product` | 暂无专属技能，可用基础技能整理需求、画流程图 |
-| [视频制作](#视频制作技能包) · `video` | 暂无专属技能，可用基础技能整理选题、修改口播稿 |
+| [视频制作](#视频制作技能包) · `video` | [经营与选题](#经营与选题)、[制作与配音](#制作与配音)、[审片发布与复盘](#审片发布与复盘) |
 
 ## 怎么调用
 
@@ -252,7 +252,7 @@ $learning-coach 给我建一个用英语接客户电话的计划。今天有 10 
 
 ### 笔记和复习
 
-讲过的知识点各有一份[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A1-阻塞与挂起.md)，答疑和补讲也写在里面。可以从进度里的目录打开笔记、重看演示，或让教练用一个案例串起整个模块。
+每个讲过的知识点都有自己的目录，[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)、演示和练习放在一起。答疑和补讲写回原笔记。可以从进度里打开笔记、重看演示，或让教练用一个案例串起整个模块。
 
 回顾已学内容时，教练会邀请你试一次[费曼式讲解](../packs/learning/README.md#费曼式讲解)。说“我来讲，你当初学者”就能交换角色。教练先听你讲，再根据你的原话追问。需要时可以对照第一次讲解和补讲后的版本。只想听就说“这次你讲”，想检验能不能用就说“换个场景让我练”。
 
@@ -272,7 +272,7 @@ $learning-coach 继续英语客户电话练习。今天只有 5 分钟，不能�
 用文字对话复测我上次漏掉的时区，结束后记下下次要练什么。
 ```
 
-每个目标默认放在 [`learning-lab/`](../learning-lab/) 下，例如 `learning-lab/Kotlin 协程/`。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。教练直接维护 [学习路线.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md) 和 [学习进度.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)，讲义和实验也放在同一目录。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
+每个目标默认放在 [`learning-lab/`](../learning-lab/) 下，例如 `learning-lab/Kotlin 协程/`。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。目标根目录放[学习路线.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md)和[学习进度.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)，讲义和实验按[模块和知识点](../packs/learning/README.md#文件放在哪里)存放。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
 
 ## 产品需求开发技能包
 
@@ -287,11 +287,43 @@ $pyramid-principle 整理成一页退款需求评审稿。已知未发货订单�
 
 ## 视频制作技能包
 
-[视频制作包](../packs/video/README.md)计划覆盖选题、脚本、分镜、剪辑、字幕和发布复盘。[清单](../packs/video/pack.json)目前只声明对基础包的依赖，暂无专属技能。
-
-准备口播时可以用 [pyramid-principle](#整理汇报) 从素材中提炼主旨，再用 [humanizer-zh](#润色中文) 把稿子改得更适合念出来。
+[视频制作包](../packs/video/README.md)的总入口是 [video-creation](../skills/video-creation/SKILL.md)。给它账号目标、现有素材、发布平台和预算。完整项目按[项目说明](../skills/video-creation/references/project.md)保存脚本、素材、时间轴和验收记录，审片通过后交付视频、字幕、封面和发布文案。
 
 ```text
-$humanizer-zh 把下面这句改成自然口播，保留操作顺序和按钮名。
-在开始进行浏览器更换之前，请先点击“导出档案”按钮，对学习记录进行备份。
+$video-creation 我有换机前后的录屏，想做一期给新手看的竖屏教程。
+教观众验证备份能不能恢复。先查演示能证明什么，再制作视频和封面。
+旁白像在帮朋友操作。请分别听干声和成片，听出合成腔就返工。
 ```
+
+### 经营与选题
+
+| 技能 | 准备什么，得到什么 | 调用示例 |
+| --- | --- | --- |
+| [创作准则](../skills/video-creation-principles/SKILL.md) | 从企划和预算判断是否值得拍，指出必须补的材料 | `$video-creation-principles 评估这份合作要求会不会误导观众。` |
+| [账号定位](../skills/video-strategy/SKILL.md) | 根据受众、经验和工时确定主栏目、排期和验证方式 | `$video-strategy 我每周能投入一天，有维修经验，怎样选栏目？` |
+| [市场调研](../skills/video-market/SKILL.md) | 从平台、搜索词和评论找未解决的问题，附样本和出处 | `$video-market 查近期换机教程里观众还在问什么。` |
+| [热门作品拆解](../skills/video-breakdown/SKILL.md) | 对照两条作品和可用的后台数据，找出值得验证的做法 | `$video-breakdown 对比这两段开场，标出什么时候第一次展示结果。` |
+| [变现分析](../skills/video-business-model/SKILL.md) | 根据分成、成本和退货记录估算保本条件 | `$video-business-model 按这份合作报价算最多能花多少工时。` |
+| [选题](../skills/video-topic/SKILL.md) | 从观众提问与可拍材料选主问题，给出第一镜和取舍理由 | `$video-topic 从这批留言中选一个能用两台手机验证的题。` |
+| [取材核实](../skills/video-research/SKILL.md) | 将台词、原始出处、测试结果和限制逐条对齐 | `$video-research 这次恢复测试能支持哪些结论？` |
+
+### 制作与配音
+
+| 技能 | 准备什么，得到什么 | 调用示例 |
+| --- | --- | --- |
+| [脚本](../skills/video-script/SKILL.md) | 把报告、逐字稿或素材写成口播，区分实读文本和屏幕写法 | `$video-script 按录屏步骤写台词，听起来像在教家人。` |
+| [分镜](../skills/video-storyboard/SKILL.md) | 按脚本和录音实长列出镜头、入点、帧数与补拍清单 | `$video-storyboard 用这段旁白安排俯拍和录屏的切换。` |
+| [视觉设计](../skills/video-visual/SKILL.md) | 给出关键帧、构图、字幕区和跨镜头设定 | `$video-visual 检查竖屏里按钮和字幕会不会重叠。` |
+| [素材制作](../skills/video-assets/SKILL.md) | 按分镜准备镜头，记录原件、生成方式、使用范围和缺口 | `$video-assets 整理这批录屏，标出要遮挡的个人信息。` |
+| [声音制作](../skills/video-audio/SKILL.md) | 用口播稿和已选音色试音、录制或合成，复听接缝和成片 | `$video-audio 先试读这段含型号的台词，名字读准，后半句放松。` |
+| [动画](../skills/video-motion/SKILL.md) | 用有来源的数据生成可编辑的动态图表镜头 | `$video-motion 把三种方式的实测时间做成对比动画。` |
+| [字幕](../skills/video-subtitles/SKILL.md) | 用录音和原稿校准时间，导出 SRT 和 ASS | `$video-subtitles 校对型号和数字，别拆开数字和单位。` |
+| [剪辑](../skills/video-editing/SKILL.md) | 用分镜、素材、主声轨和字幕导出可审片的视频 | `$video-editing 剪好这期，保留恢复结果，混音别盖住轻声。` |
+
+### 审片、发布与复盘
+
+| 技能 | 准备什么，得到什么 | 调用示例 |
+| --- | --- | --- |
+| [成片审查](../skills/video-review/SKILL.md) | 核对视频、干声、资料和授权，按时间码列问题和复查结果 | `$video-review 完整看一次，特别检查旁白转折和镜头衔接。` |
+| [发布准备](../skills/video-publish/SKILL.md) | 根据平台和成片制作封面、标题、文案，验收后打包 | `$video-publish 准备发布材料，注明合作关系，只保存本地。` |
+| [收益复盘](../skills/video-analytics/SKILL.md) | 用留存、评论、结算、成本和工时判断下期怎么改 | `$video-analytics 按这份账算每小时结余，结合掉点选出最值得改的一处。` |

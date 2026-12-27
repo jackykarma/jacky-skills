@@ -1,0 +1,12 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "font": "Microsoft YaHei",
+  "font_size": 52,
+  "bottom": 110,
+  "burn": true,
+  "target_lufs": -16,
+  "shots": [],
+  "tracks": []
+}

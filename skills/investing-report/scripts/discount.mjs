@@ -14,6 +14,8 @@ export function checkCashFlow(record, dated) {
   return {ok:status === '可折现', reason:status + '。' + evidence};
 }
 
+const fmt = n => Number(n.toPrecision(8)).toString();
+
 // 金额与股数使用相同数量级。各期现金在年末收到，终值从预测期后第一年起算。
 export function presentValue(model, scenario) {
   const {basis, shares, adjustment, unit} = model || {};
@@ -25,7 +27,6 @@ export function presentValue(model, scenario) {
   if (!Array.isArray(flows) || !flows.every(Number.isFinite) || !Number.isFinite(rate) || rate <= 0)
     throw new Error('缺少逐年现金流或有效折现率');
   let pv = flows.reduce((sum, cash, i) => sum + cash / (1 + rate) ** (i + 1), 0);
-  const fmt = n => Number(n.toPrecision(8)).toString();
   const terms = [methods[basis] + '，' + unit, (basis === 'FCFF' ? '加权平均资本成本' : '股权资本成本') + ' ' + fmt(rate * 100) + '%'];
   if (flows.length) terms.push('各年末现金 ' + flows.map(fmt).join('、'));
   if (terminal !== null) {
@@ -44,4 +45,17 @@ export function presentValue(model, scenario) {
     throw new Error('基准情景缺少正的现金流现值或普通股价值，应直接排除');
   terms.push('现值 ' + fmt(pv) + '，权益调整 ' + fmt(adjustment) + '，股数 ' + fmt(shares));
   return {value, detail:terms.join('。') + '。每股折现值 ' + fmt(value) + '。'};
+}
+
+// 固定基准现金流。靠近零或永续增长率时，两侧等幅缩小，避免跨过折现公式的适用边界。
+export function rateSensitivity(model) {
+  const {rate, terminal} = model.base;
+  const floor = Math.max(0, terminal?.growth ?? 0);
+  const step = rate > floor + 0.01 ? 0.01 : (rate - floor) / 2;
+  const values = [rate - step, rate, rate + step].map(r => {
+    const {value} = presentValue({...model, test:{...model.base, rate:r}}, 'test');
+    return fmt(r * 100) + '% 时为 ' + fmt(value);
+  });
+  const note = step < 0.01 ? '为使折现率高于' + (floor ? '永续增长率' : '零') + '，本次上下各调 ' + fmt(step * 100) + ' 个百分点。' : '';
+  return '保持基准现金流不变。每股价值按基准情景的单位列示，' + values.join('，') + '。' + note;
 }

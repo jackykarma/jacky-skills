@@ -1,10 +1,30 @@
 {
   "name": "video",
   "displayName": "视频制作技能包",
-  "version": "0.1.0",
-  "description": "覆盖选题、脚本、分镜、剪辑、字幕和发布复盘。",
+  "version": "1.0.0",
+  "description": "为自媒体账号选题、制作和审查可发布的视频，跟踪观众反馈、制作成本和实际收入。",
   "dependencies": [
     "core"
   ],
-  "skills": []
+  "skills": [
+    "video-creation",
+    "video-creation-principles",
+    "video-strategy",
+    "video-market",
+    "video-breakdown",
+    "video-business-model",
+    "video-topic",
+    "video-research",
+    "video-script",
+    "video-storyboard",
+    "video-visual",
+    "video-assets",
+    "video-audio",
+    "video-motion",
+    "video-editing",
+    "video-subtitles",
+    "video-review",
+    "video-publish",
+    "video-analytics"
+  ]
 }

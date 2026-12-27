@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>太阳一样亮，山脚为什么不同？ · HDR A4</title>
+<style>
+:root{--paper:#f8f6ef;--ink:#142f3a;--muted:#465f66;--line:#c7d1cc;--accent:#a63e17;--jade:#216964}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1160px;width:93%;margin:0 auto;padding:20px 0 28px}
+header,.row,.demo,.playbar,.title,.tuning label,nav{display:flex;align-items:center;gap:12px}
+header,.row,.tuning label{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px;letter-spacing:.06em}
+.title{font-weight:bold}
+h1{font:700 clamp(26px,3vw,38px)/1.3 SimSun,"Songti SC",serif;letter-spacing:.03em;margin:19px 0 6px}
+p{margin:0}small,.intro,footer{color:var(--muted)}
+small,footer{font-size:14px}
+.scenes,.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.scenes{margin:15px 0 12px}
+figure{margin:0;min-width:0;--mark:var(--jade)}
+figure:last-child{--mark:var(--accent)}
+h2{font-size:17px;line-height:1.3;margin:0;font-weight:bold}
+.row strong{font:700 24px/1.3 Consolas,monospace;color:var(--mark)}
+.view{width:100%;border-radius:8px;display:block;margin:7px 0 5px}
+.samples{display:flex;gap:3px;margin-top:6px}
+.chip{flex:1;text-align:center;font-size:14px;color:white;padding:5px 0;background:#11273a}
+.chip:first-child{border-radius:4px 0 0 4px}
+.chip:last-child{border-radius:0 4px 4px 0}
+.eq{font-size:15px;color:var(--muted);margin-top:8px}
+.eq b{color:var(--ink)}
+.scale{position:relative;height:10px;background:#dfe2db;margin:12px 16px 2px;border-radius:5px}
+.fill{position:absolute;top:0;bottom:0;background:var(--mark);border-radius:5px}
+.scale:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),var(--paper) calc(20% - 2px) 20%)}
+.axis{display:flex;justify-content:space-between;margin:0 16px;font:13px/1.5 Consolas,monospace;color:var(--muted)}
+.axis span{width:0;display:flex;justify-content:center}
+.guide{background:var(--ink);color:#f5fafb;padding:13px 18px;border-radius:8px;display:flex;gap:20px;align-items:center}
+.playbar{flex:none;gap:7px}
+.guide p{font-size:15px}
+button{border:none;font:inherit;color:inherit;padding:7px 11px;background:none;cursor:pointer;border-radius:5px;white-space:nowrap}
+.playbar button:hover{background:#fff2}
+#play,#play:hover{background:#f4c699;color:var(--ink);font-weight:bold;min-width:74px}
+button:focus-visible,input:focus-visible{outline:3px solid #2c9bab;outline-offset:2px}
+.controls{margin-top:14px;gap:28px}
+.tuning label{font-size:15px}
+.tuning b{color:var(--accent);font-family:Consolas,monospace;font-size:18px}
+input{width:100%;margin:2px 0;height:24px;accent-color:var(--accent);cursor:pointer}
+nav{gap:8px;margin:10px 0 15px}
+nav button{flex:1;border:1px solid #b8c3c0;font-size:15px}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+nav button:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-top:12px;line-height:1.8}
+a{color:var(--jade)}
+@media(max-width:850px){.guide{display:block}.playbar{margin-bottom:6px}.scenes{gap:14px}.row{gap:2px}.row strong{font-size:20px}h2{font-size:15px}.chip{font-size:13px}.eq{font-size:14px}}
+@media(max-width:640px){
+ main{padding:12px 0 18px}body{font-size:14px}.scenes{gap:10px}.intro{font-size:14px}
+ .row{display:block}.row strong{font-size:19px}h2{font-size:14px}
+ .view{margin:4px 0;border-radius:4px}
+ .chip{font-size:12px;padding:3px 0}.chip span{display:block}.samples{gap:1px}
+ .eq{font-size:12px;margin-top:6px}.eq b{display:block}.scale{margin:7px 10px 3px;height:8px}.axis{font-size:10px;margin:0 10px}
+ .guide{padding:10px 12px}.guide p{font-size:14px}.controls{gap:12px}
+ .tuning label{display:block;font-size:13px}.tuning b{display:block;font-size:16px}
+ nav{gap:4px}nav button{font-size:13px;white-space:normal;padding:7px 2px}
+ h1{font-size:clamp(20px,5.6vw,26px);margin-top:14px}.playbar{gap:3px}header,footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="title"><svg width="32" height="26" viewBox="0 0 34 27" aria-hidden="true"><path d="M5 15a12 12 0 0 1 24 0" fill="#d76b36"/><path d="M1 16h32M6 20h22M11 24h12" stroke="#1c424b" stroke-width="2"/></svg>HDR 影像课</span><span>A4　动态范围</span></header>
+<h1>太阳一样亮，山脚为什么不同？</h1>
+<p class="intro">同一幅日落，左边固定。点播放，先看右图左下角的松林和山坡，再看太阳的边缘。图中亮度单位均为尼特。</p>
+<section class="scenes" aria-label="两块模拟屏幕">
+<figure id="a"><div class="row"><h2>屏幕 A · 固定</h2><strong></strong></div></figure>
+<figure id="b"><div class="row"><h2>屏幕 B · 可调</h2><strong></strong></div></figure>
+</section>
+<section class="guide">
+<div class="playbar">
+<button id="play">▶ 播放</button><button id="again">重播</button><button id="speed" aria-label="切换播放速度">1×</button>
+</div>
+<p id="text"></p>
+</section>
+<nav aria-label="直接切换到对照步骤"><button data-id="same">① 两屏相同</button><button data-id="black">② 降低黑位</button><button data-id="peak">③ 降低峰值</button></nav>
+<section class="controls">
+<div class="tuning"><label for="floor">B 的黑位 · 最低亮度<b id="lo"></b></label><input id="floor" type="range" min="1" max="10" step="1" value="1"></div>
+<div class="tuning"><label for="ceiling">B 的峰值 · 最高亮度<b id="hi"></b></label><input id="ceiling" type="range" min="100" max="1000" step="10" value="1000"></div>
+</section>
+<footer>
+<p><b>怎么看</b>　原图中，近林、远林、山坡分别是 0.01、0.03、0.06，天空是 160，太阳是 1000。三块色样显示处理后的暗部。横条每向右一格，亮度变为前一格的 10 倍。</p>
+<p><b>模拟条件</b>　假定两端能在同一画面中同时达到。低于黑位的值抬到黑位，高于峰值的值截到峰值，中间保持原值。普通网页用统一色阶放大暗部差别，读数来自计算。真实设备还会做亮度映射，实际表现需要在相同条件下测量。<a href="https://displayhdr.org/performance-criteria/">VESA 测试项目</a></p>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colors=[[.01,[9,20,34]],[.03,[32,59,77]],[.06,[64,97,113]],[.1,[85,116,131]],[.3,[116,139,146]],[2,[139,146,156]],[15,[186,152,148]],[60,[225,166,128]],[100,[234,178,134]],[160,[250,202,149]],[600,[255,232,184]],[1000,[255,255,245]]];
+function tint(v){
+ const i=Math.max(1,colors.findIndex(pair=>pair[0]>=v));
+ const [a,left]=colors[i-1],[b,right]=colors[i];
+ const t=Math.log(v/a)/Math.log(b/a);
+ return 'rgb('+left.map((n,k)=>Math.round(n+t*(right[k]-n))).join(',')+')';
+}
+function build(id){
+ const root=$(id);
+ let seed=9831;
+ function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ const hill=(l,d)=>'<path data-l="'+l+'" d="'+d+'"/>';
+ function forest(l,start,end,spacing,ground,tall){
+   let base='M'+start+' 370', trees='';
+   const pt=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+   for(let x=start;x<=end;x+=spacing){
+    const y=ground(x),h=tall*(.28+.72*random()),w=h*(.14+.08*random());
+    base+='L'+pt(x,y);
+    trees+='M'+pt(x,y-h);
+    for(let k=1;k<=4;k++){
+      if(k>1)trees+='L'+pt(x+w*(k-1)*.1,y-h+h*(k-1.25)/4);
+      trees+='L'+pt(x+w*k/4,y-h+h*k/4+2);
+    }
+    for(let k=4;k>=1;k--){
+      trees+='L'+pt(x-w*k/4,y-h+h*k/4+2);
+      if(k>1)trees+='L'+pt(x-w*(k-1)*.1,y-h+h*(k-1.25)/4);
+    }
+    trees+='Z';
+   }
+   return hill(l,base+'L'+end+' 370Z')+hill(l,trees);
+ }
+ let ripples='';
+ for(let i=0;i<480;i++){
+   const x=random()*800,y=240+random()*133,spark=Math.abs(x-558)<(15+(y-240)*.6)*random();
+   ripples+='<rect data-l="'+(spark?[160,350,1000][i%3]:[.3,2,8,20,60][i%5])+'" x="'+x.toFixed()+'" y="'+y.toFixed()+'" width="'+(random()*45+3).toFixed()+'" height="'+(spark?2:1)+'"/>';
+ }
+ root.insertAdjacentHTML('beforeend','<svg role="img" aria-label="湖上日落，左侧是两片松林和一座山坡，右侧是太阳和倒影" class="view" viewBox="0 0 800 370">'+
+ '<defs><clipPath id="shore'+id+'"><path d="M0 20H525V242Q482 248 426 249C413 262 372 261 335 270Q419 277 424 288Q391 296 309 297Q240 303 225 310Q306 328 345 328Q399 330 423 344Q382 358 291 370H0Z"/></clipPath>'+
+ '<linearGradient x2="0" y2="1" id="sky'+id+'"><stop data-l="3"/><stop offset=".31" data-l="160"/><stop offset=".84" data-l="160"/><stop offset="1" data-l="250"/></linearGradient>'+
+ '<linearGradient x2="0" y2="1" id="lake'+id+'"><stop data-l="80"/><stop offset="1" data-l=".3"/></linearGradient></defs>'+
+ '<rect width="800" height="243" fill="url(#sky'+id+')"/><circle cx="558" cy="128" r="44" data-l="1000"/>'+
+ hill(60,'M0 59 Q88 49 132 59 L251 64 195 66 0 64Z M650 106L773 98 810 100 810 108Z')+
+ hill(7,'M0 198L180 108 321 172 372 153 455 194 498 182 524 196 625 166 684 132 735 151 805 103V244H0Z')+
+ hill(.55,'M0 134L64 104 164 157 240 143 384 209 535 231 602 203 649 192 705 159 763 174 800 142V245H0Z')+
+ hill(.2,'M623 243L701 210 756 192 800 203V245Z')+
+ '<rect y="242" width="800" height="130" fill="url(#lake'+id+')"/>'+ripples+
+ '<g clip-path="url(#shore'+id+')">'+
+ hill(.06,'M0 62Q55 67 133 104T254 147Q304 151 375 207L488 243 439 254 399 273 361 295 309 370H0Z')+
+ forest(.03,0,488,4,x=>122+.37*x+6*Math.sin(x/24),37)+
+ forest(.01,0,465,5,x=>204+.44*x+6*Math.sin(x/21),92)+
+ hill(.01,'M0 267L160 301 262 338 453 370H0Z')+'</g>'+
+ '<path d="M322 68Q333 66 340 73Q344 64 355 62M358 51Q364 50 370 54Q374 47 383 47" fill="none" stroke="#484247" stroke-width="2.5"/></svg>'+
+ '<div class="samples">'+['近林','远林','山坡'].map((v,i)=>'<div class="chip"><span>'+v+' </span><b></b></div>').join('')+'</div>'+
+ '<div class="eq">峰值 ÷ 黑位　<b></b></div><div class="scale"><div class="fill"></div></div><div class="axis">'+['0.01','0.1','1','10','100','1000'].map(n=>'<span>'+n+'</span>').join('')+'</div>');
+ const parts=Array.from(root.querySelectorAll('[data-l]')).map(el=>[el,+el.dataset.l]);
+ return function draw(lo,hi){
+  const limit=v=>Math.min(hi,Math.max(lo,v));
+  const paint=v=>tint(limit(v));
+  for(const [el,l] of parts)el.setAttribute(el.tagName==='stop'?'stop-color':'fill',paint(l));
+  root.querySelectorAll('.chip').forEach((el,i)=>{
+   const val=limit([.01,.03,.06][i]);
+   el.style.backgroundColor=tint(val);el.querySelector('b').textContent=val.toFixed(2);
+  });
+  const rounded=Number.isInteger(hi*100/Math.round(lo*100));
+  const ratio=(rounded?'':'≈ ')+Math.round(hi/lo).toLocaleString('en-US')+'∶1';
+  root.querySelector('strong').textContent=ratio;
+  root.querySelector('.eq b').textContent=hi+' ÷ '+lo.toFixed(2)+' '+(rounded?'= ':'')+ratio;
+  const bar=root.querySelector('.fill');
+  bar.style.left=(Math.log10(lo)+2)*20+'%';bar.style.right=(3-Math.log10(hi))*20+'%';
+ };
+}
+const A=build('a'), B=build('b');
+A(.1,1000);
+let running=false,elapsed=0,last=0,rate=1,manual=true,frame,previous='';
+const states={same:[10,1000],black:[1,1000],peak:[1,100]};
+const lines={
+ same:'两边的太阳都是 1000 尼特。黑位是 0.10 尼特，山脚三处都低于它，结果只能显示同一种灰。',
+ black:'太阳没变。右边的黑位降到 0.01，近林和远林从山坡上分开了。横条向左多出一格，亮暗比扩大到原来的 10 倍。',
+ peak:'右边保留了林子的层次，太阳和天空却都变成了 100。两条横条一样长，覆盖的亮度区间不同。'
+};
+function change(low,high){
+ const key=low+'/'+high;
+ if(key===previous)return;
+ previous=key;
+ const lo=low/100;
+ B(lo,high);
+ $('floor').value=low;$('ceiling').value=high;
+ $('lo').textContent=lo.toFixed(2)+' 尼特';$('hi').textContent=high+' 尼特';
+ $('floor').setAttribute('aria-valuetext',$('lo').textContent);
+ $('ceiling').setAttribute('aria-valuetext',$('hi').textContent);
+ let step='';
+ for(const el of document.querySelectorAll('[data-id]')){
+  const id=el.dataset.id,on=states[id].join('/')===key;
+  if(on)step=id;
+  el.setAttribute('aria-pressed',String(on));
+ }
+ const levels=new Set([.01,.03,.06].map(x=>Math.max(lo,x))).size;
+ $('text').textContent=lines[step]||'右图山脚的三处现在有 '+levels+' 种亮度。'+
+  (high<=160?'峰值不超过 160 尼特，太阳和天空合在了一起。':'太阳的输出是 '+high+' 尼特，天空仍是 160 尼特。');
+}
+function button(){
+ $('play').textContent=running?'Ⅱ 暂停':manual?'▶ 播放':elapsed>=18?'▶ 重播':'▶ 继续';
+ $('again').hidden=elapsed>=18;
+}
+function pause(){cancelAnimationFrame(frame);running=false;button()}
+function choose(lo,hi){manual=true;elapsed=0;pause();change(lo,hi)}
+function tick(now){
+ if(!running)return;
+ elapsed=Math.min(18,elapsed+Math.max(0,now-last)/1000*rate);last=now;
+ const t=Math.max(0,Math.min(1,(elapsed-3)/4.5));
+ const u=Math.max(0,Math.min(1,(elapsed-11)/3));
+ change(Math.round(10**(1-t)),Math.round(100-90*u)*10);
+ if(elapsed===18){pause();return}
+ frame=requestAnimationFrame(tick);
+}
+function play(start){
+ cancelAnimationFrame(frame);
+ if(start||manual||elapsed>=18){elapsed=0;change(...states.same)}
+ running=true;manual=false;last=performance.now();button();frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>running?pause():play(false);
+$('again').onclick=()=>play(true);
+$('speed').onclick=()=>{rate=rate===1?0.5:1;$('speed').textContent=rate+'×'};
+for(const el of document.querySelectorAll('[data-id]'))el.onclick=()=>choose(...states[el.dataset.id]);
+for(const el of [$('floor'),$('ceiling')])el.oninput=()=>choose(+$('floor').value,+$('ceiling').value);
+function link(){const id=location.hash.slice(1);choose(...(Object.hasOwn(states,id)?states[id]:states.black))}
+window.addEventListener('hashchange',link);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+link();
+</script>
+</body>
+</html>

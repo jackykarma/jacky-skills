@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, extname } from 'node:path';
 import { archive, href } from './archive.mjs';
-import { checkCashFlow, presentValue } from './discount.mjs';
+import { checkCashFlow, presentValue, rateSensitivity } from './discount.mjs';
 
 const [, , input, output, directory] = process.argv;
 const archiving = output === '--archive';
@@ -47,6 +47,7 @@ const sourceList = (data.sources || []).map(source => {
     <time>${date ?? '披露日期未知'}</time><p>${requireText(source.detail)}</p></div></li>`;
 });
 if (!sourceList.length) throw new Error('报告须列出材料来源');
+const dated = new Set(data.sources.filter(s => s.date !== null).map(s => s.id));
 function cite(value) {
   return typeset(value).replace(/\[([A-Za-z0-9_-]+)\]/g, (_, id) => {
     if (!references.has(id)) throw new Error('来源编号不存在 ' + id);
@@ -69,6 +70,20 @@ function table(columns, rows, screening, links) {
       : `<td data-label="${escape(columns[i])}"><div>${cite(cell)}</div></td>`).join('') + '</tr>';
   }).join('');
   return `<table${screening ? ' class="screening"' : ''}><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function discountRateBlock(company, basis) {
+  const rows = [
+    ['利率基准', basis?.benchmark], ['风险补偿', basis?.risk],
+    ['折现率计算', basis?.calculation], ['利率变化与局限', basis?.review]
+  ];
+  const refs = /\[([A-Za-z0-9_-]+)\]/g;
+  for (const [label, text] of rows) {
+    if (typeof text !== 'string' || !text.replace(refs, '').trim())
+      throw new Error(company + ' 折现率依据缺少' + label);
+  }
+  if (!Array.from(basis.benchmark.matchAll(refs), m => m[1]).some(id => dated.has(id)))
+    throw new Error(company + ' 折现率的利率基准须有注明日期的出处');
+  return {title:'折现率怎么定', columns:['项目', '取值与依据'], rows};
 }
 function companyChapters({company, business, culture, management, history, historyNote, cycle, research}) {
   if (!research?.valuation) throw new Error(company + ' 缺少深研或估值结论');
@@ -169,9 +184,11 @@ function companyChapters({company, business, culture, management, history, histo
   return [
     finding('商业模式', research.business, business), competition, cultureChapter, team, track, cash,
     finding('最强反证', research.risk),
-    {title:'估值假设与再投资', paragraphs:[valuation.method, valuation.conservative, valuation.base]},
+    {title:'估值假设与再投资', paragraphs:[valuation.method, valuation.conservative, valuation.base],
+      blocks:[discountRateBlock(company, valuation.rateBasis)]},
     {title:'每股估值', columns:['情景与报价', '折现结果与判断'], rows:[
-      ['保守情景', conservative.detail], ['基准情景', base.detail], ...estimates.slice(3)
+      ['保守情景', conservative.detail], ['基准情景', base.detail],
+      ['折现率变化', rateSensitivity(valuation.model)], ...estimates.slice(3)
     ]},
     strategy, finding('复核条件', action)
   ];
@@ -207,7 +224,6 @@ function checkHistory({company, business, history, historyNote, cycle}) {
 const qualified = [];
 function screeningChapters(records) {
   if (!Array.isArray(records)) throw new Error('screening 必须是筛选记录数组');
-  const dated = new Set(data.sources.filter(s => s.date !== null).map(s => s.id));
   const ratings = ['好', '一般', '差', '证据不足', '未查'];
   function assess(item) {
     if (!Array.isArray(item) || item.length !== 2 || !ratings.includes(item[0]))

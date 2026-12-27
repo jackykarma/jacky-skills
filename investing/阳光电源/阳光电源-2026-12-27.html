@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!-- 投资研究报告 | investing-report | 离线单文件 -->
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="report-state" content="%7B%22asOf%22%3A%222026-12-27%22%2C%22id%22%3A%22300274.SZ%22%2C%22decision%22%3A%22%E7%AD%89%E5%BE%85%E3%80%82%E6%8C%89%E5%9F%BA%E5%87%86%E5%81%87%E8%AE%BE%E6%8E%A8%E7%AE%97%EF%BC%8C%E5%8F%AF%E7%94%A8%E7%8E%B0%E9%87%91%E6%AF%8F%E5%B9%B4%E5%A2%9E%E9%95%BF%205%25%EF%BC%8C%E8%A6%81%E6%8C%81%E7%BB%AD%2017%20%E8%87%B3%2018%20%E5%B9%B4%E6%89%8D%E8%83%BD%E6%94%AF%E6%92%91%E7%8E%B0%E4%BB%B7%E3%80%82%20%E4%BC%B0%E5%80%BC%E6%8C%89%E6%AF%8F%E8%82%A1%E4%BA%BA%E6%B0%91%E5%B8%81%E8%AE%A1%E7%AE%97%E3%80%82%E4%B8%89%E5%AD%A3%E5%BA%A6%E5%82%A8%E8%83%BD%E6%94%B6%E5%85%A5%E6%AF%94%E4%BA%8C%E5%AD%A3%E5%BA%A6%E5%A4%9A%E7%BA%A6%2010%20%E4%BA%BF%E5%85%83%EF%BC%8C%E6%AF%9B%E5%88%A9%E5%8D%B4%E5%B0%91%E7%BA%A6%206.6%20%E4%BA%BF%E5%85%83%E3%80%82%E4%B8%8B%E4%B8%80%E4%BB%BD%E5%B9%B4%E6%8A%A5%E8%A6%81%E7%9C%8B%E5%BA%93%E5%AD%98%E8%BD%AC%E6%88%90%E6%94%B6%E5%85%A5%E5%90%8E%EF%BC%8C%E8%BF%98%E8%83%BD%E7%95%99%E4%B8%8B%E5%A4%9A%E5%B0%91%E6%AF%9B%E5%88%A9%E5%92%8C%E7%8E%B0%E9%87%91%E3%80%82%22%7D">
+<title>阳光电源 投资研究 · 2026-12-27</title>
+<style>:root {
+  --ink:#152e4b; --sub:#50627a; --blue:#204fbe; --line:#d9e2ef;
+  --tide:#82f1d2; --sand:#ffd092; --paper:#fff; --bar:68px;
+  scroll-padding-top:calc(var(--bar) + 14px);
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere;
+  font:17px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+p {max-width:44em;margin:0 0 14px}
+a {color:var(--blue);text-underline-offset:.23em}
+a:hover {color:#006e60}
+:focus-visible {outline:3px solid #2475d8;outline-offset:3px}
+.skip {position:fixed;top:-200px;left:12px;background:white;padding:10px;z-index:10}
+.skip:focus {top:10px}
+.mast {position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line)}
+.mast-in,.layout {max-width:1456px;margin:auto;padding:0 36px}
+.mast-in,.mast strong,footer,figcaption {display:flex;align-items:center;gap:16px}
+.mast-in {height:calc(var(--bar) - 1px)}
+.mast strong {font-size:22px;gap:10px;white-space:nowrap}
+.mast svg,.subject {color:var(--blue)}
+.dates {display:flex;gap:0 18px;flex-wrap:wrap;margin-left:auto;color:var(--sub);font-size:14px}
+.dates time {white-space:nowrap}
+.mast button {font:inherit;font-size:14px;font-weight:600;background:white;color:var(--blue);
+  border:1px solid var(--line);padding:6px 14px;cursor:pointer;border-radius:7px;white-space:nowrap}
+.mast button:hover {background:#eef4ff}
+.progress {position:absolute;bottom:-1px;width:100%;height:2px;background:var(--blue);
+  transform-origin:left;transform:scaleX(0)}
+.layout {display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,4.2vw,68px)}
+.menu {display:none}
+.outline {position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));
+  height:calc(100dvh - var(--bar));overflow:auto;border-right:1px solid var(--line);padding:26px 18px 32px 0}
+.outline div {font-size:13px;letter-spacing:.08em;font-weight:650;color:var(--sub);margin:0 12px 10px}
+.outline a {display:flex;align-items:baseline;text-wrap:balance;gap:12px;font-size:15px;line-height:1.55;
+  padding:8px 12px;color:#344c68;border-radius:7px;text-decoration:none}
+.outline a span {color:#61758e;font:13px/1.6 Consolas,monospace;min-width:1.4em}
+.outline a:hover {background:#f3f7fc}
+.outline a[aria-current] {color:var(--blue);font-weight:650;background:#eaf1ff}
+.outline a[aria-current] span {color:inherit}
+main {min-width:0;max-width:1030px;width:100%;justify-self:center;padding-top:36px}
+.related {display:flex;gap:12px 28px;flex-wrap:wrap;font-size:15px;margin-bottom:16px}
+th a,.related a {font-weight:600}
+.lead {padding:clamp(24px,3vw,46px);border-radius:16px;background:#eff5ff;border:1px solid #dee9fa}
+.lead p:last-child {margin-bottom:0}
+.split {display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+.subject {font-size:14px;font-weight:650;letter-spacing:.04em}
+h1 {font-size:clamp(33px,3.4vw,52px);line-height:1.25;letter-spacing:-.03em;color:#112c54;
+  margin:14px 0 20px;max-width:17em;text-wrap:balance}
+.decision {font-weight:650;font-size:21px;line-height:1.55;color:var(--blue);text-wrap:balance}
+.ratings {display:flex;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;border-top:1px solid #d0def5;padding:16px 0 0}
+.ratings div {display:flex;align-items:baseline;gap:10px}
+.ratings dt {font-size:14px;color:var(--sub)}
+.ratings dd {font-weight:650;margin:0}
+.scope {font-size:15px;color:var(--sub);max-width:none;margin:18px 0}
+.chapter {padding-top:38px;margin-top:48px;border-top:1px solid var(--line)}
+.folio {display:flex;align-items:center;gap:14px;color:var(--blue);font-size:14px;
+  font-weight:650;letter-spacing:.06em;margin-bottom:9px;break-after:avoid}
+.folio::after {content:"";width:36px;height:2px;background:#94b5ff}
+h2 {font-size:clamp(28px,2.5vw,36px);font-weight:720;letter-spacing:-.025em;line-height:1.34;
+  margin:0 0 20px;break-after:avoid;text-wrap:balance}
+h3 {font-size:21px;line-height:1.5;margin:24px 0 12px;break-after:avoid}
+.chapter p {color:#2d4661}
+.assessment strong {color:var(--blue);margin-right:.75em}
+.reading {display:flex;gap:10px 24px;flex-wrap:wrap;font-size:16px}
+.reading a {max-width:100%}
+sup {font-size:12px;font-weight:600;line-height:0;margin-left:.25em}
+sup a {text-decoration:none;padding:2px}
+sup a:hover {text-decoration:underline}
+figure {margin:0;background:var(--ink);color:var(--paper);padding:28px 32px 24px;
+  border-radius:4px 26px 4px 4px;print-color-adjust:exact}
+figcaption {justify-content:space-between;font-size:19px;font-weight:bold;margin-bottom:20px}
+figcaption small {font-weight:400;font-size:14px}
+.bar {display:grid;grid-template-columns:7em 1fr minmax(3em,auto);gap:12px;
+  align-items:center;margin:8px 0;font-size:15px}
+.bar span:last-child {text-align:right;font-weight:bold;font-size:18px}
+.bar i {height:18px;background:#ffffff11;position:relative}
+.bar i:before {content:'';position:absolute;left:var(--zero);height:100%;width:1px;background:#ffffff99}
+.bar b {position:absolute;inset-block:0;background:currentColor}
+.out {color:var(--sand)}
+.in {color:var(--tide)}
+.bar:last-of-type {border-top:1px solid #ffffff55;padding-top:10px}
+figure p {font-size:14px;line-height:1.68;margin:14px 0 0;color:#e3effa}
+figure a {color:var(--tide)}
+table {border-collapse:collapse;font-size:16px;width:100%;line-height:1.7;margin-top:18px}
+td,th {padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead {background:#edf3fb;color:#203f6a;print-color-adjust:exact}
+th:first-child {width:17%}
+table:not(.screening) td:nth-child(2):not(:last-child) {color:var(--blue);font-weight:600;width:17%}
+.screening {table-layout:fixed}
+.screening th:first-child {width:14%}
+.screening:has(th:nth-child(5)) th:first-child {width:12%}
+.screening:has(th:nth-child(5)) thead th:nth-child(4) {width:18%}
+.screening:has(th:nth-child(5)) thead th:last-child {width:25%}
+.screening:has(th:nth-child(6)) thead th:first-child {width:9%}
+.screening:has(th:nth-child(6)) thead th:nth-child(4) {width:13%}
+.screening:has(th:nth-child(6)) thead th:last-child {width:34%}
+tbody tr:hover,li:target {background:#f3f7fc}
+ol {padding:0;list-style:none}
+li {display:flex;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+li b {color:var(--blue);min-width:2em}
+li time {font-size:14px;margin-left:16px}
+.chapter li p {margin:4px 0 0;font-size:15px;color:var(--sub)}
+li time,footer {color:var(--sub)}
+footer {border-top:1px solid var(--line);justify-content:space-between;
+  font-size:15px;padding:20px 0 36px;margin-top:36px}
+footer a {white-space:nowrap}
+@media screen and (max-width:1200px) {
+  .mast-in,.layout {padding:0 24px}
+  .layout {grid-template-columns:202px minmax(0,1fr);gap:28px}
+  .outline {padding-right:12px}
+  td,th {padding:12px 9px}
+  .split {display:block}
+  .split figure {margin-top:22px}
+}
+@media screen and (max-width:1024px) {
+  .layout {display:block;max-width:920px}
+  .outline {position:relative;height:auto;top:0;display:grid;grid-template-columns:repeat(2,1fr);
+    padding:18px 0;border:0;border-bottom:1px solid var(--line)}
+  .outline div {grid-column:1/-1}
+  .js .menu {display:block}
+  .js .outline {display:none}
+  .js .outline.open {display:block;position:fixed;inset:var(--bar) 0 auto auto;padding:14px;
+    background:white;z-index:4;width:min(350px,100%);max-height:calc(100vh - var(--bar));
+    max-height:calc(100dvh - var(--bar));box-shadow:0 12px 30px #102c5626}
+  .outline a {min-height:44px}
+}
+@media screen and (max-width:760px) {
+  :root {--bar:80px}
+  .mast-in,.layout {padding:0 18px}
+  .mast-in {flex-wrap:wrap;gap:0 12px;align-content:center}
+  .dates {order:3;width:100%;font-size:13px;gap:0 12px}
+  .mast strong {font-size:18px;gap:6px}
+  .mast svg {width:23px;height:22px}
+  .mast button {font-size:13px;padding:5px 10px}
+  .print {margin-left:auto}
+  body {font-size:16px}
+  main {padding-top:22px}
+  .lead {padding:22px 18px;border-radius:12px}
+  h1 {font-size:30px;margin:12px 0 16px}
+  .decision {font-size:18px}
+  .ratings {gap:6px 18px}
+  .ratings div {gap:6px}
+  figure {padding:18px 12px}
+  figcaption {font-size:16px;gap:8px}
+  .bar {grid-template-columns:6.5em 1fr minmax(2.4em,auto);gap:6px;font-size:14px}
+  .bar span:last-child {font-size:16px}
+  h2 {font-size:27px;margin-bottom:16px}
+  .folio {margin-bottom:6px}
+  .chapter {margin-top:34px;padding-top:28px}
+  table,tbody,tr,td,th {display:block}
+  thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table :is(th,td) {width:100%!important}
+  tr {padding-bottom:14px}
+  tbody th {padding:8px 12px;border:none;background:#eef4fb;font-size:17px}
+  td {display:grid;grid-template-columns:5.3em minmax(0,1fr);padding:6px 0;border:none}
+  td:before {content:attr(data-label);font-size:14px;font-weight:400;color:var(--sub);padding:2px 8px 0 0}
+  li {gap:6px}
+  li time {display:block;margin:4px 0}
+  li b {min-width:1.3em}
+}
+@media screen and (max-width:390px) {
+  .mast-in {gap:0 6px}
+  .dates {font-size:12px;gap:0 8px}
+  .mast button {padding:5px 7px}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@page {size:A4;margin:15mm}
+@media print {
+  body,table {font-size:10pt;line-height:1.55}
+  .layout,main,.mast-in {max-width:none;padding:0}
+  .layout {display:block}
+  .mast {position:static}
+  .mast-in {height:auto;padding-bottom:8px}
+  .outline,.mast button,.progress,footer,.related,.skip {display:none}
+  .lead {padding:14px 0;gap:4%;border:none}
+  .ratings {margin-top:8px;padding-top:6px}
+  h1 {font-size:23pt}
+  h2 {font-size:17pt;margin-bottom:8px}
+  .decision {font-size:13pt}
+  .subject,.scope,li,.chapter li p,li time,.dates,.ratings dt,figure p {font-size:9pt}
+  .bar, .bar span:last-child,figcaption small {font-size:9pt}
+  .bar {margin:4px 0;gap:6px}
+  figure {padding:14px}
+  figcaption {font-size:12pt;margin-bottom:10px}
+  .chapter {margin-top:16px;padding-top:12px}
+  .folio {font-size:9pt;margin-bottom:4px}
+  .chapter h3 {font-size:12pt;margin:12px 0 6px}
+  .reading {font-size:9pt}
+  table {margin-top:8px}
+  th,td {padding:6px}
+  li {padding:4px 0}
+  tr,li,.lead,figure,p {break-inside:avoid}
+  thead {display:table-header-group;break-after:avoid}
+  a {text-decoration:none}
+}
+
+.prices{display:grid;gap:9px;max-width:740px;margin:18px 0 22px;padding:6px 0}
+.pvrow{display:grid;grid-template-columns:8.5em 1fr 5.3em;gap:16px;align-items:center;font-size:15px}
+.pvrow strong{text-align:right;font-size:17px;white-space:nowrap}
+.pvrow i{height:12px;background:#dce6f6;display:block}
+.pvrow b{display:block;height:100%;background:#55779d}
+.pvrow:nth-child(2) b{background:#204fbe}
+.pvrow:nth-child(3) b{background:#077762}
+.pvrow:nth-child(3) strong{color:#05634f}
+.pvrow i,.pvrow b{border-radius:2px;print-color-adjust:exact}
+#s9 table + p,#s7 table+p,#s5 table+p,#s6 table+p,#s10 table+p{margin-top:16px}
+.simulation{display:none;margin-top:28px;background:#eff5ff;border-left:4px solid #204fbe;padding:22px 26px}
+.js .simulation{display:block}.simulation h3{margin-top:0}
+.knobs,.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.knobs label{font-size:15px;font-weight:600}.knobs output{float:right;color:#204fbe}
+.knobs input{width:100%;margin:12px 0 0;accent-color:#204fbe;cursor:pointer}
+.res{margin:15px 0 18px;align-items:center;font-size:15px;border-top:1px solid #cddef2;padding-top:12px}
+.res strong{font-size:22px;color:#204fbe}
+.simulation button{cursor:pointer;font-weight:600;line-height:1.6;font-family:inherit;font-size:14px;background:white;padding:10px 14px;border:1px solid #b2c9e6;color:#184590;border-radius:5px;margin:0 10px 0 0}
+.simulation button:hover{background:#d9e9ff}
+@media(min-width:761px){.interim thead th:first-child{width:21%!important}.interim thead th:not(:first-child){width:15.8%!important}.interim td,.path td,.returns td,.yr td{font-variant-numeric:tabular-nums}
+.path thead th,.returns thead th,.yr thead th{width:auto!important}.path th:first-child,.returns th:first-child{width:19%!important}
+#s6 table:first-of-type thead th:nth-child(2){width:11%}#s6 table:first-of-type thead th:nth-child(3){width:13%}
+#s6 table:first-of-type thead th:nth-child(5){width:13%}#s6 table:first-of-type thead th:last-child{width:41%}}
+@media(max-width:760px){.pvrow{font-size:13px;grid-template-columns:7.5em 1fr 5.3em;gap:6px}.pvrow strong{font-size:14px}.pvrow i{height:9px}.knobs,.res{grid-template-columns:1fr;gap:6px}.simulation{padding:18px 14px}.simulation button{padding:9px;margin-right:6px}.prices{margin:14px 0}td{grid-template-columns:6.1em minmax(0,1fr)}.decision{text-wrap:pretty}.ratings{margin-top:12px}}
+@media print{.js .simulation,.simulation{display:none}.lead{padding:14px;print-color-adjust:exact}.prices{max-width:520px;gap:4px;margin:6px 0}.pvrow,.pvrow strong{font-size:10pt}.pvrow i{height:7px}p{max-width:none}.chapter h3,.folio,h2{break-after:avoid-page}.interim td,.path td,.yr td{white-space:normal}sup{font-size:7pt}td,th{padding:5px 6px} .chapter li{display:flex;break-inside:avoid}#sources li div{min-width:0}}
+</style></head>
+<body id="top"><a class="skip" href="#report">跳到正文</a>
+<header class="mast"><div class="mast-in">
+<strong><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="currentColor">
+<path d="M1 4h6v20H1zm10 5h6v15h-6zM21 0h6v24h-6z"/></svg>投资研究笔记</strong>
+<div class="dates"><time datetime="2026-12-27">研究日 2026-12-27</time><time datetime="2026-12-27">资料截至 2026-12-27</time></div>
+<button class="print" type="button" onclick="window.print()">打印报告</button>
+<button class="menu" type="button" aria-controls="outline" aria-expanded="false">目录</button>
+</div><div class="progress"></div></header>
+<div class="layout">
+<nav class="outline" id="outline" aria-label="报告目录">
+<div>报告目录</div><a href="#top">研究摘要</a><a href="#s0"><span>01</span>每股自由现金流能增长多久？</a><a href="#s1"><span>02</span>商业模式</a><a href="#s2"><span>03</span>行业与护城河</a><a href="#s3"><span>04</span>企业文化</a><a href="#s4"><span>05</span>管理层</a><a href="#s5"><span>06</span>经营记录</a><a href="#s6"><span>07</span>利润与现金流</a><a href="#s7"><span>08</span>最强反证</a><a href="#s8"><span>09</span>估值假设与再投资</a><a href="#s9"><span>10</span>每股估值</a><a href="#s10"><span>11</span>买入策略</a><a href="#s11"><span>12</span>复核条件</a><a href="#sources"><span>13</span>资料来源</a></nav>
+<main id="report"><div class="lead"><div class="intro">
+    <div class="subject">深交所创业板 A 股　300274.SZ　首次研究</div>
+    <h1>阳光电源 投资研究</h1><p class="decision">等待。按基准假设推算，可用现金每年增长 5%，要持续 17 至 18&nbsp;年才能支撑现价。<sup><a href="#src-P" aria-label="查看来源 P">P</a></sup><sup><a href="#src-P2" aria-label="查看来源 P2">P2</a></sup></p>
+    <p>三季度储能收入比二季度多约 10&nbsp;亿元，毛利却少约 6.6&nbsp;亿元。下一份年报要看库存转成收入后，还能留下多少毛利和现金。<sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><div class="prices" aria-label="每股价值对照，单位为人民币元"><div class="pvrow"><span>保守估值</span><i><b style="width:40.7689%"></b></i><strong>28.54 元</strong></div><div class="pvrow"><span>基准估值</span><i><b style="width:75.8155%"></b></i><strong>53.07 元</strong></div><div class="pvrow"><span>12 月 25 日收盘</span><i><b style="width:92.6286%"></b></i><strong>64.84 元</strong></div></div><dl class="ratings"><div><dt>商业模式</dt><dd>好</dd></div><div><dt>企业文化</dt><dd>一般</dd></div><div><dt>管理层</dt><dd>一般</dd></div></dl>
+    </div></div>
+    <p class="scope">阳光电源股份有限公司。研究日与资料截止日均为 2026&nbsp;年 12&nbsp;月 27&nbsp;日。三组独立调查分别核实客户与替代品、行业竞争和管理层。我再对照原始报表复算财务和估值。财报截至 9&nbsp;月，第四季度尚未结束。没有该股的历史笔记或已确认的持仓。金额默认为人民币。</p><section id="s0" class="chapter" aria-labelledby="title-s0">
+      <div class="folio">第 01 章</div><h2 id="title-s0">每股自由现金流能增长多久？</h2>
+      <p>电站业主、工程商和经销商购买设备及服务。扣掉维持生产和按期履约的开销，按年估计普通股东可支配的现金。公司有实际派息记录，分红金额仍由董事会、股东会按权限决定。2021 至 2025&nbsp;年，经营现金扣除购建固定资产、无形资产等长期资产的现金支出，累计剩余约 238&nbsp;亿元，波动很大。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-D1" aria-label="查看来源 D1">D1</a></sup><sup><a href="#src-D2" aria-label="查看来源 D2">D2</a></sup></p><table><thead><tr><th scope="col">长期持有的问题</th><th scope="col">证据与判断</th></tr></thead><tbody><tr><th scope="row">经营能否持续</th><td data-label="证据与判断"><div>客户买设备，也在买按期并网和后续维修的把握。若维持现有规模，我估计常态每年可留 49.5 亿至 77.8&nbsp;亿元，约每股 2.39 至 3.75&nbsp;元。交付延迟时，单年可能远低于这个范围。</div></td></tr><tr><th scope="row">管理层如何用钱</th><td data-label="证据与判断"><div>100 GW 基地累计使用募集资金 22.75&nbsp;亿元。公司列出累计效益 43.55&nbsp;亿元，但没有项目单独的收款和存货记录。建设期还用了增发资金，不能把此后的增长全归功于留存利润。<sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></div></td></tr><tr><th scope="row">增长能维持多久</th><td data-label="证据与判断"><div>同一英国业主两次选择阳光。2023 至 2025&nbsp;年经营现金连续增加，2026&nbsp;年前三季又转弱。模型给了五年增长期，目前的订单和回款记录还不能证明它能持续这么久。<sup><a href="#src-B1" aria-label="查看来源 B1">B1</a></sup><sup><a href="#src-B2" aria-label="查看来源 B2">B2</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></div></td></tr><tr><th scope="row">多付一点值得吗</th><td data-label="证据与判断"><div>按 8% 折现，若不扩张，基准现金值 46.91&nbsp;元。若每年留出四分之一再投资，新增投入能赚 20%，增长五年值 53.07&nbsp;元，增长约 18&nbsp;年才够支持报价。这需要在多轮重新招标后仍能赚取较高回报。<sup><a href="#src-P" aria-label="查看来源 P">P</a></sup></div></td></tr></tbody></table></section>
+<section id="s1" class="chapter" aria-labelledby="title-s1">
+      <div class="folio">第 02 章</div><h2 id="title-s1">商业模式</h2>
+      <p class="assessment"><strong>好</strong>逆变器和储能设备贡献了 2025&nbsp;年约 86% 的毛利。买家愿意在下一座电站继续合作，合并口径跨周期仍有现金盈余。开发电站的回款风险更高，盈利也更薄。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-B1" aria-label="查看来源 B1">B1</a></sup><sup><a href="#src-B2" aria-label="查看来源 B2">B2</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>一座光伏电站要把直流电转为符合电网要求的交流电。配上储能，业主还要控制充放电、温度与故障风险。整套系统由一家供应商负责，业主协调调试和追索质保更方便。英国 Bramley 的 331 MWh 项目用了阳光电源液冷系统。到 Hams Hall 一期，业主 BW ESS 再次与阳光合作，1,243 MWh 项目通电后 20 天进入商业运行。业主还列了其他合作方，工期不能全记在一家厂商名下。<sup><a href="#src-B1" aria-label="查看来源 B1">B1</a></sup><sup><a href="#src-B2" aria-label="查看来源 B2">B2</a></sup></p><h3>合同怎样变成现金</h3><p>直销客户通常有不超过 180 天的信用期。国内经销一般在发货后十个工作日内结清，海外经销一般在商业发票日后 30 天内结清。2025&nbsp;年最大客户 J 采购约 40.10&nbsp;亿元储能产品，账期 60 至 90 天。最大电芯供应商 I 给阳光的账期为 30 至 60 天。两份合同并非同一笔交易，仍能看出谁可能先垫钱。<sup><a href="#src-HK" aria-label="查看来源 HK">HK</a></sup></p><p>内销要交付并由客户接受，外销看报关与合同约定的风险转移等条件。两类销售还要核实货款或收款凭证。电站建设还涉及履约进度。发货、确认收入与收钱各有时间表，企业收到的预付款先形成合同负债。部分海外储能项目从发货到确认收入就要半年左右，再看客户何时付款。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>2025&nbsp;年逆变器等电力电子设备收入 311.36&nbsp;亿元，毛利率 34.66%。储能收入 372.87&nbsp;亿元，毛利率 36.49%。两项毛利约 243.97&nbsp;亿元，集团合计 283.89&nbsp;亿元。新能源投资开发收入 165.59&nbsp;亿元，毛利率只有 14.50%，还占用项目资金。2026&nbsp;年前三季，管理层估计这项业务净亏约 7&nbsp;亿元。若设备毛利也长期靠放宽信用换取，需重做初筛。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p></section>
+<section id="s2" class="chapter" aria-labelledby="title-s2">
+      <div class="folio">第 03 章</div><h2 id="title-s2">行业与护城河</h2>
+      <p>截至 2026&nbsp;年 9&nbsp;月底，国内新型储能已投运 167 GW、435 GWh，装机规模同比增长 63%，等效利用小时仅增加约 10 小时。11&nbsp;月国内公开招标的两小时储能系统均价 593.33&nbsp;元/kWh，同比涨 14.3%，环比跌 7.8%。电站实际利用率影响业主收益，设备商赚多少还取决于交付价和电芯成本。2026&nbsp;年上半年，阳光境外收入占 73.40%，国内中标价无法代表它的全球结算价。<sup><a href="#src-NE" aria-label="查看来源 NE">NE</a></sup><sup><a href="#src-CN" aria-label="查看来源 CN">CN</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></p><h3>主要竞争者</h3><p>以下四家是客户可选的供应商。三年数据依次为 2023、2024、2025&nbsp;年。阳光逆变器等设备可比毛利率约 32.84%、30.90%、34.66%，储能系统约 32.62%、36.69%、36.49%，集团归母净利率 13.07%、14.18%、15.09%。2023&nbsp;年分部数据按 2024&nbsp;年报同比变动反推，保证类质保已计入成本。各家公司产品组合不同，无法直接比较分部净利率。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><table class="screening"><thead><tr><th scope="col">对标公司</th><th scope="col">可比业务与差异</th><th scope="col">经营证据</th><th scope="col">对本公司的威胁</th></tr></thead><tbody><tr><th scope="row">华为</th><td data-label="可比业务与差异"><div>光伏逆变器和大型储能都直接竞争。</div></td><td data-label="经营证据"><div>Wood Mackenzie 统计 2024&nbsp;年逆变器华为 176 GWac、阳光 148 GWac。阳光年报披露 147 GW，口径差异未完全解释。<sup><a href="#src-W1" aria-label="查看来源 W1">W1</a></sup><sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></div></td><td data-label="对本公司的威胁"><div>在中国和欧洲能与阳光争夺同一批新项目。2025&nbsp;年也已进入欧洲储能集成前三。<sup><a href="#src-W3" aria-label="查看来源 W3">W3</a></sup></div></td></tr><tr><th scope="row">比亚迪</th><td data-label="可比业务与差异"><div>从电芯延伸至系统，成本结构不同。</div></td><td data-label="经营证据"><div>沙特电力签约 12.5 GWh。智利项目开发商 Grenergy 继此前采购后又向比亚迪采购 2.6 GWh。签约量与投运量有别。<sup><a href="#src-BY" aria-label="查看来源 BY">BY</a></sup><sup><a href="#src-GR" aria-label="查看来源 GR">GR</a></sup></div></td><td data-label="对本公司的威胁"><div>电芯厂可直接承接系统，缩小集成商的议价空间。比亚迪已升至欧洲第二。<sup><a href="#src-W3" aria-label="查看来源 W3">W3</a></sup></div></td></tr><tr><th scope="row">特斯拉</th><td data-label="可比业务与差异"><div>Megapack 争夺大储订单，能源分部还包括发电。</div></td><td data-label="经营证据"><div>能源毛利率 18.9%、26.2%、29.8%。2025&nbsp;年成本含约 11.2 亿美元制造抵免，机械剔除后毛利率约 21%。集团普通股净利率 15.50%、7.26%、4.00%，含汽车业务。<sup><a href="#src-TS" aria-label="查看来源 TS">TS</a></sup></div></td><td data-label="对本公司的威胁"><div>北美有本地供应优势。2024&nbsp;年阳光在当地份额从 17% 降至 10%，特斯拉占 39%。<sup><a href="#src-W2" aria-label="查看来源 W2">W2</a></sup></div></td></tr><tr><th scope="row">锦浪科技</th><td data-label="可比业务与差异"><div>以组串式逆变器为主，储能逆变器只覆盖系统的一部分。</div></td><td data-label="经营证据"><div>并网逆变器毛利率约 21.28%、18.68%、24.22%。集团归母净利率 12.77%、10.56%、10.69%。2023&nbsp;年毛利率同样用重列后同比反推。<sup><a href="#src-J24" aria-label="查看来源 J24">J24</a></sup><sup><a href="#src-J25" aria-label="查看来源 J25">J25</a></sup></div></td><td data-label="对本公司的威胁"><div>2025&nbsp;年逆变器产量 80.15 万台，名义年产能 175 万台。若闲置产线能转产匹配机型，价格会有压力。<sup><a href="#src-J25" aria-label="查看来源 J25">J25</a></sup></div></td></tr></tbody></table><h3>护城河判断</h3><p>有限，整体趋势尚不明确。已经投运的系统更换供应商，业主要重做适配、调试，还要厘清谁继续承担质保。下一座电站可以重新招标。2023 到 2024&nbsp;年，阳光在欧洲储能集成份额从 10% 升至 21%，北美却走低。2025&nbsp;年仍居欧洲第一，全球前三合计份额已从 36% 降至 30%。Grenergy 也重复采购了比亚迪的储能系统。<sup><a href="#src-W2" aria-label="查看来源 W2">W2</a></sup><sup><a href="#src-W3" aria-label="查看来源 W3">W3</a></sup><sup><a href="#src-GR" aria-label="查看来源 GR">GR</a></sup></p><p>保护这份回报有成本。2025&nbsp;年公司花了 41.75&nbsp;亿元研发，全部费用化。2026&nbsp;年中仍有 56.83&nbsp;亿元保证类质保预计负债，这是预计要承担的责任，不能当作当期已支付的赔偿。尚未查到竞争者达到同等交付能力所需的时间、资本或同一批次比价。若下一轮续单丢失且利润率、回款同时转差，优势就要下调。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></p></section>
+<section id="s3" class="chapter" aria-labelledby="title-s3">
+      <div class="folio">第 04 章</div><h2 id="title-s3">企业文化</h2>
+      <p class="assessment"><strong>一般</strong>公司为延迟交货承担过合同扣款，也修复过客户使用的云服务。早年连续两年未及时审议、披露关联交易，后来的程序改进还缺成交比价佐证。<sup><a href="#src-E" aria-label="查看来源 E">E</a></sup><sup><a href="#src-S1" aria-label="查看来源 S1">S1</a></sup><sup><a href="#src-R" aria-label="查看来源 R">R</a></sup><sup><a href="#src-AR" aria-label="查看来源 AR">AR</a></sup></p><p>我更看重公司为失误付了多少钱，以及后来有没有改变做法。美国项目的合同扣款给出了可查金额。关联交易审议有进步，但仍需拿同规格采购报价和付款条件做比较。若有跨团队的赔付和独立比价记录，可以上调。若查实现任决策层故意隐瞒重大损失或输送利益，直接排除。</p><h3>决策、失误与纠正</h3><table class="screening"><thead><tr><th scope="col">时间与事件</th><th scope="col">当时的选择</th><th scope="col">谁承担代价</th><th scope="col">结果与后续</th></tr></thead><tbody><tr><th scope="row">2017 至 2019&nbsp;年，关联交易迟报</th><td data-label="当时的选择"><div>与三星阳光发生日常关联交易，连续两年未及时审议、披露。</div></td><td data-label="谁承担代价"><div>交易分别约 0.81 亿、2.84&nbsp;亿元。股东当时难以监督定价，损失金额未确认。</div></td><td data-label="结果与后续"><div>2019&nbsp;年收到监管函。2021&nbsp;年公司披露整改要求，后续看实际比价。<sup><a href="#src-R" aria-label="查看来源 R">R</a></sup></div></td></tr><tr><th scope="row">2021&nbsp;年，海外项目失误</th><td data-label="当时的选择"><div>美国储能供货晚了，越南项目延迟并网，缅甸项目取消。</div></td><td data-label="谁承担代价"><div>美国扣款 1.70&nbsp;亿元直接冲减收入。越南减值 1.50&nbsp;亿元，缅甸约 0.90&nbsp;亿元计销售费用。</div></td><td data-label="结果与后续"><div>2022&nbsp;年 5&nbsp;月，公司补充披露损失明细，承诺改进项目管理和催收。后续仍需查同类扣款。<sup><a href="#src-E" aria-label="查看来源 E">E</a></sup></div></td></tr><tr><th scope="row">2025&nbsp;年，云服务修复</th><td data-label="当时的选择"><div>两次由公司在服务端处理，用户无需自行升级。</div></td><td data-label="谁承担代价"><div>公司承担修复，未披露客户损失或补偿金额。</div></td><td data-label="结果与后续"><div>据公司公告，6&nbsp;月 7&nbsp;日及 12&nbsp;月 18&nbsp;日修复，分别于 7&nbsp;月 10&nbsp;日、12&nbsp;月 26&nbsp;日公告。客户何时收到通知未知。<sup><a href="#src-S1" aria-label="查看来源 S1">S1</a></sup><sup><a href="#src-S2" aria-label="查看来源 S2">S2</a></sup></div></td></tr><tr><th scope="row">2026&nbsp;年，采购与履约</th><td data-label="当时的选择"><div>独立董事先审关联交易，曹仁贤回避表决。4&nbsp;月电话会上，公司称部分原材料涨价未能转嫁，仍按合同供货。</div></td><td data-label="谁承担代价"><div>关联交易预计上限 3.22&nbsp;亿元，上年实际 1.33&nbsp;亿元。既有合同的成本压力先由公司承担。</div></td><td data-label="结果与后续"><div>三季度储能毛利率下降还涉及运费、汇率等因素。缺逐笔合同，无法确定让利金额。<sup><a href="#src-AR" aria-label="查看来源 AR">AR</a></sup><sup><a href="#src-I1" aria-label="查看来源 I1">I1</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></div></td></tr></tbody></table></section>
+<section id="s4" class="chapter" aria-labelledby="title-s4">
+      <div class="folio">第 05 章</div><h2 id="title-s4">管理层</h2>
+      <p class="assessment"><strong>一般</strong>大型制造基地延期后建成，公司已披露项目效益。海外电站和储能交付曾经受挫，管理层承诺改进后，开发业务仍会在逆风期拖累整体回报。<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-E" aria-label="查看来源 E">E</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>2021&nbsp;年定增净募资约 36.23&nbsp;亿元。100 GW 基地原定 2024&nbsp;年 4&nbsp;月底达到可使用状态，董事会决定延至 2025&nbsp;年 6&nbsp;月底。项目分批投产，2025&nbsp;年年报列当年效益 18.67&nbsp;亿元、累计 43.55&nbsp;亿元。投资进度可以核对，效益与自由现金之间还缺项目周转和税费。若下一轮扩产能按期收回现金，且无需延长客户账期，可以上调评价。<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup><sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><h3>激励和股本要分开看</h3><p>2026&nbsp;年员工持股计划使用公司从 2025&nbsp;年度提取的专项激励基金，花近 10&nbsp;亿元买入 721.33&nbsp;万股，满一至四年各解锁四分之一。另一个回购方案到 11&nbsp;月底已花 5.30&nbsp;亿元，回购约 572&nbsp;万股，拟用于激励。两笔都不按注销处理。分期解锁延长了持有期。还要看这些激励最终能否增加每股现金。<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-ES" aria-label="查看来源 ES">ES</a></sup><sup><a href="#src-RB" aria-label="查看来源 RB">RB</a></sup></p><h3>关键人物与履职记录</h3><table class="screening"><thead><tr><th scope="col">姓名与职务</th><th scope="col">经历与分工</th><th scope="col">谈话与行动</th><th scope="col">结果与待查事项</th></tr></thead><tbody><tr><th scope="row">曹仁贤｜董事长、总裁</th><td data-label="经历与分工"><div>曾任教于合肥工业大学，2007&nbsp;年 8&nbsp;月起任董事长、总裁，2026&nbsp;年 4&nbsp;月续任。</div></td><td data-label="谈话与行动"><div>主持战略工作，参加两次电话会。7&nbsp;月提议激励用途回购，8&nbsp;月获董事会通过。<sup><a href="#src-L" aria-label="查看来源 L">L</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-I1" aria-label="查看来源 I1">I1</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></div></td><td data-label="结果与待查事项"><div>12&nbsp;月公告披露其因个人资金需要质押 250&nbsp;万股。属于个人融资，须跟踪控制权与资金往来。<sup><a href="#src-PL" aria-label="查看来源 PL">PL</a></sup></div></td></tr><tr><th scope="row">顾亦磊｜副董事长、高级副总裁</th><td data-label="经历与分工"><div>2015&nbsp;年 9&nbsp;月加入，曾任中央研究院院长，现兼光储集团总裁。</div></td><td data-label="谈话与行动"><div>负责光储，参与员工持股计划。未取得本人对项目净回报的单独承诺。<sup><a href="#src-L" aria-label="查看来源 L">L</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></div></td><td data-label="结果与待查事项"><div>设备毛利分化。下一轮查交付进度、储能单位毛利和服务代价。<sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></div></td></tr><tr><th scope="row">田帅｜副总裁、财务总监</th><td data-label="经历与分工"><div>曾在荣耀等公司任职，2021&nbsp;年 9&nbsp;月加入，曾任财务中心总经理。</div></td><td data-label="谈话与行动"><div>出席 4&nbsp;月和 10&nbsp;月电话会。公司把库存增长归于备货和项目建设。<sup><a href="#src-L" aria-label="查看来源 L">L</a></sup><sup><a href="#src-I1" aria-label="查看来源 I1">I1</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></div></td><td data-label="结果与待查事项"><div>查备货能否转为回款，尤其要核对长账龄客户和供应链借款。</div></td></tr><tr><th scope="row">陆阳｜副总裁、董事会秘书</th><td data-label="经历与分工"><div>2016&nbsp;年 8&nbsp;月加入，曾任战略中心总经理，负责信息披露及投资者沟通。</div></td><td data-label="谈话与行动"><div>参加两次交流，公司披露分部毛利和发货与确收的时间差。问答未按发言人署名。<sup><a href="#src-L" aria-label="查看来源 L">L</a></sup><sup><a href="#src-I1" aria-label="查看来源 I1">I1</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></div></td><td data-label="结果与待查事项"><div>核对年报与电话会口径，尤其关注四季度项目实际确认进度。</div></td></tr></tbody></table><h3>文章、谈话与视频</h3><div class="reading"><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225223135.PDF" target="_blank" rel="noreferrer">2026-04-28　曹仁贤等出席的一季度电话交流 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2026-11-01/1225651091.PDF" target="_blank" rel="noreferrer">2026-11-01　曹仁贤、陆阳、田帅等出席的三季度电话交流 ↗</a></div></section>
+<section id="s5" class="chapter" aria-labelledby="title-s5">
+      <div class="folio">第 06 章</div><h2 id="title-s5">经营记录</h2>
+      <p>2018&nbsp;年国内逆变器出货量下滑 9.8%，2019&nbsp;年又降 31.9%，海外增量和回款改善缓解了压力。2021 和 2022&nbsp;年合计现金缺口 36.21&nbsp;亿元，2023&nbsp;年的 42.41&nbsp;亿元才填平缺口。恢复期间，公司还靠定增和借款补充资金。<sup><a href="#src-A18" aria-label="查看来源 A18">A18</a></sup><sup><a href="#src-A19" aria-label="查看来源 A19">A19</a></sup><sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup><sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></p><p>金额均为亿元。客户一栏列公司发货量与集团销售收现。销售收现包括增值税和往来款结算，无法取得逐年同一客户的结算净价。现金余量扣了全部购建支出，含扩张，可能低估单纯维护后的现金。末列用合并净利润除以年初、年末平均资金，含少数权益、借款、长期应付款、租赁及一年内到期部分，不减现金。它已扣利息，只作回报参照。本章和下章采用各年原报数据。2023&nbsp;年报追溯调整后，2022&nbsp;年合并净利润由 36.95&nbsp;亿元变为 36.96&nbsp;亿元。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></p><table class="screening"><thead><tr><th scope="col">完整财年</th><th scope="col">客户与净价</th><th scope="col">维持经营后现金</th><th scope="col">资本回报</th></tr></thead><tbody><tr><th scope="row">2016</th><td data-label="客户与净价"><div>逆变器 11.1 GW。营收 60.04，销售收现 60.80。</div></td><td data-label="维持经营后现金"><div>经营现金 8.66，购建 13.57，余 −4.91。</div></td><td data-label="资本回报"><div>11.58%。平均资金 47.14，归母利润 5.54。<sup><a href="#src-A16" aria-label="查看来源 A16">A16</a></sup></div></td></tr><tr><th scope="row">2017</th><td data-label="客户与净价"><div>逆变器 16.5 GW。营收 88.86，销售收现 85.78。</div></td><td data-label="维持经营后现金"><div>经营现金 8.55，购建 3.56，余 4.99。</div></td><td data-label="资本回报"><div>13.76%。平均资金 73.70，归母利润 10.24。<sup><a href="#src-A17" aria-label="查看来源 A17">A17</a></sup></div></td></tr><tr><th scope="row">2018</th><td data-label="客户与净价"><div>逆变器 16.7 GW，海外 4.8 GW。营收 103.69，销售收现 100.73。</div></td><td data-label="维持经营后现金"><div>经营现金 1.81，购建 8.40，余 −6.59。</div></td><td data-label="资本回报"><div>9.05%。平均资金 90.31，归母利润 8.10。<sup><a href="#src-A18" aria-label="查看来源 A18">A18</a></sup></div></td></tr><tr><th scope="row">2019</th><td data-label="客户与净价"><div>逆变器 17.1 GW，海外 9 GW。营收 130.03，销售收现 141.69。</div></td><td data-label="维持经营后现金"><div>经营现金 24.80，购建 6.83，余 17.97。</div></td><td data-label="资本回报"><div>8.79%。平均资金 103.64，归母利润 8.93。<sup><a href="#src-A19" aria-label="查看来源 A19">A19</a></sup></div></td></tr><tr><th scope="row">2020</th><td data-label="客户与净价"><div>逆变器 35 GW，海外 22 GW<sup><a href="#src-O20" aria-label="查看来源 O20">O20</a></sup>。营收 192.86，销售收现 194.73。</div></td><td data-label="维持经营后现金"><div>经营现金 30.89，购建 9.61，余 21.28。</div></td><td data-label="资本回报"><div>16.45%。平均资金 120.13，归母利润 19.54。<sup><a href="#src-A20" aria-label="查看来源 A20">A20</a></sup></div></td></tr><tr><th scope="row">2021</th><td data-label="客户与净价"><div>逆变器 47 GW，海外 29 GW。营收 241.37，销售收现 227.47。</div></td><td data-label="维持经营后现金"><div>经营现金 −16.39，购建 16.66，余 −33.04。</div></td><td data-label="资本回报"><div>10.09%。平均资金 168.83，归母利润 15.83。<sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup></div></td></tr><tr><th scope="row">2022</th><td data-label="客户与净价"><div>逆变器 77 GW，储能 7.7 GWh。营收 402.57，销售收现 381.13。</div></td><td data-label="维持经营后现金"><div>经营现金 12.10，购建 15.27，余 −3.16。</div></td><td data-label="资本回报"><div>15.45%。平均资金 239.11，归母利润 35.93。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup></div></td></tr><tr><th scope="row">2023</th><td data-label="客户与净价"><div>逆变器 130 GW，储能 10.5 GWh。营收 722.51，销售收现 619.06。</div></td><td data-label="维持经营后现金"><div>经营现金 69.82，购建 27.41，余 42.41。</div></td><td data-label="资本回报"><div>29.37%。平均资金 327.21，归母利润 94.40。<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></div></td></tr><tr><th scope="row">2024</th><td data-label="客户与净价"><div>逆变器 147 GW，储能 28 GWh。营收 778.57，销售收现 705.15。</div></td><td data-label="维持经营后现金"><div>经营现金 120.68，购建 27.86，余 92.82。</div></td><td data-label="资本回报"><div>24.09%。平均资金 467.63，归母利润 110.36。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></div></td></tr><tr><th scope="row">2025</th><td data-label="客户与净价"><div>逆变器 143 GW，储能 43 GWh。营收 891.84，销售收现 836.96。</div></td><td data-label="维持经营后现金"><div>经营现金 169.18，购建 30.08，余 139.10。</div></td><td data-label="资本回报"><div>23.93%。平均资金 565.44，归母利润 134.61。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></div></td></tr></tbody></table><h3>把现金折回每一股</h3><p>十年经营现金减全部购建合计 270.86 亿元，除以十个年度平均资金之和 2,203.15 亿元，得到 12.29%。最近五年为 13.47%。这两个数都高于本次估算的 8% 股权成本。这里用股权成本作粗略参照，未重建各年的股债权重和资本成本，不能把差额直接当成经济利润。2018、2019 年账面回报只在 9% 左右，年末收款时点对现金影响很大。</p><table class="screening yr"><thead><tr><th scope="col">财年</th><th scope="col">周转影响／净借款（亿元）</th><th scope="col">期末股本／折算稀释股数（亿股）</th><th scope="col">不靠净借款的每股现金估算</th></tr></thead><tbody><tr><th scope="row">2016<sup><a href="#src-A16" aria-label="查看来源 A16">A16</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>+1.28／+4.93</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.14／约 18.90</div></td><td data-label="不靠净借款的每股现金估算"><div>−0.27 元</div></td></tr><tr><th scope="row">2017<sup><a href="#src-A17" aria-label="查看来源 A17">A17</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−4.70／+4.11</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.48／约 20.20</div></td><td data-label="不靠净借款的每股现金估算"><div>0.23 元</div></td></tr><tr><th scope="row">2018<sup><a href="#src-A18" aria-label="查看来源 A18">A18</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−10.29／+7.44</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.52／约 20.24</div></td><td data-label="不靠净借款的每股现金估算"><div>−0.37 元</div></td></tr><tr><th scope="row">2019<sup><a href="#src-A19" aria-label="查看来源 A19">A19</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>+9.77／+1.32</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.57／约 20.48</div></td><td data-label="不靠净借款的每股现金估算"><div>0.81 元</div></td></tr><tr><th scope="row">2020<sup><a href="#src-A20" aria-label="查看来源 A20">A20</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>+10.61／−0.66</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.57／约 20.42</div></td><td data-label="不靠净借款的每股现金估算"><div>0.98 元</div></td></tr><tr><th scope="row">2021<sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−32.31／+13.70</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.85／约 20.52</div></td><td data-label="不靠净借款的每股现金估算"><div>−1.76 元</div></td></tr><tr><th scope="row">2022<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−37.65／+31.92</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.85／约 20.79</div></td><td data-label="不靠净借款的每股现金估算"><div>−0.37 元</div></td></tr><tr><th scope="row">2023<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−57.65／+32.89</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>14.85／约 20.78</div></td><td data-label="不靠净借款的每股现金估算"><div>1.77 元</div></td></tr><tr><th scope="row">2024<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−14.34／+8.97</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>20.73／约 20.74</div></td><td data-label="不靠净借款的每股现金估算"><div>4.13 元</div></td></tr><tr><th scope="row">2025<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></th><td data-label="周转影响／净借款（亿元）"><div>−1.44／−27.13</div></td><td data-label="期末股本／折算稀释股数（亿股）"><div>20.73／约 20.61</div></td><td data-label="不靠净借款的每股现金估算"><div>6.50 元</div></td></tr></tbody></table><p>周转影响是现金流补充资料中存货、经营性应收和应付三项的合计，负数表示占用现金。净借款只列取得借款减偿还债务，未包括其他筹资现金。股本按年末列示，稀释股数用归母利润除以当年稀释每股收益近似还原，2024 年前再按每十股转增四股折算。每股收益只披露到分，股数有舍入误差。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></p><p>末列用经营现金扣除购建支出、利息费用、租赁付款和少数股东损益，再除以折算稀释股数。用利息费用近似付息、少数损益近似归属差额。2021 年起单扣租赁付款，利息可能少量重叠。此处由稀释股数反映股份激励，不再扣一次费用。净借款按零处理，实际还债年份可供股东支配的钱会更少。</p><p>按这个口径，前五年每股年均约 0.28 元，后五年约 2.05 元。股数变化解释不了大部分增长。2025 年达到 6.50 元，但把当年实际融资收支和激励成本计入后，结果明显下降，详见下一章。</p></section>
+<section id="s6" class="chapter" aria-labelledby="title-s6">
+      <div class="folio">第 07 章</div><h2 id="title-s6">利润与现金流</h2>
+      <p>2021 至 2025&nbsp;年合并净利润约 398.05&nbsp;亿元，经营现金净额约 355.40&nbsp;亿元，购建长期资产支出 117.28&nbsp;亿元。扣完后留下约 238.12&nbsp;亿元，约为利润的六成。最近三年年均余量 91.44&nbsp;亿元，近五年只有 47.62&nbsp;亿元。用哪个起点，会直接改变对生意的判断。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><h3>逐年对照</h3><p>人民币亿元。净利润含少数股东，才能与合并现金流量表对应。自由现金流一栏按经营现金净额减购建长期资产现金计算。各项用原数运算后再四舍五入，未调整融资和少数股东。2026&nbsp;年数据另列。<sup><a href="#src-Q1" aria-label="查看来源 Q1">Q1</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p><table class="screening"><thead><tr><th scope="col">财年</th><th scope="col">净利润</th><th scope="col">经营现金净额</th><th scope="col">资本开支</th><th scope="col">自由现金流</th><th scope="col">差异与变化原因</th></tr></thead><tbody><tr><th scope="row">2021</th><td data-label="净利润"><div>17.04</div></td><td data-label="经营现金净额"><div>−16.39</div></td><td data-label="资本开支"><div>16.66</div></td><td data-label="自由现金流"><div>−33.04</div></td><td data-label="差异与变化原因"><div>存货、应收分别占用 71.35、30.03&nbsp;亿元，应付增加抵回 69.07&nbsp;亿元。经营现金转负，购建又多花 7.05&nbsp;亿元，余量同比少 54.32&nbsp;亿元。<sup><a href="#src-A20" aria-label="查看来源 A20">A20</a></sup><sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup></div></td></tr><tr><th scope="row">2022</th><td data-label="净利润"><div>36.95</div></td><td data-label="经营现金净额"><div>12.10</div></td><td data-label="资本开支"><div>15.27</div></td><td data-label="自由现金流"><div>−3.16</div></td><td data-label="差异与变化原因"><div>销量上升，汇兑收益也增加了利润。存货及应收占用 163.89&nbsp;亿元，应付抵回 126.24&nbsp;亿元。利润尚未收齐，购建少花 1.39&nbsp;亿元，缺口缩小约 29.88&nbsp;亿元。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup></div></td></tr><tr><th scope="row">2023</th><td data-label="净利润"><div>96.09</div></td><td data-label="经营现金净额"><div>69.82</div></td><td data-label="资本开支"><div>27.41</div></td><td data-label="自由现金流"><div>42.41</div></td><td data-label="差异与变化原因"><div>经营应收占用 138.44&nbsp;亿元。连同存货、应付合计净占用 57.65&nbsp;亿元，减值加回约 20.28&nbsp;亿元。经营现金增加 57.71&nbsp;亿元，超过购建增量 12.14&nbsp;亿元。<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></div></td></tr><tr><th scope="row">2024</th><td data-label="净利润"><div>112.64</div></td><td data-label="经营现金净额"><div>120.68</div></td><td data-label="资本开支"><div>27.86</div></td><td data-label="自由现金流"><div>92.82</div></td><td data-label="差异与变化原因"><div>存货、应收合计占用 179.52&nbsp;亿元，应付增加 165.18&nbsp;亿元，净占用较上年减少约 43.31&nbsp;亿元。减值加回约 17.80&nbsp;亿元，购建仅多 0.45&nbsp;亿元。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></div></td></tr><tr><th scope="row">2025</th><td data-label="净利润"><div>135.33</div></td><td data-label="经营现金净额"><div>169.18</div></td><td data-label="资本开支"><div>30.08</div></td><td data-label="自由现金流"><div>139.10</div></td><td data-label="差异与变化原因"><div>经营周转净占用降至 1.44&nbsp;亿元，减值加回 21.85&nbsp;亿元，折旧摊销约 12.12&nbsp;亿元。经营现金增加 48.49&nbsp;亿元，购建多花 2.22&nbsp;亿元，余量增加 46.27&nbsp;亿元。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></div></td></tr></tbody></table><h3>2026 年的变化</h3><p>下表利润为归母口径，经营现金和购建仍按合并口径。第三季度单季取累计数之差，滚动数取 2025 全年加 2026 前三季再减 2025 前三季。金额为亿元。</p><table class="screening interim"><thead><tr><th scope="col">期间</th><th scope="col">收入</th><th scope="col">归母净利</th><th scope="col">经营现金</th><th scope="col">购建支出</th><th scope="col">扣完购建</th></tr></thead><tbody><tr><th scope="row">一季度<sup><a href="#src-Q1" aria-label="查看来源 Q1">Q1</a></sup></th><td data-label="收入"><div>155.61</div></td><td data-label="归母净利"><div>22.91</div></td><td data-label="经营现金"><div>12.08</div></td><td data-label="购建支出"><div>6.54</div></td><td data-label="扣完购建"><div>5.54</div></td></tr><tr><th scope="row">上半年<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></th><td data-label="收入"><div>309.12</div></td><td data-label="归母净利"><div>52.59</div></td><td data-label="经营现金"><div>37.35</div></td><td data-label="购建支出"><div>11.75</div></td><td data-label="扣完购建"><div>25.60</div></td></tr><tr><th scope="row">第三季单季<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></th><td data-label="收入"><div>179.50</div></td><td data-label="归母净利"><div>13.41</div></td><td data-label="经营现金"><div>−0.88</div></td><td data-label="购建支出"><div>8.63</div></td><td data-label="扣完购建"><div>−9.50</div></td></tr><tr><th scope="row">前三季<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></th><td data-label="收入"><div>488.63</div></td><td data-label="归母净利"><div>65.99</div></td><td data-label="经营现金"><div>36.48</div></td><td data-label="购建支出"><div>20.37</div></td><td data-label="扣完购建"><div>16.10</div></td></tr><tr><th scope="row">上年同期<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></th><td data-label="收入"><div>664.02</div></td><td data-label="归母净利"><div>118.81</div></td><td data-label="经营现金"><div>99.14</div></td><td data-label="购建支出"><div>20.59</div></td><td data-label="扣完购建"><div>78.55</div></td></tr><tr><th scope="row">滚动十二个月<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></th><td data-label="收入"><div>716.45</div></td><td data-label="归母净利"><div>81.79</div></td><td data-label="经营现金"><div>106.52</div></td><td data-label="购建支出"><div>29.86</div></td><td data-label="扣完购建"><div>76.65</div></td></tr></tbody></table><p>上半年经营现金同比从 34.34 亿增到 37.35 亿元，扣完购建从 19.73 亿增至 25.60 亿元。逆变器等设备毛利率升至 42.72%，收入却少了 19.17%。储能收入降 13.18%，毛利率从 39.92% 降至 32.43%。第三季度单季扣完购建后转负。前三季销售收现比上年同期少 49.81 亿元，研发费用从 31.40 亿增加到 32.66 亿元。<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p><h3>139 亿元怎样变成约 78 亿元</h3><p>以 2025 年为例，经营现金减购建约 139.10 亿元。只看银行等借款收支，净流出 27.13 亿元。把非金融机构、融资租赁、付息等纳入后，筹资负债变动表列现金增加 91.94 亿、减少 147.56 亿元。后一组收支已包括前一组借款，计算时只用后一组。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><p>139.10 + 91.94 − 147.56 ≈ 83.48 亿元。再用少数股东损益约 0.72 亿元代表少数股东份额，保留权益结算激励约 4.62 亿元的经济成本，普通股东约余 78.14 亿元，按当前总股本约 3.77 元。另有收购子公司净支出 0.45 亿元、购买少数股权支出 4.36 亿元，若都扣掉约余 73.33 亿元。投资能否收回要另查。这里是现金用途核对，不能直接把一年结果当成永久年金。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><p>2024 年和 2025 年，项目股权转让前的融资分别约 56.06 亿、34.69 亿元。买方承接债务后，项目回款相应减少。反方向看，2025 年非现金供应商融资安排约 30.58 亿元，年末短借中仍有 15.57 亿元。一个是发生额，一个是余额。两类错位都不能再往上述结果里加。经营现金改善不能全归于客户付款变快。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><p>2025 年初现金及等价物 177.17 亿元，加经营净流入 169.18 亿元，减投资净流出 32.71 亿元、筹资净流出 92.94 亿元及汇率影响 0.72 亿元，年末约 219.98 亿元。到 2026 年 9 月，219.98 + 36.48 + 32.01 − 15.14 − 7.10 ≈ 266.23 亿元。投资现金流入包括理财到期。<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p><h3>实际回到股东手里的钱</h3><table class="screening "><thead><tr><th scope="col">支付年度</th><th scope="col">现金分红（亿元）</th><th scope="col">回购现金（亿元）</th><th scope="col">应怎样理解</th></tr></thead><tbody><tr><th scope="row">2021<sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup></th><td data-label="现金分红（亿元）"><div>2.04</div></td><td data-label="回购现金（亿元）"><div>未单列</div></td><td data-label="应怎样理解"><div>分配上年利润，定增不计经营回报。</div></td></tr><tr><th scope="row">2022<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup></th><td data-label="现金分红（亿元）"><div>1.63</div></td><td data-label="回购现金（亿元）"><div>5.21</div></td><td data-label="应怎样理解"><div>现金余量仍为负，不能把分红当作经营改善。</div></td></tr><tr><th scope="row">2023<sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup></th><td data-label="现金分红（亿元）"><div>3.25</div></td><td data-label="回购现金（亿元）"><div>9.80</div></td><td data-label="应怎样理解"><div>回购按实际付款列示。</div></td></tr><tr><th scope="row">2024<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup></th><td data-label="现金分红（亿元）"><div>14.19</div></td><td data-label="回购现金（亿元）"><div>5.18</div></td><td data-label="应怎样理解"><div>转增改变股数，对全体股东没有新增现金。</div></td></tr><tr><th scope="row">2025<sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></th><td data-label="现金分红（亿元）"><div>41.67</div></td><td data-label="回购现金（亿元）"><div>3.00</div></td><td data-label="应怎样理解"><div>含上年末期 22.17 亿元和当年中期 19.50 亿元。</div></td></tr><tr><th scope="row">2026<sup><a href="#src-D1" aria-label="查看来源 D1">D1</a></sup><sup><a href="#src-D2" aria-label="查看来源 D2">D2</a></sup><sup><a href="#src-RB" aria-label="查看来源 RB">RB</a></sup></th><td data-label="现金分红（亿元）"><div>约 27.37</div></td><td data-label="回购现金（亿元）"><div>8 月方案至 11 月底 5.30</div></td><td data-label="应怎样理解"><div>两次实施公告合计每股税前 1.33 元。回购用途为激励。</div></td></tr></tbody></table><p>回购列是毛支出，未扣员工行权回款或转让库存股所得，不能当作净回购收益。回购后重新授予员工，股东持股比例未必提高。已列的员工持股计划另行购买，未重复计入。</p></section>
+<section id="s7" class="chapter" aria-labelledby="title-s7">
+      <div class="folio">第 08 章</div><h2 id="title-s7">最强反证</h2>
+      <p>最容易犯的错，是把每一台发出的设备都算成能按过去毛利率收回的钱。2026&nbsp;年前三季，储能发货约 41 GWh，上年同期约 29 GWh，收入却下降至约 232&nbsp;亿元。中东大项目的交付时点影响了比较，但已经确认的订单也有问题。<sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>根据公司电话会披露的约数，二季度储能毛利约 67 × 34% = 22.78&nbsp;亿元，三季度约 77 × 21% = 16.17&nbsp;亿元。收入增加带来 3.40&nbsp;亿元毛利，毛利率下降抵掉 10.01&nbsp;亿元，净少约 6.61&nbsp;亿元。电芯涨价、运费、汇率和出口退税变化，都可能在签单后挤压利润。一季数据还不足以把 21% 当成常态。<sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>如果对手用更低成本承接下一批订单，阳光可能同时让价、垫付电芯款和延长客户账期。货款拖得越久，质保、工资和到期票据越难靠项目自己支付。届时即使订单增长，借款、减值或低价增发也可能使每股现金长期缩水。假设每年 300&nbsp;亿元储能收入的毛利率比基准低 5 个百分点，按 20% 税率、其余不变，少留 12&nbsp;亿元，基准价值降到 44.89&nbsp;元。</p><p>反过来，若本轮只是海外验收较慢，电芯成本回落、预付材料转成交付、业主按期付款，今天的库存就可能带来后续现金。三季度末应收账款已较年初少 16.61&nbsp;亿元，合同负债多 40.10&nbsp;亿元。这个解释有依据，仍须用下两期的毛利和实收款验证。<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><h3>哪些迹象会先出现</h3><p>港交所申请稿显示，2023、2024 和 2025 年，账龄超过一年的贸易应收占比分别为 15.2%、17.5% 和 27.9%。账龄从确认日起算，不能直接认作逾期。按中国会计准则的应收账款附注，2026 年中两年以上账面余额约 33.86 亿元，年初约 28.41 亿元。中报还有约 20.67 亿元转移后未终止确认的金融资产，部分票据和保理仍留有风险。两份文件的范围不同。<sup><a href="#src-HF" aria-label="查看来源 HF">HF</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></p><p>截至 9 月，存货从年初 272.55 亿元增至 409.72 亿元，预付款从 13.40 亿元增至 54.30 亿元。应付票据与账款合计增约 99.75 亿元，客户预付款也在增加。收款赶不上采购时，供应商和客户在替公司承担部分周转。若供应商要求结款，货却还没验收，现金压力会更早显现。<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p><p>现金及等价物 266.23 亿元，短借与一年内到期的非流动负债合计 46.05 亿元。另有长期借款 28.76 亿、租赁负债 4.46 亿、长期应付款 9.63 亿元。若还有 100 亿元回款延迟且短债无法续借，简单相减还剩约 120 亿元，尚未付货款、工资和税。应付票据一项就有 209.92 亿元，不能把现金全分掉。<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p><p>6 月末受限货币资金约 6.63 亿元，未到期保函及信用证约 240.45 亿元，公司对子公司担保余额约 297.16 亿元。授信支持、担保和账面债务可能覆盖同一项目，不能直接相加。9 月的可自由调拨金额与担保明细仍需等年报核实。<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></p></section>
+<section id="s8" class="chapter" aria-labelledby="title-s8">
+      <div class="folio">第 09 章</div><h2 id="title-s8">估值假设与再投资</h2>
+      <p>用股权自由现金流折现，假设从 2027&nbsp;年末起每年结算，年末与研究日相差的四天忽略。收入乘常态归母净利率得到付息、纳税且扣过少数权益的利润。加回折旧摊销，扣维持性购建、租赁本金及额外周转和扩张。平稳年份假设应收、库存、应付不再净占用新钱，借款到期等额续作。研发、质保、正常坏账和员工激励留在成本里，减值不能年年当作可多分的现金。</p><h3>为什么选这组数</h3><p>截至 2026&nbsp;年 9&nbsp;月的滚动十二个月，营收约 716.45&nbsp;亿元，归母净利约 81.79&nbsp;亿元，净利率约 11.42%。2022&nbsp;年和 2025&nbsp;年分别约 8.93% 和 15.09%。基准接近滚动水平，保守情景靠近 2022&nbsp;年，未计数据中心新业务成功的额外收益。<sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>2025&nbsp;年折旧摊销合计约 12.12&nbsp;亿元，含使用权资产。2026&nbsp;年上半年约 6.94&nbsp;亿元。过去三年全口径购建支出年均约 28.45&nbsp;亿元。没有维护支出的单独披露，我取折旧附近的 12&nbsp;亿元加回，按设备升级与售后需求，取 16 至 20&nbsp;亿元维持投入。另扣租赁本金约 1&nbsp;亿元，参照 2024、2025&nbsp;年租赁付款 1.01 亿、0.85&nbsp;亿元，未逐单分拆租赁利息。<sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup></p><p>保守情景取收入 650&nbsp;亿元、归母净利率 9%。650 × 9% + 12 − 20 − 1 = 49.5&nbsp;亿元。相对近期营收再降约一成，反映电站开发收缩和储能压价。前两年另扣 20 亿、10&nbsp;亿元周转占用，参照 2026&nbsp;年上半年三项周转合计占用 19.38&nbsp;亿元，假设库存消化缓慢，现金留在业务中，不再加回。以后不扩张。<sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><p>基准情景取收入 720&nbsp;亿元、归母净利率 11.5%。720 × 11.5% + 12 − 16 − 1 = 77.8&nbsp;亿元。假设未来五年每年拿 25% 投入新设备和周转，首年投入 19.45&nbsp;亿元，可分配 58.35&nbsp;亿元。新增投入从次年起带来 20% 的年现金回报，经营规模对应的可用现金每年增加 5%。20% 低于近三年账面回报，却高于十年实际现金回报，须靠高毛利设备订单兑现。因为缺少单个项目的现金回报数据，下文还按 12% 试算。</p><p>第六年起不再扩张，释放的是未来每年的新增投入预算，不收回以前投进去的钱。假设维持支出随规模同步增长，更新产品后仍能守住当时的名义现金额，长期增长取零。客户更换供应商、产品过时或质保失控都会打破这个假设。若仅把基准第六年起的现金削减 20%，价值降至 44.92&nbsp;元。</p><h3>折现率怎么定</h3><table><thead><tr><th scope="col">项目</th><th scope="col">取值与依据</th></tr></thead><tbody><tr><th scope="row">利率基准</th><td data-label="取值与依据"><div>现金流按人民币名义金额计算，采用 2026&nbsp;年 12&nbsp;月 25&nbsp;日十年期中国国债收益率 1.55% 作为长期参照。为避免和下述国家风险重复，估计主权利差为 0.87% ÷ 1.55 ≈ 0.56%，扣除后无风险利率约 0.99%。这是跨市场近似。<sup><a href="#src-RF" aria-label="查看来源 RF">RF</a></sup><sup><a href="#src-ERP" aria-label="查看来源 ERP">ERP</a></sup></div></td></tr><tr><th scope="row">风险补偿</th><td data-label="取值与依据"><div>Damodaran 2026&nbsp;年 7&nbsp;月数据给出的中国股票风险溢价为 5.07%，已含 0.87% 国家风险补偿，股票与债券波动率之比为 1.55。选用 2026&nbsp;年 1&nbsp;月全球电气设备行业 1,158&nbsp;家公司的带杠杆 β 1.37，近似反映设备企业相对大盘的波动风险。这是行业替代值，未实测个股，也未按海外销售地逐国加权。<sup><a href="#src-ERP" aria-label="查看来源 ERP">ERP</a></sup><sup><a href="#src-BT" aria-label="查看来源 BT">BT</a></sup></div></td></tr><tr><th scope="row">折现率计算</th><td data-label="取值与依据"><div>股权资本成本 = 无风险利率 + β × 股票风险溢价。代入 1.55% − 0.87% ÷ 1.55 + 1.37 × 5.07% ≈ 7.93%。考虑样本与时点误差，取整到 8%。两个情景共用同一折现率，价格竞争已体现在各自现金流中。</div></td></tr><tr><th scope="row">利率变化与局限</th><td data-label="取值与依据"><div>溢价和 β 不变时，国债利率每变动一个百分点，折现率同向变化一个百分点。现实中无风险利率回落时，风险溢价可能扩大。行业杠杆、主权利差及海外收入结构也会变。8% 只用于估算资本成本，个人回报要求未知。</div></td></tr></tbody></table><h3>每股究竟对应多少权益</h3><p>以 2026 年 9 月末总股本 20.73211424 亿股计算。回购专户持有约 1,538 万股，部分股票会用于激励，未按注销扣减。前三季基本和稀释每股收益均为 3.21 元，不能据此认定以后绝无稀释。截至资料日，未核实有新增 H 股完成发行。本轮不预计募资和新股。若无对价增加 5% 股数，基准每股降至 50.54 元。实际发行须连同净募资和用途重算。<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup><sup><a href="#src-H" aria-label="查看来源 H">H</a></sup><sup><a href="#src-HK" aria-label="查看来源 HK">HK</a></sup><sup><a href="#src-RB" aria-label="查看来源 RB">RB</a></sup></p><p>现金留在经营体系，利息及常态投资收益已反映在净利率中，净负债按稳定续作处理。没有把全部现金额外加回，也未再扣一遍借款。举例说，若确认有 100 亿元闲置资金可立即分配，并从起始现金中扣除按 1.55% 和 20% 税率试算的税后利息 1.24 亿元，再按原路径重算，价值约 57.05 元。此处没有认定公司实际可分这 100 亿元。<sup><a href="#src-RF" aria-label="查看来源 RF">RF</a></sup><sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup></p></section>
+<section id="s9" class="chapter" aria-labelledby="title-s9">
+      <div class="folio">第 10 章</div><h2 id="title-s9">每股估值</h2><p>按年末现金流折现。前五年逐笔除以 (1 + 折现率) 的对应年次幂。第六年起现金不再增长，终值等于第六年现金除以折现率，再折回五年。合计后除以总股本。</p><table class="screening path"><thead><tr><th scope="col">收到年份</th><th scope="col">保守（亿元）</th><th scope="col">每股（元）</th><th scope="col">基准（亿元）</th><th scope="col">每股（元）</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-label="保守（亿元）"><div>29.50</div></td><td data-label="每股（元）"><div>1.42</div></td><td data-label="基准（亿元）"><div>58.35</div></td><td data-label="每股（元）"><div>2.81</div></td></tr><tr><th scope="row">2028</th><td data-label="保守（亿元）"><div>39.50</div></td><td data-label="每股（元）"><div>1.91</div></td><td data-label="基准（亿元）"><div>61.27</div></td><td data-label="每股（元）"><div>2.96</div></td></tr><tr><th scope="row">2029</th><td data-label="保守（亿元）"><div>49.50</div></td><td data-label="每股（元）"><div>2.39</div></td><td data-label="基准（亿元）"><div>64.33</div></td><td data-label="每股（元）"><div>3.10</div></td></tr><tr><th scope="row">2030</th><td data-label="保守（亿元）"><div>49.50</div></td><td data-label="每股（元）"><div>2.39</div></td><td data-label="基准（亿元）"><div>67.55</div></td><td data-label="每股（元）"><div>3.26</div></td></tr><tr><th scope="row">2031</th><td data-label="保守（亿元）"><div>49.50</div></td><td data-label="每股（元）"><div>2.39</div></td><td data-label="基准（亿元）"><div>70.92</div></td><td data-label="每股（元）"><div>3.42</div></td></tr><tr><th scope="row">2032 起</th><td data-label="保守（亿元）"><div>49.50</div></td><td data-label="每股（元）"><div>2.39</div></td><td data-label="基准（亿元）"><div>99.29</div></td><td data-label="每股（元）"><div>4.79</div></td></tr></tbody></table><p>保守情景现值为 170.55 + 421.11 = 591.66 亿元，每股 28.54 元。基准情景现值为 255.54 + 844.73 = 1,100.27 亿元，每股 53.07 元。两者约 71% 和 77% 的价值来自第六年及以后。2032 年基准每股现金跃升，是因为停止扩张后不再扣新增投入。以下计算均用未取整数据。</p>
+      <table class="screening "><thead><tr><th scope="col">折现率</th><th scope="col">保守每股</th><th scope="col">基准每股</th><th scope="col">相对 64.84 元</th></tr></thead><tbody><tr><th scope="row">7%</th><td data-label="保守每股"><div>32.79 元</div></td><td data-label="基准每股"><div>61.45 元</div></td><td data-label="相对 64.84 元"><div>基准低 3.39 元</div></td></tr><tr><th scope="row">8%</th><td data-label="保守每股"><div>28.54 元</div></td><td data-label="基准每股"><div>53.07 元</div></td><td data-label="相对 64.84 元"><div>基准低 11.77 元</div></td></tr><tr><th scope="row">9%</th><td data-label="保守每股"><div>25.24 元</div></td><td data-label="基准每股"><div>46.58 元</div></td><td data-label="相对 64.84 元"><div>基准低 18.26 元</div></td></tr></tbody></table><p>只把净利率从 11.5% 调为 10.5% 或 12.5%，价值变为 48.16 或 57.98 元。若增长仍要达到 5% 而新增回报仅 12%，每年须留 41.67%，价值降至 50.33 元。</p><h3>报价要求多长的增长期</h3><p>12 月 25 日收盘 64.84 元。按 1 − 报价 ÷ 基准价值算，折让为 −22.18%，即溢价 22.18%。若五年后停止扩张，起初每年需有 95.05 亿元可用现金。按收入 720 亿元和同样的维护成本，归母净利率需约 13.90%。这在过去出现过，关键是能否反复做到。<sup><a href="#src-P" aria-label="查看来源 P">P</a></sup><sup><a href="#src-P2" aria-label="查看来源 P2">P2</a></sup><sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup></p><p>若维持投入后的现金不增长，每年要有 64.84 × 20.7321 × 8% ≈ 107.54 亿元，约每股 5.19 元，才足以支撑现价。固定基准增长和投入回报，每年末把四分之一可用现金投回公司，第 17 年后停止扩张值 64.76 元，第 18 年后停止值 65.57 元。临界点介于 17 年和 18 年之间。第 17 年的估值与收盘价只差约 8 分钱，不必把年数看得过细。</p><table class="screening returns"><thead><tr><th scope="col">增长假设</th><th scope="col">每股价值</th><th scope="col">按收盘价反推的年化回报</th><th scope="col">停止增长后每年可分（亿元）</th></tr></thead><tbody><tr><th scope="row">保守情景</th><td data-label="每股价值"><div>28.54 元</div></td><td data-label="按收盘价反推的年化回报"><div>3.61%</div></td><td data-label="停止增长后每年可分（亿元）"><div>49.50</div></td></tr><tr><th scope="row">不扩张</th><td data-label="每股价值"><div>46.91 元</div></td><td data-label="按收盘价反推的年化回报"><div>5.79%</div></td><td data-label="停止增长后每年可分（亿元）"><div>77.80</div></td></tr><tr><th scope="row">只增长 3 年</th><td data-label="每股价值"><div>50.71 元</div></td><td data-label="按收盘价反推的年化回报"><div>6.34%</div></td><td data-label="停止增长后每年可分（亿元）"><div>90.06</div></td></tr><tr><th scope="row">增长 5 年</th><td data-label="每股价值"><div>53.07 元</div></td><td data-label="按收盘价反推的年化回报"><div>6.66%</div></td><td data-label="停止增长后每年可分（亿元）"><div>99.29</div></td></tr><tr><th scope="row">增长 18 年</th><td data-label="每股价值"><div>65.57 元</div></td><td data-label="按收盘价反推的年化回报"><div>8.07%</div></td><td data-label="停止增长后每年可分（亿元）"><div>187.23</div></td></tr></tbody></table><p>年化回报取使各年股东现金现值恰等于收盘价的内部收益率。假设可分现金当年全部等效归股东，不含个人税费和交易成本。若长期把余钱投向低回报项目，实际结果会更差。不同的起点、投入回报和折现率也能解释同一报价。</p><div class="simulation">
+<h3>试算增长能维持几年</h3>
+<p>从每年 77.8 亿元起步，按新增投入回报率 20% 反推所需再投资。调节下方数字，观察每股价值和报价的距离。</p>
+<div class="knobs">
+<label>增长年数 <output id="oy">5 年</output><input id="years" type="range" min="0" max="25" value="5" step="1"></label>
+<label>年增长率 <output id="og">5%</output><input id="growth" type="range" min="0" max="10" value="5" step="0.5"></label>
+<label>折现率 <output id="orate">8%</output><input id="rate" type="range" min="5" max="12" value="8" step="0.25"></label>
+</div>
+<div class="res" aria-live="polite"><strong id="val">53.07 元/股</strong><span id="diff">低于收盘价 11.77 元</span><span id="keep">增长期每年再投 25%</span></div>
+<button type="button" id="reset">恢复基准假设</button><button type="button" id="reverse">查看 18 年情景</button>
+</div></section>
+<section id="s10" class="chapter" aria-labelledby="title-s10">
+      <div class="folio">第 11 章</div><h2 id="title-s10">买入策略</h2>
+      <p>等待。报价高于基准价值，现有证据也不足以支持连续 17 至 18&nbsp;年的高回报再投资。即使有更多发货，成本转嫁和长账龄应收都要再查。暂不安排首笔或分批投入。<sup><a href="#src-P" aria-label="查看来源 P">P</a></sup><sup><a href="#src-HF" aria-label="查看来源 HF">HF</a></sup><sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><table><thead><tr><th scope="col">条件</th><th scope="col">判断与行动</th></tr></thead><tbody><tr><th scope="row">价格与经营条件</th><td data-label="判断与行动"><div>若经营假设未变，报价回到 53.07&nbsp;元附近只意味着达到基准估值。要考虑买入，还需确认储能毛利回升、收款跟上交付、关联定价可核实，且最新估值留有足够余地。若报价不变，先验证年可用现金能否达到 95&nbsp;亿元及再投资条件。28.54&nbsp;元也不保证保本。</div></td></tr><tr><th scope="row">停止或重估</th><td data-label="判断与行动"><div>若新项目靠延长信用期成交、库存与两年以上应收同步上升、担保兑现或出现重大失信，暂停新增投入并重筛。现有资金期限、持仓、集中度和可承受损失均未知，不设仓位、折价比例或个人收益门槛。</div></td></tr></tbody></table><h3>等待的代价</h3><p>按每股 64.84 元投入，保守和基准路径的隐含年化回报约 3.61% 和 6.66%。同一时期十年国债收益率约 1.55%，期限和风险不同，只作人民币利率参照。等待可能错过订单恢复和估值上涨，但不必先承担项目违约、存货跌价和漫长的再投资风险。未提供其他可比机会，本轮保留现金选择。<sup><a href="#src-P" aria-label="查看来源 P">P</a></sup><sup><a href="#src-RF" aria-label="查看来源 RF">RF</a></sup></p><h3>买入前的不为清单</h3><table class="screening "><thead><tr><th scope="col">条目</th><th scope="col">本次核查</th><th scope="col">对选择的影响</th></tr></thead><tbody><tr><th scope="row">1、9</th><td data-label="本次核查"><div>已查经营、回款和多年再投资。能估算区间，没有依靠单季或单年利润。</div></td><td data-label="对选择的影响"><div>现价仍需长期高回报，暂不新增投入。</div></td></tr><tr><th scope="row">2、3、5</th><td data-label="本次核查"><div>研究未假设短期涨价，也未使用前期高点、成本价或他人持股作为依据。个人动机未知。</div></td><td data-label="对选择的影响"><div>若理由仅是跌得多、追随他人或押反弹，停止。</div></td></tr><tr><th scope="row">4</th><td data-label="本次核查"><div>价格条件未满足。基准现金支持的价值比收盘价低约 18.15%。</div></td><td data-label="对选择的影响"><div>若要为公司质量多付钱，需先验证新增回报能持续多久。</div></td></tr><tr><th scope="row">6</th><td data-label="本次核查"><div>个人借款、资金用途、组合集中度均未知。</div></td><td data-label="对选择的影响"><div>不以融资放大未经验证的假设。</div></td></tr><tr><th scope="row">7、8</th><td data-label="本次核查"><div>没有可核对的原始持仓理由或历史交易。</div></td><td data-label="对选择的影响"><div>未作持有复盘，不按既往盈亏调整标准。</div></td></tr></tbody></table></section>
+<section id="s11" class="chapter" aria-labelledby="title-s11">
+      <div class="folio">第 12 章</div><h2 id="title-s11">复核条件</h2>
+      <p>2026&nbsp;年前三季经营现金扣除购建支出后还剩 16.10&nbsp;亿元。第四季度要再留下约 31.52&nbsp;亿元，全年才能达到近五年平均水平。若要达到近三年平均水平，第四季度得留下约 75.34&nbsp;亿元。作为对照，2025&nbsp;年第四季度为 60.55&nbsp;亿元。这个指标用来跟踪回款和投入，尚未扣除融资等影响。<sup><a href="#src-Q3" aria-label="查看来源 Q3">Q3</a></sup><sup><a href="#src-A25" aria-label="查看来源 A25">A25</a></sup><sup><a href="#src-A24" aria-label="查看来源 A24">A24</a></sup><sup><a href="#src-A23" aria-label="查看来源 A23">A23</a></sup><sup><a href="#src-A22" aria-label="查看来源 A22">A22</a></sup><sup><a href="#src-A21" aria-label="查看来源 A21">A21</a></sup></p><p>等 2026&nbsp;年年报披露，先对照公司预计的四季度确认进度，再核对储能毛利、长账龄应收、库存跌价、供应链融资和现金净额。把四季度单独算出，扣掉集中收款和新增融资影响，再决定是否沿用每年 77.8&nbsp;亿元的基准。2027&nbsp;年中报再看同批海外项目的回款。<sup><a href="#src-I3" aria-label="查看来源 I3">I3</a></sup></p><h3>什么情况改变决定</h3><p>若储能毛利率连续两个报告期仍在约 21% 附近，且确认收入后回款继续变慢，撤回 11.5% 净利率假设，按保守情景重估。若客户复购、毛利和收现一同恢复，再看新增 1&nbsp;元投入次年能否多留 0.20&nbsp;元。上述数字只用来判断何时需要重估。</p><p>若未来持有，核心客户流失、质保成本失控或实控人重大失信要提前复核。若维持投入吞掉长期现金盈余，或可靠的股东现金来源消失，就重新比较减持和退出。单独的报价变化只重算价值差额与机会成本。本次不执行交易。</p></section>
+<section id="sources" class="chapter" aria-labelledby="title-sources">
+      <div class="folio">第 13 章</div><h2 id="title-sources">资料来源</h2>
+      <ol><li id="src-A16"><b>A16</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2017-04-18/1203313054.PDF" rel="noreferrer">阳光电源 2016 年年度报告</a></strong>
+    <time>2017-04-18</time><p>第 13、70–81、162 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。 利息和股份支付另见第 155、181 页。</p></div></li><li id="src-A17"><b>A17</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2018-04-24/1204702740.PDF" rel="noreferrer">阳光电源 2017 年年度报告</a></strong>
+    <time>2018-04-24</time><p>第 13、69–80、171 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。 利息和股份支付另见第 162、195 页。</p></div></li><li id="src-A18"><b>A18</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2019-03-30/1205967707.PDF" rel="noreferrer">阳光电源 2018 年年度报告</a></strong>
+    <time>2019-03-30</time><p>第 13、73–85、165–166 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。 利息和股份支付另见第 196 页。</p></div></li><li id="src-A19"><b>A19</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2020-04-25/1207608109.PDF" rel="noreferrer">阳光电源 2019 年年度报告</a></strong>
+    <time>2020-04-25</time><p>第 13、94–107、207 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。 利息和股份支付另见第 252 页。</p></div></li><li id="src-A20"><b>A20</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2021-04-27/1209813328.PDF" rel="noreferrer">阳光电源 2020 年度财务报告</a></strong>
+    <time>2021-04-27</time><p>第 4–16、100–101 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。 利息和股份支付另见第 119 页。</p></div></li><li id="src-A21"><b>A21</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2022-04-20/1212975100.PDF" rel="noreferrer">阳光电源 2021 年年度报告</a></strong>
+    <time>2022-04-20</time><p>第 11、18、49、99–112、201–202、221 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。</p></div></li><li id="src-A22"><b>A22</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2023-04-25/1216556651.PDF" rel="noreferrer">阳光电源 2022 年年度报告</a></strong>
+    <time>2023-04-25</time><p>第 10、22–23、49、82–91、166–167、183 页。合并资产负债表、利润表、现金流量表及补充资料。历史数据按当时披露口径。</p></div></li><li id="src-A23"><b>A23</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2024-04-23/1219740063.PDF" rel="noreferrer">阳光电源 2023 年年度报告</a></strong>
+    <time>2024-04-23</time><p>第 9、24–25、31、39、55–56、95–104、188–190、205 页。合并资产负债表、利润表、现金流量表及补充资料。核对分产品收入成本、募资进度、分红和融资分类。</p></div></li><li id="src-A24"><b>A24</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2025-04-26/1223308299.PDF" rel="noreferrer">阳光电源 2024 年年度报告</a></strong>
+    <time>2025-04-26</time><p>第 8、26、33、42、58、67、103–112、202–205、220 页。合并资产负债表、利润表、现金流量表及补充资料。核对分产品收入成本、募资进度、分红和融资分类。</p></div></li><li id="src-A25"><b>A25</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-04-01/1225066678.PDF" rel="noreferrer">阳光电源 2025 年年度报告</a></strong>
+    <time>2026-04-01</time><p>第 9、28、34、38、48、55–57、91–93、105–114、154–155、196、201–204、218 页。合并资产负债表、利润表、现金流量表及补充资料。核对分产品收入成本、募资进度、分红和融资分类。</p></div></li><li id="src-O20"><b>O20</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2021-04-27/1209813332.PDF" rel="noreferrer">阳光电源 2020 年年度报告</a></strong>
+    <time>披露日期未知</time><p>第 15 页，逆变器全球发货量及地区结构。</p></div></li><li id="src-Q1"><b>Q1</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208062.PDF" rel="noreferrer">阳光电源 2026 年第一季度报告</a></strong>
+    <time>2026-04-28</time><p>第 2、8–11 页，合并口径，未经审计。</p></div></li><li id="src-H"><b>H</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-08-29/1225526948.PDF" rel="noreferrer">阳光电源 2026 年半年度报告</a></strong>
+    <time>2026-08-29</time><p>第 9、29、34–35、44–46、86–96、144–149、166、171、178–180、189、194–197 页。分业务毛利、现金、账龄、担保和股份支付。</p></div></li><li id="src-Q3"><b>Q3</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-10-31/1225646130.PDF" rel="noreferrer">阳光电源 2026 年第三季度报告</a></strong>
+    <time>2026-10-31</time><p>第 2–6、7–12 页，三季度及年初至报告期末数据，含上年同期，未经审计。</p></div></li><li id="src-I1"><b>I1</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225223135.PDF" rel="noreferrer">曹仁贤等出席的一季度电话交流</a></strong>
+    <time>2026-04-28</time><p>4 月 27 日举行。第 1–4、6 页，原料涨价、履约与定价。问答未逐人署名。</p></div></li><li id="src-I3"><b>I3</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-11-01/1225651091.PDF" rel="noreferrer">曹仁贤、陆阳、田帅等出席的三季度电话交流</a></strong>
+    <time>2026-11-01</time><p>10 月 30 日举行。第 1、3–7、9–11 页，发货、确收、毛利率和存货解释。发言代表公司，分部单季数为约数。</p></div></li><li id="src-HK"><b>HK</b><div><strong><a href="https://www1.hkexnews.hk/app/sehk/2026/108461/a132201/sehk26042400565.pdf" rel="noreferrer">阳光电源港交所申请版本 · 业务</a></strong>
+    <time>2026-04-24</time><p>印刷页 180、182、197、201。直销、分销合同及前五名客户、供应商。申请稿尚非最终招股书。</p></div></li><li id="src-HF"><b>HF</b><div><strong><a href="https://www1.hkexnews.hk/app/sehk/2026/108461/a132201/sehk26042400571.pdf" rel="noreferrer">阳光电源港交所申请版本 · 财务资料</a></strong>
+    <time>2026-04-24</time><p>印刷页 274，按确认日起算的贸易应收账龄、周转天数。包括长期贸易应收。</p></div></li><li id="src-B1"><b>B1</b><div><strong><a href="https://bw-ess.com/news/bw-ess-celebrates-inauguration-of-the-uks-largest-battery-energy-storage-system-2" rel="noreferrer">BW ESS · Bramley 投运</a></strong>
+    <time>2025-02-18</time><p>业主确认 331 MWh 项目采用阳光电源 PowerTitan 2.0。</p></div></li><li id="src-B2"><b>B2</b><div><strong><a href="https://bw-ess.com/news/bw-ess-announces-commercial-operations-of-hams-hall-battery-energy-storage-project" rel="noreferrer">BW ESS · Hams Hall 一期商业运行</a></strong>
+    <time>2026-11-02</time><p>英国业主列出阳光电源等合作方，披露容量与通电至商运天数。</p></div></li><li id="src-NE"><b>NE</b><div><strong><a href="https://www.nea.gov.cn/20261030/60b6985fcbf24fa282063c92bd688eb6/c.html" rel="noreferrer">国家能源局 · 2026 年三季度新闻发布会</a></strong>
+    <time>2026-10-30</time><p>国内投运规模和等效利用小时，均为行业数据。</p></div></li><li id="src-CN"><b>CN</b><div><strong><a href="https://www.cnesa.org/information/detail/?column_id=58&amp;id=8901" rel="noreferrer">中关村储能产业技术联盟 · 11 月储能招中标统计</a></strong>
+    <time>2026-12-10</time><p>两小时储能系统中标均价，样本限于国内公开招标。</p></div></li><li id="src-W1"><b>W1</b><div><strong><a href="https://www.woodmac.com/press-releases/global-pv-inverter-shipments-grew-by-10-in-2024-to-589-gwac" rel="noreferrer">Wood Mackenzie · 2024 年全球光伏逆变器出货</a></strong>
+    <time>2025-07-10</time><p>按交流侧 GWac 统计，比较华为与阳光电源。</p></div></li><li id="src-W2"><b>W2</b><div><strong><a href="https://www.woodmac.com/press-releases/tesla-remains-the-top-global-producer-of-battery-energy-storage-systems-in-2024-but-sungrow-narrows-the-gap/" rel="noreferrer">Wood Mackenzie · 2024 年全球储能系统集成商</a></strong>
+    <time>2025-08-07</time><p>欧洲与北美 2023、2024 年市场份额。</p></div></li><li id="src-W3"><b>W3</b><div><strong><a href="https://www.woodmac.com/press-releases/2026-bess-market-share-chinese-integrators-76-percent-global-dominance-2025/" rel="noreferrer">Wood Mackenzie · 2025 年储能集成商排名</a></strong>
+    <time>2026-06-29</time><p>全球前三集中度及欧洲、北美格局。</p></div></li><li id="src-BY"><b>BY</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-03-27/1225046995.PDF" rel="noreferrer">比亚迪 2025 年年度报告</a></strong>
+    <time>披露日期未知</time><p>第 27 页，沙特电力储能合同规模和交付。</p></div></li><li id="src-GR"><b>GR</b><div><strong><a href="https://grenergy.eu/wp-content/uploads/2026/03/pr-grenergy-acquires-2-6-gwh-of-batteries-from-byd-energy-storage-for-central-oasis-v5.pdf" rel="noreferrer">Grenergy · 再向比亚迪采购储能系统</a></strong>
+    <time>2026-03-26</time><p>第 1 页，Central Oasis 新合同及此前采购。</p></div></li><li id="src-TS"><b>TS</b><div><strong><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm" rel="noreferrer">Tesla · 2025 Form 10-K</a></strong>
+    <time>2026-01-29</time><p>Item 7、财务附注。发电与储能收入、成本及制造税收抵免，合并归属普通股净利。单位为百万美元。</p></div></li><li id="src-J24"><b>J24</b><div><strong><a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11035092&amp;stockid=300763" rel="noreferrer">锦浪科技 2024 年年度报告</a></strong>
+    <time>2025-04-29</time><p>主要会计数据、收入与成本、逆变器产销量。新浪财经转载公告。</p></div></li><li id="src-J25"><b>J25</b><div><strong><a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12204862&amp;stockid=300763" rel="noreferrer">锦浪科技 2025 年年度报告</a></strong>
+    <time>2026-04-27</time><p>主要会计数据、收入与成本、逆变器产销量。新浪财经转载公告。</p></div></li><li id="src-R"><b>R</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2021-02-03/1209233681.PDF" rel="noreferrer">阳光电源 · 近五年监管措施及整改情况</a></strong>
+    <time>2021-02-03</time><p>第 1–2 页，2019 年监管函所涉交易及公司后续说明。</p></div></li><li id="src-E"><b>E</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2022-05-20/1213438517.PDF" rel="noreferrer">阳光电源 · 关于投资者关心事项的自愿性披露公告</a></strong>
+    <time>2022-05-20</time><p>第 1–2 页，越南、缅甸和美国项目损失与后续承诺。</p></div></li><li id="src-AR"><b>AR</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-04-01/1225066693.PDF" rel="noreferrer">阳光电源 · 2026 年度日常关联交易预计</a></strong>
+    <time>2026-04-01</time><p>第 1–2、10–11 页，交易金额、董事回避、独立董事审议。</p></div></li><li id="src-L"><b>L</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225208064.PDF" rel="noreferrer">阳光电源 · 第六届董事会第一次会议决议</a></strong>
+    <time>2026-04-28</time><p>第 1–4、8–9 页，4 月 27 日聘任决定和简历。</p></div></li><li id="src-S1"><b>S1</b><div><strong><a href="https://www.sungrowpower.com/us/en/security-notice-detail-2/6593" rel="noreferrer">阳光电源 · iSolarCloud 服务修复公告</a></strong>
+    <time>2025-07-10</time><p>厂商公告中的修复日期和用户操作说明。</p></div></li><li id="src-S2"><b>S2</b><div><strong><a href="https://www.sungrowpower.com/en/security-notice-detail-2/6233" rel="noreferrer">阳光电源 · iSolarCloud 第二起服务修复记录</a></strong>
+    <time>2025-12-26</time><p>厂商披露的另一项修复，无法据此判断受影响人数。</p></div></li><li id="src-ES"><b>ES</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-05-29/1225339311.PDF" rel="noreferrer">阳光电源 · 2026 年员工持股计划进展</a></strong>
+    <time>2026-05-29</time><p>第 1–2 页，购买金额、数量和分四期解锁安排。</p></div></li><li id="src-RB"><b>RB</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-12-02/1225703471.PDF" rel="noreferrer">阳光电源 · 回购公司股份进展</a></strong>
+    <time>2026-12-02</time><p>第 1 页，8 月方案截至 11 月 30 日的实施情况及用途。</p></div></li><li id="src-D1"><b>D1</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-05-06/1225279789.PDF" rel="noreferrer">阳光电源 · 2025 年下半年度权益分派实施公告</a></strong>
+    <time>2026-05-06</time><p>第 1–3 页，实际分派基数及金额，区别于年报预案。</p></div></li><li id="src-D2"><b>D2</b><div><strong><a href="https://static.cninfo.com.cn/finalpage/2026-09-15/1225566653.PDF" rel="noreferrer">阳光电源 · 2026 年半年度权益分派实施公告</a></strong>
+    <time>2026-09-15</time><p>第 1–3 页，股本、回购户及每十股派息金额。</p></div></li><li id="src-PL"><b>PL</b><div><strong><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80184822&amp;gather=1&amp;id=12753367" rel="noreferrer">阳光电源 · 控股股东部分股份解除质押及质押公告</a></strong>
+    <time>2026-12-10</time><p>本次质押规模与用途，新浪财经转载公司公告。</p></div></li><li id="src-RF"><b>RF</b><div><strong><a href="https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&amp;nameType=1" rel="noreferrer">财政部与中债 · 中国国债收益率曲线</a></strong>
+    <time>2026-12-25</time><p>2026 年 12 月 25 日人民币十年期到期收益率 1.55%。页面滚动更新，查询时选该日。</p></div></li><li id="src-ERP"><b>ERP</b><div><strong><a href="https://pages.stern.nyu.edu/~adamodar/pdfiles/blog/countryrisk2026.pdf" rel="noreferrer">Aswath Damodaran · Country Risk 2026</a></strong>
+    <time>2026-07-01</time><p>第 17–18 页。日期为 7 月 1 日估算基日。中国 A1，国家股权风险溢价 0.87%，总溢价 5.07%，波动率比 1.55。</p></div></li><li id="src-BT"><b>BT</b><div><strong><a href="https://pages.stern.nyu.edu/adamodar/New_Home_Page/datafile/BetasGlobal.html" rel="noreferrer">Aswath Damodaran · 全球行业贝塔系数</a></strong>
+    <time>披露日期未知</time><p>2026 年 1 月数据，未注明具体日期。Electrical Equipment 行，1,158 家公司的带杠杆贝塔。</p></div></li><li id="src-P"><b>P</b><div><strong><a href="https://stockanalysis.com/quote/she/300274/history/" rel="noreferrer">Stock Analysis · 300274 深交所历史行情</a></strong>
+    <time>2026-12-25</time><p>12 月 25 日收盘一栏，人民币元。</p></div></li><li id="src-P2"><b>P2</b><div><strong><a href="https://cn.investing.com/equities/sungrow-power-supply-historical-data" rel="noreferrer">英为财情 · 阳光电源历史行情</a></strong>
+    <time>2026-12-25</time><p>同日未调整收盘价交叉核对。两个网站成交量有差异，本文只用收盘价。</p></div></li></ol></section>
+<footer><span>深交所创业板 A 股　300274.SZ　首次研究</span><a href="#top">返回页首 ↑</a></footer></main>
+</div><script>// 没有脚本时保留普通锚点目录，正文和引用照常可读。
+(() => {
+  const outline = document.getElementById('outline');
+  const menu = document.querySelector('.menu');
+  const mast = document.querySelector('.mast');
+  const progress = document.querySelector('.progress');
+  const links = [...outline.querySelectorAll('a')];
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+  document.documentElement.classList.add('js');
+  function toggle(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    outline.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => toggle(!outline.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && outline.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== menu && !outline.contains(event.target)) toggle(false);
+  });
+
+  let current, frame;
+  function update() {
+    frame = null;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const position = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    progress.style.transform = 'scaleX(' + position + ')';
+    let index = chapters.length - 1;
+    const threshold = mast.offsetHeight + 32;
+    if (position < 1) {
+      while (index > 0 && chapters[index].getBoundingClientRect().top > threshold) index--;
+    } else {
+      // 文末短章可能无法滚到页顶。点击目录时仍应标出读者选中的章节。
+      const target = links.findIndex(link => link.hash === location.hash);
+      if (target > 0 && chapters[target].getBoundingClientRect().top >= 0) index = target;
+    }
+    const link = links[index];
+    if (link === current) return;
+    current?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    current = link;
+    if (link.offsetTop < outline.scrollTop ||
+        link.offsetTop + link.offsetHeight > outline.scrollTop + outline.clientHeight) {
+      outline.scrollTop = link.offsetTop - outline.clientHeight / 2;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  update();
+})();
+</script><script>
+(()=>{const el=id=>document.getElementById(id),keys=['years','growth','rate'];function update(){
+const [n,g,r]=keys.map(k=>Number(el(k).value)),f=g/100,d=r/100;
+let cash=77.8,v=0;
+for(let i=1;i<=n;i++){v+=cash*(1-f/.20)/Math.pow(1+d,i);cash*=1+f;}
+const a=(v+cash/d/Math.pow(1+d,n))/20.73211424;
+el('oy').textContent=n+' 年';el('og').textContent=g+'%';el('orate').textContent=r+'%';
+el('val').textContent=a.toFixed(2)+' 元/股';
+el('diff').textContent=Math.abs(a-64.84)<.005?'与收盘价相当':(a>64.84?'高':'低')+'于收盘价 '+Math.abs(a-64.84).toFixed(2)+' 元';
+el('keep').textContent=n&&g?'增长期每年再投 '+(g*5)+'%':'仅维持现有经营';}
+keys.forEach(k=>el(k).addEventListener('input',update));
+function preset(n){keys.forEach((k,i)=>el(k).value=[n,5,8][i]);update();}
+el('reset').onclick=()=>preset(5);el('reverse').onclick=()=>preset(18);update();})();
+</script></body></html>

@@ -6,7 +6,7 @@
 
 公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。[泡泡玛特报告](investing/泡泡玛特/泡泡玛特-2026-12-27-3.html)展示完整结构。虚构练习数据单独放在技能目录。
 
-学习路线、进度、笔记和演示默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标一个子目录。
+学习资料默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标的根目录放路线和进度，笔记、演示和练习按[模块和知识点](packs/learning/README.md#文件放在哪里)分目录存放。
 
 ## 技能包
 
@@ -18,7 +18,7 @@
 | [产品需求开发](packs/product/README.md) · `product` | 计划覆盖需求、设计、开发、测试与验收 | `core` | 0 |
 | [股票投资](packs/investing/README.md) · `investing` | 价值投资原则、候选筛选、公司与行业调研、估值、买卖决策与 HTML 报告 | `core` | 13 |
 | [学习成长](packs/learning/README.md) · `learning` | 按知识点讲解、演示和复习，用 Markdown 管理路线、笔记和进度 | `core` | 1 |
-| [视频制作](packs/video/README.md) · `video` | 计划覆盖选题、脚本、分镜、剪辑、字幕和发布复盘 | `core` | 0 |
+| [视频制作](packs/video/README.md) · `video` | [自媒体创作](skills/video-creation/SKILL.md)、账号定位、变现、取材、配音、剪辑、审片与收益复盘 | `core` | 19 |
 
 每个包的 `pack.json` 记录技能清单及依赖。“直接收录”只统计本包清单中的技能，依赖包里的技能不重复计数。
 
@@ -51,7 +51,7 @@ jacky-skills/
 
 ## 安装
 
-在仓库根目录运行安装脚本。脚本会安装 `skills/` 下所有含 `SKILL.md` 的一级目录，暂不支持按包安装。投研入口依赖同级技能的准则、模板和脚本，请保留完整目录。
+在仓库根目录运行安装脚本。脚本会安装 `skills/` 下所有含 `SKILL.md` 的一级目录，暂不支持按包安装。投研和视频创作入口依赖同级技能的准则、模板和脚本，请保留完整目录。视频渲染所需的媒体工具见[项目说明](skills/video-creation/references/project.md)。
 
 | 目标 | 安装目录 |
 | --- | --- |
