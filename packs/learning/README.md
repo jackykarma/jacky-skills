@@ -1,6 +1,6 @@
 # 学习成长技能包
 
-在对话里说“用 [learning-coach](../../skills/learning-coach/SKILL.md) 带我学 Kotlin 协程”就能开始。教练先给出路线，再讲协程能解决什么问题、为什么选这个例子、演示时看哪里。第一轮不出题。想接着听就说“继续”，想试试再跟着做一步。
+在对话里说“用 [learning-coach](../../skills/learning-coach/SKILL.md) 带我学 Kotlin 协程”就能开始。教练先简述路线，每次讲透一个完整问题。先看例子，再看各部分怎样配合、为什么会有这个结果，最后换个条件对照。第一轮不出题。想接着听就说“继续”，想试试再跟着做一步。
 
 ## 知识体系
 
@@ -16,9 +16,9 @@
 
 ## 笔记与复习
 
-一篇[笔记](../../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)讲清一个完整问题。开头是一分钟回顾，往下能找到案例、推理过程和演示。分几次学，仍在同一篇笔记里补充细节，进度可以记到某一小节。学完一个模块，教练会用一项完整任务把相关知识点串成阶段总结。
+一篇[笔记](../../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)讲清一个完整问题。开头是一分钟回顾，往下能找到问题的来由、原理、具体做法和适用条件。补讲或追问时，教练会把新解释写回原来的小节。学完一个模块，再用一项完整任务把相关知识点串起来。
 
-比如学文件结构，可以先[看一张 JPEG 的完整布局](../../skills/learning-coach/references/examples/JPEG文件结构.html)，点色卡找到记录宽高的四个字节，再从这里继续播放到文件末尾。读长度、跳到下一段、检查文件有没有截断，都可以在同一份演示里看。
+例如[从头到尾读一张 JPEG](../../skills/learning-coach/references/examples/JPEG文件结构.md)，同一课里既能从帧头读出宽高，又能找出压缩数据的起止位置。读到扫描数据时，切换[三种字节组合](../../skills/learning-coach/references/examples/JPEG文件结构.html#data)，就能看到哪里该停、哪里应该继续读。
 
 可以说“用一分钟回顾上次的内容”“重放收藏按钮亮起的那一步”“串起来讲讲这周学的内容”。复习完说“继续”，仍从原先停下的地方接着学。
 

@@ -241,7 +241,7 @@ $investing-report 把附件 batch.json 中已核实的虚构研究整理成 HTML
 
 ### 开始学习
 
-只说“我想学习 Kotlin 协程”就能开始。教练先列出学习路线，讲旧办法遇到了什么麻烦、协程为什么出现，再解释为什么用收藏按钮做演示。点亮一颗心用不到正在下载的图片，正好能看出等待图片会不会耽误界面响应。想直接练，可以说“先考我”。只想试一次，可以说“这次不建档”。
+只说“我想学习 Kotlin 协程”就能开始。教练简述学习路线，每次围绕一个完整问题讲解。比如两张图下载同样久，为什么只有一边能立刻点亮收藏？先看演示，再沿时间线算出点击等了多久，讲清阻塞、挂起和恢复。把点击推迟到图片到达后，还能看懂为什么两边又一样快了。初讲不出题。想直接练，可以说“先考我”。只想试一次，可以说“这次不建档”。
 
 教练给每个知识点配[动画或交互演示](../skills/learning-coach/references/visuals.md)，先说清为什么选这个例子、该看哪里。讲等待，就在同一条时间线上对比两次点击。讲任务取消，就沿着任务树看哪些分支跟着停。某一步还没看懂，可以让教练换个角度再演一次。
 
@@ -252,7 +252,7 @@ $learning-coach 给我建一个用英语接客户电话的计划。今天有 10 
 
 ### 知识地图
 
-在[知识体系](../skills/learning-coach/references/examples/kotlin-coroutines/知识体系.md)里按分支找问题。打开[交互地图](../skills/learning-coach/references/examples/kotlin-coroutines/知识地图.html#A3)，从“挂起函数”可以回看它依赖的“阻塞、挂起与恢复”，也能找到适合一起对照的“回调”。有笔记的地方可以直接打开。
+在[知识体系](../skills/learning-coach/references/examples/kotlin-coroutines/知识体系.md)里按分支找问题。打开[交互地图](../skills/learning-coach/references/examples/kotlin-coroutines/知识地图.html#A3)，从“回调与挂起函数”可以回看它依赖的“阻塞、挂起与恢复”，也可以对照“上下文与调度器”，分清从哪一行继续和在哪条线程执行。有笔记的地方可以直接打开。
 
 ```text
 $learning-coach 梳理 JPEG 和 HEIF 文件结构的知识体系，做一张离线地图。
@@ -261,7 +261,7 @@ $learning-coach 梳理 JPEG 和 HEIF 文件结构的知识体系，做一张离�
 
 ### 笔记和复习
 
-每个知识点有自己的目录和一篇能独立读懂的[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)。同一个问题可以分几次讲，进度记到具体小节。讲结构或流程时，先看全貌，再放大关键一步。试试[读完一张 JPEG](../skills/learning-coach/references/examples/JPEG文件结构.html)，从文件布局点进帧头，再继续走到结尾。
+每个知识点有自己的目录和一篇能独立读懂的[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)。开头便于快速回顾，正文把原理、关键细节、案例和容易用错的地方放在一起讲。比如读[这篇 JPEG 笔记](../skills/learning-coach/references/examples/JPEG文件结构.md)，可以对照[交互演示](../skills/learning-coach/references/examples/JPEG文件结构.html#data)，看看同样遇到 FF，为什么有时该停，有时还要往下读。时间不够时，教练会记下停在哪一步。
 
 回顾已学内容时，教练会邀请你试一次[费曼式讲解](../packs/learning/README.md#费曼式讲解)。说“我来讲，你当初学者”就能交换角色。教练先听你讲，再根据你的原话追问。需要时可以对照第一次讲解和补讲后的版本。只想听就说“这次你讲”，想检验能不能用就说“换个场景让我练”。
 

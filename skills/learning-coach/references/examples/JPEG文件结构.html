@@ -59,6 +59,17 @@ nav{margin-top:12px;flex-wrap:wrap}
 .key span:before{content:"";display:block;width:10px;height:10px;background:#cce6e1;border-radius:2px}
 .key span:nth-child(2):before{background:#ffdfb5}
 .key span:last-child:before{background:#21485e}
+#compare{background:#f4f7f7;border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0}
+#compare h3{font-size:16px;margin:0 0 6px}
+#compare p{font-size:14px}
+#compare button{font-size:13px;padding:6px 9px}
+#compare [aria-pressed=true]{background:var(--green);color:white}
+#compare .steps{flex-wrap:wrap}
+#sample{display:flex;gap:3px;margin:10px 0;font:600 16px Consolas,monospace}
+#sample span{min-width:0;flex:1;text-align:center;padding:6px 0;border-radius:4px;background:white}
+#sample .pair{background:#ffdfb5}
+#sample .end{background:var(--ink);color:white}
+#exampleSource{margin:6px 0;color:#45616c}
 footer{margin:10px 4px 0;font-size:13px}
 @media(max-width:865px){
  .box{padding:12px}
@@ -73,7 +84,7 @@ footer{margin:10px 4px 0;font-size:13px}
  nav{gap:6px}
  nav button{padding:6px 8px}
  #play{min-width:70px}
- .panels{display:flex;flex-direction:column;gap:8px}
+ .panels{display:flex;flex-direction:column-reverse;gap:8px}
  #parts{display:grid;grid-template-columns:1fr 1fr;gap:3px}
  #parts button{display:block;padding:4px 6px;line-height:1.4;background:#f3f6f7}
  #parts button span:first-child{display:block;font-size:13px}
@@ -90,7 +101,7 @@ footer{margin:10px 4px 0;font-size:13px}
  <header>
   <div>
    <h1>读完一张 JPEG</h1>
-   <p>这张色卡只有 391 字节。点播放，看程序怎样找到下一段。点色卡，看看文件里哪里写着宽和高。</p>
+   <p>这张色卡只有 391 字节。点播放，跟着程序读完整张图。再对照 APP0 和 SOS，看看按长度跳过这两段后分别到了哪里。</p>
   </div>
   <button id="image" title="在帧头中找宽高"><img width="96" height="64" alt="六色色卡原图"><span></span></button>
  </header>
@@ -111,6 +122,17 @@ footer{margin:10px 4px 0;font-size:13px}
    </div></div>
    <p id="explain"></p>
    <p id="rule" aria-live="polite"></p>
+   <section id="compare" hidden aria-label="扫描数据的局部对照">
+    <h3>遇到 FF 就停吗？</h3>
+    <div class="steps">
+     <button data-case="actual">色卡原文</button>
+     <button data-case="stuffed">换成 FF 00</button>
+     <button data-case="restart">换成 FF D0</button>
+    </div>
+    <p id="exampleSource"></p>
+    <div id="sample"></div>
+    <p id="decision" aria-live="polite"></p>
+   </section>
    <div class="key"><span>标记</span><span>长度</span><span>图像高和宽</span></div>
    <div class="bytes"></div>
   </section>
@@ -133,7 +155,19 @@ const fields = {
   0xd9: ["EOI","图像结束","这两个字节标出图像结束。再往后就到了这份文件的末尾。"]
 };
 const parts = [];
-// 有长度的标记段从长度字段起算。此样本只有一次扫描，末尾两字节是 EOI。
+// 只定位本例的扫描边界，不校验重启间隔、编码内容或文件完整性。
+function scanEnd(data,start) {
+  for(let i=start;i<data.length;i++) {
+    if(data[i]!==0xff)continue;
+    const markerStart=i;
+    while(data[i]===0xff)i++;
+    if(i===data.length)break;
+    if(data[i]===0 || (data[i]>=0xd0 && data[i]<=0xd7))continue;
+    return markerStart;
+  }
+  throw new Error("没有读到结束这次扫描的标记");
+}
+// 有长度的标记段从长度字段起算。读完扫描头后按扫描数据的规则找边界。
 for (let start=0; start<bytes.length; ) {
   const marker=bytes[start+1];
   const [id,name,description]=fields[marker];
@@ -141,13 +175,38 @@ for (let start=0; start<bytes.length; ) {
   parts.push({start,end,id,name,description});
   start=end;
   if (id==="SOS") {
-    start=bytes.length-2;
+    start=scanEnd(bytes,end);
     parts.push({start:end,end:start,id:"DATA",name:"压缩数据",
       description:"这张图只有一次扫描。压缩数据一直延伸到文件末尾的 FF D9 之前。"});
   }
 }
 const frame=parts.findIndex(p=>p.id==="SOF0");
 const size=parts[frame].start+5;
+const dataEnd=parts.find(p=>p.id==="DATA").end;
+const examples={
+  actual:[bytes.slice(dataEnd-3,dataEnd+2),"原图在这里遇到 FF D9。深色两格是图像结束标记。"],
+  stuffed:[[0x70,0,0x3f,0xff,0,0xd9,0xff,0xd9],"浅黄两格 FF 00 表示数据里的一个 FF。紧跟的 D9 仍是数据。继续读到深色的 FF D9，图像才结束。"],
+  restart:[[0x70,0,0x3f,0xff,0xd0,0x3f,0xff,0xd9],"假设文件已启用重启间隔。浅黄两格 FF D0 是重启标记，接下来仍属同一次扫描。直到深色的 FF D9，图像才结束。"]
+};
+const hex=value=>value.toString(16).toUpperCase().padStart(2,"0");
+function compare(kind) {
+  const [data,reason]=examples[kind];
+  const stop=scanEnd(data,0);
+  $("#sample").replaceChildren(...Array.from(data,(v,i)=>{
+    const el=document.createElement("span");
+    el.textContent=hex(v);
+    el.className=i>=stop?"end":i===3||i===4?"pair":"";
+    return el;
+  }));
+  $("#exampleSource").textContent=kind==="actual"?"色卡末尾的 5 个字节":"教学片段，仅演示边界规则。下方原始字节保持不变。";
+  $("#decision").textContent=reason;
+  for(const btn of document.querySelectorAll("[data-case]")){
+    btn.setAttribute("aria-pressed",String(btn.dataset.case===kind));
+  }
+}
+for(const btn of document.querySelectorAll("[data-case]")){
+  btn.onclick=()=>{pause();$("#play").textContent="继续";compare(btn.dataset.case)};
+}
 $("#image img").src="data:image/jpeg;base64,"+encoded;
 $("#image span").textContent=word(size+2)+" × "+word(size);
 let current=0, limit=bytes.length, timer;
@@ -190,11 +249,14 @@ function render(){
   $("#next").disabled=current===last();
   $("h2").textContent=id+"　"+name;
   $("#explain").textContent=description;
+  $("#compare").hidden=id!=="DATA";
+  if(id==="DATA"&&!$("#sample").children.length)compare("actual");
+  if(id!=="DATA")$("#sample").replaceChildren();
   let rule;
   if(hasLength){
     rule="从长度字段算起，"+(start+2)+" + "+word(start+2)+" = "+end+"。";
     if(end>limit) rule+="只收到前 "+limit+" 字节，还差 "+(end-limit)+" 字节才能读完这一段。";
-    else rule+="下一处在位置 "+end+"。";
+    else rule+=(id==="SOS"?"压缩数据":"下一个标记")+"从位置 "+end+" 开始。";
     if(id==="SOF0") rule+=" 高 "+word(size)+" 像素，宽 "+word(size+2)+" 像素。";
   }else if(id==="DATA") rule="这 "+(end-start)+" 字节属于扫描数据。下一处标记在位置 "+end+"。";
   else rule=id==="SOI"?"SOI 没有长度字段。读完标记，从位置 2 继续。":"没有长度字段。读完 EOI，正好读完 "+end+" 字节。";
@@ -207,7 +269,7 @@ function render(){
     if(id!=="DATA" && i<start+2)cell.className="marker";
     else if(hasLength && i<start+4)cell.className="length";
     else if(i>=size && i<size+4)cell.className="value";
-    cell.innerHTML="<small>"+i+"</small>"+bytes[i].toString(16).toUpperCase().padStart(2,"0");
+    cell.innerHTML="<small>"+i+"</small>"+hex(bytes[i]);
     grid.append(cell);
   }
 }
@@ -237,7 +299,10 @@ $("#play").onclick=()=>{
 function openStep(){
   if(location.hash==="#cut")return showCut(true);
   limit=bytes.length;
-  select(location.hash==="#frame"?frame:0);
+  const steps=new Map([["#app","APP0"],["#frame","SOF0"],["#sos","SOS"],["#data","DATA"],["#end","EOI"]]);
+  const id=steps.get(location.hash)||"SOI";
+  select(parts.findIndex(p=>p.id===id));
+  if(id==="DATA")compare("actual");
 }
 window.addEventListener("hashchange",openStep);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();render()}});
