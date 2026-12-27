@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="learning-coach">
+<title>知识地图</title>
+<style>
+:root{--ink:#152d33;--soft:#50656a;--accent:#006858;--tint:#ddf3e9;--line:#d6e0de}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.layout{max-width:1190px;margin:auto;padding:0 30px}
+header,header>div,.bar,.path,.tools,.route,.open{display:flex;align-items:center;gap:10px}
+header,.bar,.path,.open{justify-content:space-between}
+header{min-height:90px;padding-block:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(18px,2vw,24px);line-height:1.4}
+#scope{font-size:14px;color:var(--soft);margin-top:4px}
+#scope:empty{display:none}
+header>a{flex:none}
+svg{flex:none;color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+button,summary,input{color:inherit;font:inherit}
+a,button,summary{cursor:pointer}
+button{border:0;padding:0;background:none}
+button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #bd6700;outline-offset:2px}
+.layout{display:grid;grid-template-columns:min(31%,320px) minmax(0,1fr);align-items:start;gap:32px;padding-bottom:42px}
+#outline{border:1px solid var(--line);background:white;border-radius:16px;padding:18px;max-height:calc(100vh - 50px);overflow:auto;position:sticky;top:20px}
+#toggle{display:none}
+.bar,header>a,.path,.tools,#empty,.route{font-size:14px}
+.bar{color:var(--soft);margin-bottom:12px;flex-wrap:wrap}
+.tools{color:var(--accent)}
+input{display:block;width:100%;background:#f4f7f6;padding:9px 12px;border:1px solid #c6d6d3;border-radius:9px;margin-bottom:10px}
+details{padding:6px 0}
+details+details{border-top:1px solid #e4ebe9}
+summary{font-weight:650;padding:7px 1px}
+nav a{padding:8px 9px;display:flex;align-items:baseline;gap:12px;border-radius:7px;line-height:1.5;font-size:15px;color:var(--soft)}
+nav a:hover{background:#eff7f4}
+nav a[aria-current]{background:var(--tint);font-weight:650;color:var(--accent)}
+nav a,.card,.open a{text-decoration:none}
+code{font:600 14px/1.4 ui-monospace,Consolas,monospace;min-width:22px}
+#hero{background:#123f41;border-radius:16px;color:#fff;padding:24px 28px}
+.path,.open{justify-content:flex-start;flex-wrap:wrap}
+.path{color:#c4e7df}
+.path code{padding:4px 9px;color:#123f41;background:#9aead0;border-radius:5px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.4;margin:18px 0 8px}
+#question{font-size:18px;color:#e3f4ef}
+.open a{margin-top:18px;display:inline-block;background:white;color:#104240;padding:8px 16px;border-radius:9px;font-weight:bold}
+.open a:hover{background:var(--tint)}
+h3{font-size:17px;margin:24px 0 10px}
+h3 span{margin-left:9px;color:var(--soft);font-size:14px;font-weight:400}
+.card{background:white;border:1px solid var(--line);border-radius:12px;display:block;color:inherit;margin:9px 0;padding:16px 42px 16px 18px;position:relative}
+.card::after{content:"›";position:absolute;top:50%;right:18px;transform:translateY(-55%);font-size:26px;color:var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card.outside::after{content:"↗";font-size:20px}
+.route{flex-wrap:wrap;gap:8px}
+.route strong{font-size:16px}
+.route b{border-radius:6px;background:var(--tint);color:var(--accent);padding:2px 9px}
+.outside .route b{background:#fff1d9;color:#844c00}
+.card p,#empty{margin-top:7px;color:var(--soft);font-size:15px}
+@media(max-width:790px){
+  header,.layout{padding-inline:14px}
+  header{min-height:70px;gap:6px}
+  header svg{width:26px;align-self:flex-start}
+  .layout{display:block}
+  #outline{position:static;max-height:none;padding:0;margin-bottom:15px}
+  #toggle{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;width:100%;font-weight:600;color:var(--accent)}
+  #toggle[aria-expanded=false]+#list{display:none}
+  #list{padding:10px 14px 14px}
+  #hero{padding:20px}
+  #question{font-size:16px}
+  .card{padding:14px 34px 14px 14px}
+  .card::after{right:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M9 10h8q2 0 2 3v11q0 3 3 3h4M15 10h11"/>
+      <circle cx="7" cy="10" r="4" fill="#90dec0"/><circle cx="29" cy="10" r="4"/><circle cx="29" cy="27" r="4"/>
+    </svg>
+    <div><h1 id="title">知识地图</h1><p id="scope"></p></div>
+  </div>
+  <a id="source" hidden>查看原文</a>
+</header>
+<div class="layout">
+  <aside id="outline">
+    <button id="toggle" aria-expanded="false" aria-controls="list">浏览所有分支<span aria-hidden="true">⌄</span></button>
+    <div id="list">
+      <div class="bar"><span id="stats"></span><div class="tools"><button id="expand">全部展开</button><button id="collapse">收起</button></div></div>
+      <input type="search" id="search" placeholder="搜索编号或关键词" aria-label="搜索编号、知识点或问题">
+      <nav aria-label="知识分支"></nav>
+      <p id="empty" hidden>没有匹配的知识点，试试换个词。</p>
+    </div>
+  </aside>
+  <main>
+    <article id="hero">
+      <div class="path"><code id="key"></code><span id="branch"></span></div>
+      <h2 id="name" tabindex="-1"></h2>
+      <p id="question"></p>
+      <div class="open" id="note"></div>
+    </article>
+    <div id="relations"></div>
+  </main>
+</div>
+<script id="data" type="application/json"><!--MAP_DATA--></script>
+<script>
+const $ = selector => document.querySelector(selector);
+function el(tag,text,cls){
+  const item=document.createElement(tag);
+  item.textContent=text;
+  if(cls) item.className=cls;
+  return item;
+}
+function start(data){
+  document.title=$("#title").textContent=data.title;
+  $("#scope").textContent=data.scope || "";
+  if(data.source){
+    $("#source").href=data.source;
+    $("#source").hidden=false;
+  }
+  const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+  const groups=new Map(), entries=new Map(), search=$("#search");
+  for(const n of data.nodes){
+    if(!groups.has(n.branch)){
+      const group=el("details","");
+      group.append(el("summary",n.branch));
+      $("nav").append(group);
+      groups.set(n.branch,group);
+    }
+    const a=el("a","");
+    a.href="#"+encodeURIComponent(n.id);
+    a.append(el("code",n.id),el("span",n.name));
+    a.dataset.search=[n.branch,n.id,n.name,n.question].join(" ").toLowerCase();
+    groups.get(n.branch).append(a);
+    entries.set(n.id,a);
+  }
+  $("#stats").textContent=groups.size+" 个分支 · "+nodes.size+" 个知识点";
+  function expandAll(open){for(const g of groups.values())g.open=open}
+  $("#expand").onclick=()=>expandAll(true);
+  $("#collapse").onclick=()=>expandAll(false);
+  const toggle=$("#toggle");
+  function toggleMenu(open){
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.lastElementChild.textContent=open?"⌃":"⌄";
+  }
+  toggle.onclick=()=>toggleMenu(toggle.getAttribute("aria-expanded")!=="true");
+  function filter(){
+    const term=search.value.trim().toLowerCase();
+    let found=0;
+    for(const a of entries.values())a.hidden=!a.dataset.search.includes(term);
+    for(const g of groups.values()){
+      g.hidden=!g.querySelector("a:not([hidden])");
+      if(!g.hidden)found++;
+      g.open=term? !g.hidden : !!g.querySelector("[aria-current]");
+    }
+    $("#empty").hidden=found>0;
+  }
+  search.oninput=filter;
+  function card(edge,outgoing){
+    const a=el("a","",edge.link?"card outside":"card");
+    a.href=edge.link || "#"+encodeURIComponent(outgoing?edge.end:edge.start);
+    const line=el("div","","route");
+    function endpoint(id,active){
+      if(active)return el("code",id);
+      const name=edge.link ? "跨主题 · "+id : id+" "+nodes.get(id).name;
+      return el("strong",name);
+    }
+    line.append(endpoint(edge.start,outgoing),el("b",edge.kind+" →"),endpoint(edge.end,!outgoing));
+    a.append(line,el("p",edge.reason));
+    return a;
+  }
+  function select(focus){
+    let key;
+    try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+    const n=nodes.get(key)||data.nodes[0];
+    for(const [id,a] of entries){
+      if(id===n.id)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    }
+    if(search.value){search.value="";filter()}
+    groups.get(n.branch).open=true;
+    toggleMenu(false);
+    for(const [id,value] of [["key",n.id],["branch",n.branch],["name",n.name],["question",n.question]]){
+      $("#"+id).textContent=value;
+    }
+    $("#note").replaceChildren();
+    if(n.link){
+      const link=el("a","打开笔记 ↗");
+      link.href=n.link;
+      $("#note").append(link);
+    }
+    const panel=$("#relations");
+    panel.replaceChildren();
+    for(const outgoing of [true,false]){
+      const edges=data.edges.filter(e=>outgoing?e.start===n.id:!e.link&&e.end===n.id);
+      if(!edges.length)continue;
+      const title=el("h3",outgoing?"从 "+n.id+" 出发":"指向 "+n.id+" 的关系");
+      title.append(el("span",edges.length+" 条"));
+      panel.append(title,...edges.map(e=>card(e,outgoing)));
+    }
+    if(!panel.children.length)panel.append(el("h3","暂未列出与其他知识点的关系"));
+    if(focus){
+      $("#name").focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+    const entry=entries.get(n.id), aside=$("#outline");
+    const y=entry.getBoundingClientRect().top-aside.getBoundingClientRect().top;
+    if(y<0||y>aside.clientHeight-entry.offsetHeight)aside.scrollTop+=y-100;
+  }
+  addEventListener("hashchange",()=>select(true));
+  $("nav").addEventListener("click",event=>{
+    if(event.target.closest("a[aria-current]"))select(true);
+  });
+  select(false);
+}
+const payload=$("#data").textContent.trim();
+if(payload.startsWith("{"))start(JSON.parse(payload));
+else $(".layout").replaceChildren(el("p","这是地图模板。请先用 build_knowledge_map.py 读取知识体系文件，再打开生成的知识地图。"));
+</script>
+</body>
+</html>

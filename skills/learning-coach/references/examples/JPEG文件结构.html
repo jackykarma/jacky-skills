@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读完一张 JPEG</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#17374a;background:#f3f5f1;--green:#086b65;--ink:#17374a;--rule:#d4dfdc;--alert:#983d26}
+body,h1,h2,p{margin:0}
+main{width:min(1060px,95%);margin:auto;padding:22px 0}
+header,nav,.row,.endpoints,.steps{display:flex;align-items:center;gap:10px}
+header,.endpoints{justify-content:space-between}
+h1{font-size:clamp(25px,3vw,34px);margin-bottom:5px}
+h2{font-size:20px}
+p{line-height:1.65}
+header p,footer,.endpoints,.labels{color:#45616c}
+button{font:inherit;font-size:14px;font-weight:600;color:inherit;background:white;border:1px solid var(--rule);padding:7px 12px;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+button:focus-visible{outline:3px solid #1566bc;outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+#image{border:0;padding:0;background:transparent;font-size:13px;white-space:nowrap;color:var(--green)}
+img{display:block;border-radius:5px;margin:0 auto 3px}
+.box{background:white;padding:18px;border:1px solid var(--rule);border-radius:14px}
+nav{margin-top:12px;flex-wrap:wrap}
+#play,#play:hover{background:var(--ink);color:white;min-width:90px}
+#truncate{margin-left:auto}
+#truncate[aria-pressed=true]{color:var(--alert);border-color:#c27258;background:#fff3ed}
+#map{display:flex;gap:0;margin:16px 0 3px;height:30px}
+#map button{min-width:0;padding:0;background:#bfdad6;border:0;box-shadow:inset -1px 0 white;border-radius:0}
+#map button:nth-child(even){background:#97bcb9}
+#map button[aria-current]{background:var(--green);outline:2px solid var(--ink);z-index:1}
+#map button:disabled{background:#c9cece}
+#map button.partial{background:linear-gradient(90deg,#b74223 var(--edge),#f2d6ca var(--edge))}
+.endpoints{font:13px/20px Consolas,monospace}
+#position{font:600 14px "Microsoft YaHei",sans-serif;color:var(--green)}
+.panels{display:grid;grid-template-columns:40% 1fr;gap:12px;margin-top:12px}
+.panels>*{min-width:0}
+.line{display:grid;grid-template-columns:minmax(122px,1fr) 75px 54px;align-items:center;gap:4px}
+.line>*:not(:first-child){text-align:right}
+.labels{font-size:13px;padding:0 9px 6px}
+#parts button{border:1px solid transparent;border-radius:5px;text-align:left;width:100%;padding:5px 8px;font-size:14px;font-weight:500}
+#parts button[aria-current]{color:white;background:var(--green)}
+#parts button.partial[aria-current]{background:var(--alert);color:white}
+#parts button span+span,.mono,code,.bytes b{font-family:Consolas,monospace}
+#parts button span+span{font-size:14px}
+.row{justify-content:space-between;margin-bottom:10px}
+.steps{gap:5px}
+.steps button{padding:4px 9px;font-size:18px}
+#rule{background:#ebf6f3;color:#085d58;border-radius:7px;margin:12px 0;padding:10px 12px;font-size:15px}
+#rule.short{background:#fff1ea;color:var(--alert)}
+.bytes{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bytes b{text-align:center;line-height:1.55;font-size:15px;border-radius:3px;background:#edf1f3}
+.bytes small{display:block;color:#536975;font-size:12px;background:#f9faf9;font-weight:400}
+.bytes .marker{background:#cce6e1}
+.bytes .length{background:#ffdfb5}
+.bytes .value{background:#21485e;color:white}
+.key{display:flex;gap:14px;font-size:13px;margin-bottom:8px;flex-wrap:wrap}
+.key span{display:flex;gap:6px;align-items:center}
+.key span:before{content:"";display:block;width:10px;height:10px;background:#cce6e1;border-radius:2px}
+.key span:nth-child(2):before{background:#ffdfb5}
+.key span:last-child:before{background:#21485e}
+footer{margin:10px 4px 0;font-size:13px}
+@media(max-width:865px){
+ .box{padding:12px}
+ .panels{grid-template-columns:41% 1fr}
+ .line{grid-template-columns:1fr 59px 42px}
+ .bytes{grid-template-columns:repeat(8,1fr)}
+}
+@media(max-width:710px){
+ main{padding:12px 0}
+ header p{font-size:14px}
+ img{width:76px;height:auto}
+ nav{gap:6px}
+ nav button{padding:6px 8px}
+ #play{min-width:70px}
+ .panels{display:flex;flex-direction:column;gap:8px}
+ #parts{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ #parts button{display:block;padding:4px 6px;line-height:1.4;background:#f3f6f7}
+ #parts button span:first-child{display:block;font-size:13px}
+ #parts button span+span{font-size:12px}
+ #parts button span:last-child:before{content:" · "}
+ #parts button span:last-child:after{content:" B"}
+ .labels{display:none}
+ .row{margin-bottom:6px}
+ .key{gap:8px}
+ h2{font-size:18px}
+}
+</style>
+<main>
+ <header>
+  <div>
+   <h1>读完一张 JPEG</h1>
+   <p>这张色卡只有 391 字节。点播放，看程序怎样找到下一段。点色卡，看看文件里哪里写着宽和高。</p>
+  </div>
+  <button id="image" title="在帧头中找宽高"><img width="96" height="64" alt="六色色卡原图"><span></span></button>
+ </header>
+ <nav aria-label="演示控制">
+  <button id="play">播放</button><button id="reset">回到开头</button>
+  <button id="truncate" aria-pressed="false">只留前 64 字节</button>
+ </nav>
+ <div id="map" role="group" aria-label="整份样本，各段宽度与字节数成正比"></div>
+ <div class="endpoints"><span>0</span><span id="position"></span><span>390</span></div>
+ <div class="panels">
+  <section class="box" aria-label="全部区段">
+   <div class="labels line"><span>按文件顺序</span><span>位置</span><span>字节数</span></div>
+   <div id="parts"></div>
+  </section>
+  <section class="box" aria-label="选中区段的原始字节">
+   <div class="row"><h2></h2><div class="steps">
+    <button id="prev" aria-label="上一段">←</button><button id="next" aria-label="下一段">→</button>
+   </div></div>
+   <p id="explain"></p>
+   <p id="rule" aria-live="polite"></p>
+   <div class="key"><span>标记</span><span>长度</span><span>图像高和宽</span></div>
+   <div class="bytes"></div>
+  </section>
+ </div>
+ <footer>横条按字节数分配宽度。小字标出位置，从 0 开始。下方是十六进制字节。模拟截断后，灰色部分只供对照原文件。</footer>
+</main>
+<script>
+// 自制色卡，单次扫描的完整 JPEG。这里只演示这一份样本的布局。
+const encoded = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABAAGADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAgH/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABkBAAIDAQAAAAAAAAAAAAAAAAAHBAYIBf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AInAXVTGqgJZOrWAVJ2lRAES1gmoBXTuS4AcSCmoA2GN2qgJZOrWAVJ2lRAES1gmoBXTuS4AcSCmoA2GN2qgJZOrWAVJ2lRAES1gmoBXTuS4AcSCiUBY2am5AAKTAAUKAA3gABtwAD//2Q==";
+const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+const word = i => bytes[i] * 256 + bytes[i + 1];
+const $ = s => document.querySelector(s);
+const fields = {
+  0xd8: ["SOI","图像开始","这两个字节标出 JPEG 的起点。"],
+  0xe0: ["APP0","文件信息","标记和长度后面的 4A 46 49 46 拼成 JFIF，表明这里存放 JFIF 信息。"],
+  0xdb: ["DQT","量化表","解码时要用量化表估算压缩前的系数。这张图的两张表各占一段。"],
+  0xc0: ["SOF0","帧头","先读精度，再读高度和宽度。对照色卡下的尺寸，看深色的四个字节分别写了什么。"],
+  0xc4: ["DHT","霍夫曼表","解码器根据表来读压缩数据中的变长编码。这张图有四段表定义。"],
+  0xda: ["SOS","扫描头","长度只管扫描头。越过这个头，紧接着就是压缩数据。"],
+  0xd9: ["EOI","图像结束","这两个字节标出图像结束。再往后就到了这份文件的末尾。"]
+};
+const parts = [];
+// 有长度的标记段从长度字段起算。此样本只有一次扫描，末尾两字节是 EOI。
+for (let start=0; start<bytes.length; ) {
+  const marker=bytes[start+1];
+  const [id,name,description]=fields[marker];
+  const end=start+2+([0xd8,0xd9].includes(marker)?0:word(start+2));
+  parts.push({start,end,id,name,description});
+  start=end;
+  if (id==="SOS") {
+    start=bytes.length-2;
+    parts.push({start:end,end:start,id:"DATA",name:"压缩数据",
+      description:"这张图只有一次扫描。压缩数据一直延伸到文件末尾的 FF D9 之前。"});
+  }
+}
+const frame=parts.findIndex(p=>p.id==="SOF0");
+const size=parts[frame].start+5;
+$("#image img").src="data:image/jpeg;base64,"+encoded;
+$("#image span").textContent=word(size+2)+" × "+word(size);
+let current=0, limit=bytes.length, timer;
+const bar=$("#map"), list=$("#parts");
+parts.forEach(({start,end,id,name},i)=>{
+  const entry=document.createElement("button");
+  entry.className="line";
+  entry.innerHTML='<span>'+id+' '+name+'</span><span>'+start+'–'+(end-1)+'</span><span>'+(end-start)+'</span>';
+  const piece=document.createElement("button");
+  piece.style.flex=(end-start)+" 1 0";
+  piece.title=entry.title=name+"　位置 "+start+"–"+(end-1);
+  piece.setAttribute("aria-label",piece.title);
+  piece.tabIndex=-1;
+  entry.onclick=piece.onclick=()=>select(i);
+  list.append(entry);
+  bar.append(piece);
+});
+function last(){return parts.findLastIndex(p=>p.start<limit)}
+function render(){
+  const cut=limit<bytes.length;
+  const {start,end,id,name,description}=parts[current];
+  const stop=Math.min(end,limit);
+  const hasLength=end-start>2 && id!=="DATA";
+  for(const parent of [bar,list]){
+    Array.from(parent.children).forEach((el,i)=>{
+      const p=parts[i];
+      if(i===current) el.setAttribute("aria-current","step");
+      else el.removeAttribute("aria-current");
+      el.disabled=p.start>=limit;
+      el.classList.toggle("partial",p.start<limit && p.end>limit);
+      el.style.setProperty("--edge",100*(limit-p.start)/(p.end-p.start)+"%");
+    });
+  }
+  $("#position").textContent="位置 "+start+"–"+(stop-1)+"　·　可读 "+(stop-start)+" 字节";
+  $("#play").textContent=timer?"暂停":current===last()?"重播":current===0?"播放":"继续";
+  $("#truncate").textContent=cut?"恢复完整文件":"只留前 64 字节";
+  $("#truncate").setAttribute("aria-pressed",String(cut));
+  $("#image").disabled=cut;
+  $("#prev").disabled=current===0;
+  $("#next").disabled=current===last();
+  $("h2").textContent=id+"　"+name;
+  $("#explain").textContent=description;
+  let rule;
+  if(hasLength){
+    rule="从长度字段算起，"+(start+2)+" + "+word(start+2)+" = "+end+"。";
+    if(end>limit) rule+="只收到前 "+limit+" 字节，还差 "+(end-limit)+" 字节才能读完这一段。";
+    else rule+="下一处在位置 "+end+"。";
+    if(id==="SOF0") rule+=" 高 "+word(size)+" 像素，宽 "+word(size+2)+" 像素。";
+  }else if(id==="DATA") rule="这 "+(end-start)+" 字节属于扫描数据。下一处标记在位置 "+end+"。";
+  else rule=id==="SOI"?"SOI 没有长度字段。读完标记，从位置 2 继续。":"没有长度字段。读完 EOI，正好读完 "+end+" 字节。";
+  $("#rule").textContent=rule;
+  $("#rule").classList.toggle("short",stop<end);
+  const grid=$(".bytes");
+  grid.replaceChildren();
+  for(let i=start;i<stop;i++){
+    const cell=document.createElement("b");
+    if(id!=="DATA" && i<start+2)cell.className="marker";
+    else if(hasLength && i<start+4)cell.className="length";
+    else if(i>=size && i<size+4)cell.className="value";
+    cell.innerHTML="<small>"+i+"</small>"+bytes[i].toString(16).toUpperCase().padStart(2,"0");
+    grid.append(cell);
+  }
+}
+function pause(){clearInterval(timer);timer=null}
+function select(index){pause();current=index;render()}
+function showCut(value){
+  limit=value?64:bytes.length;
+  select(value?last():current);
+}
+$("#image").onclick=()=>select(frame);
+$("#truncate").onclick=()=>showCut(limit===bytes.length);
+$("#prev").onclick=()=>select(current-1);
+$("#next").onclick=()=>select(current+1);
+$("#reset").onclick=()=>select(0);
+$("#play").onclick=()=>{
+  if(timer)pause();
+  else {
+    if(current===last())current=0;
+    timer=setInterval(()=>{
+      current++;
+      if(current===last())pause();
+      render();
+    },3000);
+  }
+  render();
+};
+function openStep(){
+  if(location.hash==="#cut")return showCut(true);
+  limit=bytes.length;
+  select(location.hash==="#frame"?frame:0);
+}
+window.addEventListener("hashchange",openStep);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();render()}});
+openStep();
+</script>
+</html>

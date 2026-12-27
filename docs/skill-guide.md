@@ -237,7 +237,7 @@ $investing-report 把附件 batch.json 中已核实的虚构研究整理成 HTML
 
 ## 学习成长技能包
 
-[学习成长包](../packs/learning/README.md)里的 [learning-coach](../skills/learning-coach/SKILL.md) 按目标安排[学习路线](../packs/learning/README.md#学习路线)，逐个知识点记录[学习进度](../packs/learning/README.md#学习进度)。同样是学英语，接客户电话和读论文可以各有一条路线。
+[学习成长包](../packs/learning/README.md)里的 [learning-coach](../skills/learning-coach/SKILL.md) 先梳理[知识体系](../packs/learning/README.md#知识体系)，再按目标安排[学习路线](../packs/learning/README.md#学习路线)，逐个知识点记录[学习进度](../packs/learning/README.md#学习进度)。同样是学英语，接客户电话和读论文可以共用语法笔记，各走一条路线。
 
 ### 开始学习
 
@@ -250,9 +250,18 @@ $learning-coach 给我建一个用英语接客户电话的计划。今天有 10 
 我没接过英文电话。先演示一次客户临时改约时，怎么问清日期、时间和时区。
 ```
 
+### 知识地图
+
+在[知识体系](../skills/learning-coach/references/examples/kotlin-coroutines/知识体系.md)里按分支找问题。打开[交互地图](../skills/learning-coach/references/examples/kotlin-coroutines/知识地图.html#A3)，从“挂起函数”可以回看它依赖的“阻塞、挂起与恢复”，也能找到适合一起对照的“回调”。有笔记的地方可以直接打开。
+
+```text
+$learning-coach 梳理 JPEG 和 HEIF 文件结构的知识体系，做一张离线地图。
+把两种格式里定位主图数据的方法放在一起对照，标出哪些地方能用到已有的 HDR 笔记。
+```
+
 ### 笔记和复习
 
-每个讲过的知识点都有自己的目录，[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)、演示和练习放在一起。答疑和补讲写回原笔记。可以从进度里打开笔记、重看演示，或让教练用一个案例串起整个模块。
+每个知识点有自己的目录和一篇能独立读懂的[笔记](../skills/learning-coach/references/examples/kotlin-coroutines/A-等待与响应/A1-阻塞与挂起/笔记.md)。同一个问题可以分几次讲，进度记到具体小节。讲结构或流程时，先看全貌，再放大关键一步。试试[读完一张 JPEG](../skills/learning-coach/references/examples/JPEG文件结构.html)，从文件布局点进帧头，再继续走到结尾。
 
 回顾已学内容时，教练会邀请你试一次[费曼式讲解](../packs/learning/README.md#费曼式讲解)。说“我来讲，你当初学者”就能交换角色。教练先听你讲，再根据你的原话追问。需要时可以对照第一次讲解和补讲后的版本。只想听就说“这次你讲”，想检验能不能用就说“换个场景让我练”。
 
@@ -272,7 +281,7 @@ $learning-coach 继续英语客户电话练习。今天只有 5 分钟，不能�
 用文字对话复测我上次漏掉的时区，结束后记下下次要练什么。
 ```
 
-每个目标默认放在 [`learning-lab/`](../learning-lab/) 下，例如 `learning-lab/Kotlin 协程/`。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。目标根目录放[学习路线.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md)和[学习进度.md](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)，讲义和实验按[模块和知识点](../packs/learning/README.md#文件放在哪里)存放。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
+每个目标默认放在 [`learning-lab/`](../learning-lab/) 下，例如 `learning-lab/Kotlin 协程/`。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。知识体系、[学习路线](../skills/learning-coach/references/examples/kotlin-coroutines/学习路线.md)和[学习进度](../skills/learning-coach/references/examples/kotlin-coroutines/学习进度.md)用 Markdown 保存，讲义和实验按[模块和知识点](../packs/learning/README.md#文件放在哪里)存放。你也可以直接改文件。下次说“继续”时，教练会先看上次停在哪里，再接着讲。
 
 ## 产品需求开发技能包
 

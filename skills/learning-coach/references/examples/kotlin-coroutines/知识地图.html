@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="learning-coach">
+<title>知识地图</title>
+<style>
+:root{--ink:#152d33;--soft:#50656a;--accent:#006858;--tint:#ddf3e9;--line:#d6e0de}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.layout{max-width:1190px;margin:auto;padding:0 30px}
+header,header>div,.bar,.path,.tools,.route,.open{display:flex;align-items:center;gap:10px}
+header,.bar,.path,.open{justify-content:space-between}
+header{min-height:90px;padding-block:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(18px,2vw,24px);line-height:1.4}
+#scope{font-size:14px;color:var(--soft);margin-top:4px}
+#scope:empty{display:none}
+header>a{flex:none}
+svg{flex:none;color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+button,summary,input{color:inherit;font:inherit}
+a,button,summary{cursor:pointer}
+button{border:0;padding:0;background:none}
+button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #bd6700;outline-offset:2px}
+.layout{display:grid;grid-template-columns:min(31%,320px) minmax(0,1fr);align-items:start;gap:32px;padding-bottom:42px}
+#outline{border:1px solid var(--line);background:white;border-radius:16px;padding:18px;max-height:calc(100vh - 50px);overflow:auto;position:sticky;top:20px}
+#toggle{display:none}
+.bar,header>a,.path,.tools,#empty,.route{font-size:14px}
+.bar{color:var(--soft);margin-bottom:12px;flex-wrap:wrap}
+.tools{color:var(--accent)}
+input{display:block;width:100%;background:#f4f7f6;padding:9px 12px;border:1px solid #c6d6d3;border-radius:9px;margin-bottom:10px}
+details{padding:6px 0}
+details+details{border-top:1px solid #e4ebe9}
+summary{font-weight:650;padding:7px 1px}
+nav a{padding:8px 9px;display:flex;align-items:baseline;gap:12px;border-radius:7px;line-height:1.5;font-size:15px;color:var(--soft)}
+nav a:hover{background:#eff7f4}
+nav a[aria-current]{background:var(--tint);font-weight:650;color:var(--accent)}
+nav a,.card,.open a{text-decoration:none}
+code{font:600 14px/1.4 ui-monospace,Consolas,monospace;min-width:22px}
+#hero{background:#123f41;border-radius:16px;color:#fff;padding:24px 28px}
+.path,.open{justify-content:flex-start;flex-wrap:wrap}
+.path{color:#c4e7df}
+.path code{padding:4px 9px;color:#123f41;background:#9aead0;border-radius:5px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.4;margin:18px 0 8px}
+#question{font-size:18px;color:#e3f4ef}
+.open a{margin-top:18px;display:inline-block;background:white;color:#104240;padding:8px 16px;border-radius:9px;font-weight:bold}
+.open a:hover{background:var(--tint)}
+h3{font-size:17px;margin:24px 0 10px}
+h3 span{margin-left:9px;color:var(--soft);font-size:14px;font-weight:400}
+.card{background:white;border:1px solid var(--line);border-radius:12px;display:block;color:inherit;margin:9px 0;padding:16px 42px 16px 18px;position:relative}
+.card::after{content:"›";position:absolute;top:50%;right:18px;transform:translateY(-55%);font-size:26px;color:var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card.outside::after{content:"↗";font-size:20px}
+.route{flex-wrap:wrap;gap:8px}
+.route strong{font-size:16px}
+.route b{border-radius:6px;background:var(--tint);color:var(--accent);padding:2px 9px}
+.outside .route b{background:#fff1d9;color:#844c00}
+.card p,#empty{margin-top:7px;color:var(--soft);font-size:15px}
+@media(max-width:790px){
+  header,.layout{padding-inline:14px}
+  header{min-height:70px;gap:6px}
+  header svg{width:26px;align-self:flex-start}
+  .layout{display:block}
+  #outline{position:static;max-height:none;padding:0;margin-bottom:15px}
+  #toggle{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;width:100%;font-weight:600;color:var(--accent)}
+  #toggle[aria-expanded=false]+#list{display:none}
+  #list{padding:10px 14px 14px}
+  #hero{padding:20px}
+  #question{font-size:16px}
+  .card{padding:14px 34px 14px 14px}
+  .card::after{right:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M9 10h8q2 0 2 3v11q0 3 3 3h4M15 10h11"/>
+      <circle cx="7" cy="10" r="4" fill="#90dec0"/><circle cx="29" cy="10" r="4"/><circle cx="29" cy="27" r="4"/>
+    </svg>
+    <div><h1 id="title">知识地图</h1><p id="scope"></p></div>
+  </div>
+  <a id="source" hidden>查看原文</a>
+</header>
+<div class="layout">
+  <aside id="outline">
+    <button id="toggle" aria-expanded="false" aria-controls="list">浏览所有分支<span aria-hidden="true">⌄</span></button>
+    <div id="list">
+      <div class="bar"><span id="stats"></span><div class="tools"><button id="expand">全部展开</button><button id="collapse">收起</button></div></div>
+      <input type="search" id="search" placeholder="搜索编号或关键词" aria-label="搜索编号、知识点或问题">
+      <nav aria-label="知识分支"></nav>
+      <p id="empty" hidden>没有匹配的知识点，试试换个词。</p>
+    </div>
+  </aside>
+  <main>
+    <article id="hero">
+      <div class="path"><code id="key"></code><span id="branch"></span></div>
+      <h2 id="name" tabindex="-1"></h2>
+      <p id="question"></p>
+      <div class="open" id="note"></div>
+    </article>
+    <div id="relations"></div>
+  </main>
+</div>
+<script id="data" type="application/json">{"title": "Kotlin 协程 · 知识体系", "scope": "从图片搜索页看任务怎样等待、配合和退出，以及如何排查错误。暂不展开编译器实现。", "source": "%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB.md", "nodes": [{"id": "A1", "branch": "等待与响应", "name": "阻塞、挂起与恢复", "question": "图片还没回来，为什么有的页面已经能点收藏？", "link": "A-%E7%AD%89%E5%BE%85%E4%B8%8E%E5%93%8D%E5%BA%94/A1-%E9%98%BB%E5%A1%9E%E4%B8%8E%E6%8C%82%E8%B5%B7/%E7%AC%94%E8%AE%B0.md"}, {"id": "A2", "branch": "等待与响应", "name": "回调", "question": "请求完成后，谁通知页面显示图片？", "link": null}, {"id": "A3", "branch": "等待与响应", "name": "挂起函数", "question": "如何从代码里认出可能暂停和继续执行的位置？", "link": null}, {"id": "C3", "branch": "等待与响应", "name": "上下文与调度器", "question": "一段代码在哪里执行，跟它能否暂停有什么区别？", "link": null}, {"id": "B1", "branch": "任务的归属与寿命", "name": "作用域", "question": "页面发起的任务由谁管理？", "link": null}, {"id": "B2", "branch": "任务的归属与寿命", "name": "启动和跟踪任务", "question": "如何发起加载，之后再等它结束？", "link": null}, {"id": "D1", "branch": "任务的归属与寿命", "name": "结构化并发", "question": "父任务结束前，要等哪些子任务？", "link": null}, {"id": "D2", "branch": "任务的归属与寿命", "name": "取消与清理", "question": "离开页面后，怎样停掉任务并释放资源？", "link": null}, {"id": "D3", "branch": "任务的归属与寿命", "name": "超时", "question": "请求超过截止时间，哪部分工作会被取消？", "link": null}, {"id": "D4", "branch": "任务的归属与寿命", "name": "异常传播与隔离", "question": "一张图加载失败，另一张还能继续吗？", "link": null}, {"id": "C1", "branch": "多个任务的配合", "name": "顺序与并发", "question": "两个请求什么时候能同时进行？", "link": null}, {"id": "C2", "branch": "多个任务的配合", "name": "等待结果", "question": "在哪里等待结果，会影响第二个请求的开始时间吗？", "link": null}, {"id": "G1", "branch": "多个任务的配合", "name": "多路选择", "question": "几个来源都可能先就绪，如何选一个继续？", "link": null}, {"id": "E1", "branch": "数据传递与共享", "name": "Flow 数据流", "question": "连续改搜索词，怎样避免旧结果覆盖新结果？", "link": null}, {"id": "E2", "branch": "数据传递与共享", "name": "Channel 通道", "question": "发送快、接收慢时，队列满了怎么办？", "link": null}, {"id": "E3", "branch": "数据传递与共享", "name": "共享状态与同步", "question": "两个任务各加一次，为什么计数只增加了一次？", "link": null}, {"id": "F1", "branch": "调试与验证", "name": "协程调试", "question": "图片没有显示，如何分辨任务在等、已取消还是失败了？", "link": null}, {"id": "F2", "branch": "调试与验证", "name": "可控时间测试", "question": "怎样验证截止时间前后两种结果？", "link": null}, {"id": "F3", "branch": "调试与验证", "name": "综合应用", "question": "怎样确认搜索页能处理改词、加载失败和退出？", "link": null}], "edges": [{"start": "A3", "kind": "依赖", "end": "A1", "reason": "读到挂起函数时，先分清暂停一项任务和占住界面线程。", "link": null}, {"start": "A3", "kind": "对照", "end": "A2", "reason": "同一张图片返回后，一边看暂停处之后的代码，另一边找收到通知时调用的函数。", "link": null}, {"start": "A1", "kind": "对照", "end": "C3", "reason": "界面能及时响应，能说明线程有空处理点击。任务恢复后在哪条线程执行，还要另查。", "link": null}, {"start": "B2", "kind": "使用", "end": "B1", "reason": "在页面的作用域里启动加载，任务就有了归属。", "link": null}, {"start": "D1", "kind": "依赖", "end": "B1", "reason": "判断父任务要等谁，先找出属于它的子任务。", "link": null}, {"start": "D2", "kind": "使用", "end": "D1", "reason": "沿着父子关系追踪页面退出时的取消信号。", "link": null}, {"start": "D3", "kind": "应用", "end": "D2", "reason": "超过时限时，检查被取消的工作有没有释放资源。", "link": null}, {"start": "D4", "kind": "对照", "end": "D2", "reason": "比较子任务失败和主动取消时，其他任务分别发生了什么。", "link": null}, {"start": "C1", "kind": "使用", "end": "B2", "reason": "把两次请求的启动和结束放在同一条时间线上，看看它们有没有重叠。", "link": null}, {"start": "C2", "kind": "依赖", "end": "C1", "reason": "移动等待位置时，要看两个请求有没有机会重叠。", "link": null}, {"start": "G1", "kind": "使用", "end": "E2", "reason": "两个通道都能提供图片时，先接收其中一路的结果。", "link": null}, {"start": "E1", "kind": "使用", "end": "D2", "reason": "新搜索词到来时，取消旧的搜索任务。", "link": null}, {"start": "E1", "kind": "对照", "end": "E2", "reason": "观察搜索词从哪里产生、谁负责发送、谁在接收。", "link": null}, {"start": "E3", "kind": "依赖", "end": "C1", "reason": "两次读写可能交错，才需要检查更新有没有丢失。", "link": null}, {"start": "F1", "kind": "使用", "end": "A1", "reason": "日志里有一段空白，先查界面线程当时还能不能处理点击。", "link": null}, {"start": "F1", "kind": "使用", "end": "D4", "reason": "从失败的任务沿着任务树查找受影响的请求。", "link": null}, {"start": "F1", "kind": "对照", "end": "JPEG 文件结构 · 检查截断", "reason": "图片没显示时，任务日志能说明请求如何结束。要判断拿到的文件是否完整，还得检查收到的字节。", "link": "../JPEG%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84.html#cut"}, {"start": "F2", "kind": "验证", "end": "D3", "reason": "在截止时间两侧分别让请求完成，比较结果。", "link": null}, {"start": "F3", "kind": "使用", "end": "F2", "reason": "推进测试时钟，重现旧请求晚到的情形。", "link": null}, {"start": "F3", "kind": "使用", "end": "E1", "reason": "连续输入两个词，确认最后显示的是第二次搜索的结果。", "link": null}, {"start": "F3", "kind": "使用", "end": "E3", "reason": "两个下载同时结束时，核对已完成的数量。", "link": null}]}</script>
+<script>
+const $ = selector => document.querySelector(selector);
+function el(tag,text,cls){
+  const item=document.createElement(tag);
+  item.textContent=text;
+  if(cls) item.className=cls;
+  return item;
+}
+function start(data){
+  document.title=$("#title").textContent=data.title;
+  $("#scope").textContent=data.scope || "";
+  if(data.source){
+    $("#source").href=data.source;
+    $("#source").hidden=false;
+  }
+  const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+  const groups=new Map(), entries=new Map(), search=$("#search");
+  for(const n of data.nodes){
+    if(!groups.has(n.branch)){
+      const group=el("details","");
+      group.append(el("summary",n.branch));
+      $("nav").append(group);
+      groups.set(n.branch,group);
+    }
+    const a=el("a","");
+    a.href="#"+encodeURIComponent(n.id);
+    a.append(el("code",n.id),el("span",n.name));
+    a.dataset.search=[n.branch,n.id,n.name,n.question].join(" ").toLowerCase();
+    groups.get(n.branch).append(a);
+    entries.set(n.id,a);
+  }
+  $("#stats").textContent=groups.size+" 个分支 · "+nodes.size+" 个知识点";
+  function expandAll(open){for(const g of groups.values())g.open=open}
+  $("#expand").onclick=()=>expandAll(true);
+  $("#collapse").onclick=()=>expandAll(false);
+  const toggle=$("#toggle");
+  function toggleMenu(open){
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.lastElementChild.textContent=open?"⌃":"⌄";
+  }
+  toggle.onclick=()=>toggleMenu(toggle.getAttribute("aria-expanded")!=="true");
+  function filter(){
+    const term=search.value.trim().toLowerCase();
+    let found=0;
+    for(const a of entries.values())a.hidden=!a.dataset.search.includes(term);
+    for(const g of groups.values()){
+      g.hidden=!g.querySelector("a:not([hidden])");
+      if(!g.hidden)found++;
+      g.open=term? !g.hidden : !!g.querySelector("[aria-current]");
+    }
+    $("#empty").hidden=found>0;
+  }
+  search.oninput=filter;
+  function card(edge,outgoing){
+    const a=el("a","",edge.link?"card outside":"card");
+    a.href=edge.link || "#"+encodeURIComponent(outgoing?edge.end:edge.start);
+    const line=el("div","","route");
+    function endpoint(id,active){
+      if(active)return el("code",id);
+      const name=edge.link ? "跨主题 · "+id : id+" "+nodes.get(id).name;
+      return el("strong",name);
+    }
+    line.append(endpoint(edge.start,outgoing),el("b",edge.kind+" →"),endpoint(edge.end,!outgoing));
+    a.append(line,el("p",edge.reason));
+    return a;
+  }
+  function select(focus){
+    let key;
+    try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+    const n=nodes.get(key)||data.nodes[0];
+    for(const [id,a] of entries){
+      if(id===n.id)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    }
+    if(search.value){search.value="";filter()}
+    groups.get(n.branch).open=true;
+    toggleMenu(false);
+    for(const [id,value] of [["key",n.id],["branch",n.branch],["name",n.name],["question",n.question]]){
+      $("#"+id).textContent=value;
+    }
+    $("#note").replaceChildren();
+    if(n.link){
+      const link=el("a","打开笔记 ↗");
+      link.href=n.link;
+      $("#note").append(link);
+    }
+    const panel=$("#relations");
+    panel.replaceChildren();
+    for(const outgoing of [true,false]){
+      const edges=data.edges.filter(e=>outgoing?e.start===n.id:!e.link&&e.end===n.id);
+      if(!edges.length)continue;
+      const title=el("h3",outgoing?"从 "+n.id+" 出发":"指向 "+n.id+" 的关系");
+      title.append(el("span",edges.length+" 条"));
+      panel.append(title,...edges.map(e=>card(e,outgoing)));
+    }
+    if(!panel.children.length)panel.append(el("h3","暂未列出与其他知识点的关系"));
+    if(focus){
+      $("#name").focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+    const entry=entries.get(n.id), aside=$("#outline");
+    const y=entry.getBoundingClientRect().top-aside.getBoundingClientRect().top;
+    if(y<0||y>aside.clientHeight-entry.offsetHeight)aside.scrollTop+=y-100;
+  }
+  addEventListener("hashchange",()=>select(true));
+  $("nav").addEventListener("click",event=>{
+    if(event.target.closest("a[aria-current]"))select(true);
+  });
+  select(false);
+}
+const payload=$("#data").textContent.trim();
+if(payload.startsWith("{"))start(JSON.parse(payload));
+else $(".layout").replaceChildren(el("p","这是地图模板。请先用 build_knowledge_map.py 读取知识体系文件，再打开生成的知识地图。"));
+</script>
+</body>
+</html>
