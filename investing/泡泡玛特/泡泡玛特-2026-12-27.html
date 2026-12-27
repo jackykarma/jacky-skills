@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!-- 投资研究报告 | investing-report | 泡泡玛特 | 离线单文件 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="report-state" content="%7B%22asOf%22%3A%222026-12-27%22%2C%22decision%22%3A%22%E5%95%86%E4%B8%9A%E6%A8%A1%E5%BC%8F%E5%A5%BD%EF%BC%8C%E5%88%9D%E7%AD%9B%E9%80%9A%E8%BF%87%E3%80%82%E4%BC%81%E4%B8%9A%E6%96%87%E5%8C%96%E5%92%8C%E7%AE%A1%E7%90%86%E5%B1%82%E8%AF%81%E6%8D%AE%E4%B8%8D%E8%B6%B3%E3%80%82%E5%9F%BA%E5%87%86%E6%AF%8F%E8%82%A182.83%E6%B8%AF%E5%85%83%EF%BC%8C%E4%BF%9D%E5%AE%8840.84%E6%B8%AF%E5%85%83%EF%BC%8C141.30%E6%B8%AF%E5%85%83%E9%80%89%E6%8B%A9%E7%AD%89%E5%BE%85%E3%80%82%E5%A4%8D%E6%A0%B8%E5%BA%93%E5%AD%98%E3%80%81%E6%B5%B7%E5%A4%96%E5%88%86%E9%83%A8%E4%B8%9A%E7%BB%A9%E7%8E%87%E5%8F%8A%E9%80%80%E6%8D%A2%E8%B4%A7%E5%B1%A5%E7%BA%A6%E3%80%82%22%2C%22id%22%3A%2209992.HK%22%7D">
+<title>泡泡玛特｜爆款退潮后，每股能留下多少钱？</title>
+<style>:root {
+  --ink:#152e4b; --sub:#50627a; --blue:#204fbe; --line:#d9e2ef;
+  --tide:#82f1d2; --sand:#ffd092; --paper:#fff; --bar:68px;
+  scroll-padding-top:calc(var(--bar) + 14px);
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere;
+  font:17px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+p {max-width:44em;margin:0 0 14px}
+a {color:var(--blue);text-underline-offset:.23em}
+a:hover {color:#006e60}
+:focus-visible {outline:3px solid #2475d8;outline-offset:3px}
+.skip {position:fixed;top:-200px;left:12px;background:white;padding:10px;z-index:10}
+.skip:focus {top:10px}
+.mast {position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line)}
+.mast-in,.layout {max-width:1456px;margin:auto;padding:0 36px}
+.mast-in,.mast strong,footer,figcaption {display:flex;align-items:center;gap:16px}
+.mast-in {height:calc(var(--bar) - 1px)}
+.mast strong {font-size:22px;gap:10px;white-space:nowrap}
+.mast svg,.subject {color:var(--blue)}
+.dates {display:flex;gap:0 18px;flex-wrap:wrap;margin-left:auto;color:var(--sub);font-size:14px}
+.dates time {white-space:nowrap}
+.mast button {font:inherit;font-size:14px;font-weight:600;background:white;color:var(--blue);
+  border:1px solid var(--line);padding:6px 14px;cursor:pointer;border-radius:7px;white-space:nowrap}
+.mast button:hover {background:#eef4ff}
+.progress {position:absolute;bottom:-1px;width:100%;height:2px;background:var(--blue);
+  transform-origin:left;transform:scaleX(0)}
+.layout {display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,4.2vw,68px)}
+.menu {display:none}
+.outline {position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));
+  height:calc(100dvh - var(--bar));overflow:auto;border-right:1px solid var(--line);padding:26px 18px 32px 0}
+.outline div {font-size:13px;letter-spacing:.08em;font-weight:650;color:var(--sub);margin:0 12px 10px}
+.outline a {display:flex;align-items:baseline;gap:12px;font-size:15px;line-height:1.55;
+  padding:8px 12px;color:#344c68;border-radius:7px;text-decoration:none}
+.outline a span {color:#61758e;font:13px/1.6 Consolas,monospace;min-width:1.4em}
+.outline a:hover {background:#f3f7fc}
+.outline a[aria-current] {color:var(--blue);font-weight:650;background:#eaf1ff}
+.outline a[aria-current] span {color:inherit}
+main {min-width:0;max-width:1030px;width:100%;justify-self:center;padding-top:36px}
+.related {display:flex;gap:12px 28px;flex-wrap:wrap;font-size:15px;margin-bottom:16px}
+th a,.related a {font-weight:600}
+.lead {padding:clamp(24px,3vw,46px);border-radius:16px;background:#eff5ff;border:1px solid #dee9fa}
+.lead p:last-child {margin-bottom:0}
+.split {display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+.subject {font-size:14px;font-weight:650;letter-spacing:.04em}
+h1 {font-size:clamp(33px,3.4vw,52px);line-height:1.25;letter-spacing:-.03em;color:#112c54;
+  margin:14px 0 20px;max-width:17em;text-wrap:balance}
+.decision {font-weight:650;font-size:21px;line-height:1.55;color:var(--blue);text-wrap:balance}
+.ratings {display:flex;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;border-top:1px solid #d0def5;padding:16px 0 0}
+.ratings div {display:flex;align-items:baseline;gap:10px}
+.ratings dt {font-size:14px;color:var(--sub)}
+.ratings dd {font-weight:650;margin:0}
+.scope {font-size:15px;color:var(--sub);max-width:none;margin:18px 0}
+.chapter {padding-top:38px;margin-top:48px;border-top:1px solid var(--line)}
+.folio {display:flex;align-items:center;gap:14px;color:var(--blue);font-size:14px;
+  font-weight:650;letter-spacing:.06em;margin-bottom:9px;break-after:avoid}
+.folio::after {content:"";width:36px;height:2px;background:#94b5ff}
+h2 {font-size:clamp(28px,2.5vw,36px);font-weight:720;letter-spacing:-.025em;line-height:1.34;
+  margin:0 0 20px;break-after:avoid;text-wrap:balance}
+h3 {font-size:21px;line-height:1.5;margin:24px 0 12px;break-after:avoid}
+.chapter p {color:#2d4661}
+.assessment strong {color:var(--blue);margin-right:.75em}
+sup {font-size:12px;font-weight:600;line-height:0;margin-left:.25em}
+sup a {text-decoration:none;padding:2px}
+sup a:hover {text-decoration:underline}
+
+:root{--red:#a41f48;--gray:var(--sub);--ice:#eef4fb}
+.call{border-left:4px solid var(--blue);background:var(--ice);padding:16px 22px;margin:20px 0 0}.call p{margin:4px 0}.call strong{color:var(--blue)}.risk{border-color:var(--red);background:#fff3f6}.risk strong,.red{color:var(--red)}.priceplot{margin:28px 0 18px;background:var(--ice);padding:22px 30px 24px;border-radius:12px}.priceplot figcaption{margin-bottom:14px;font-weight:600}.bar{display:grid;grid-template-columns:5em 1fr 4.3em;align-items:center;line-height:1.4;gap:15px;margin:14px 0;font-size:16px}.bar b{text-align:right}.bar div{height:16px;background:#dbe6f5}.bar i{display:block;height:100%;background:var(--blue)}.bar.b0 i{background:#768cae}.bar.b2 i{background:#24766e}.bar.b3 i{background:var(--red)}.bar.b3{color:var(--red);margin-bottom:3px}.mini{width:100%;padding:14px;background:var(--ice);border-radius:8px}.mini .bar{font-size:14px;gap:6px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:14px 0;overflow-wrap:anywhere}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}thead th{background:var(--ice);color:var(--ink);vertical-align:bottom}tbody th{min-width:6.5em}.nums :is(th,td):not(:first-child){text-align:right}.val tbody tr:nth-child(2),.em{color:var(--blue);background:#f0f6ff;font-weight:650}.forecast td:nth-child(4),.forecast td:nth-child(5){color:var(--blue);font-weight:650;background:#f0f6ff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair p{margin:5px 0}.tool{background:var(--ice);margin:22px 0 0;padding:20px 24px;border-radius:12px}.tool h3{margin:0}.range{display:grid;grid-template-columns:10em 1fr 6em;align-items:center;gap:18px;margin:12px 0}.range output{text-align:right}input{width:100%;margin:0;accent-color:var(--blue)}button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--blue);background:white;color:var(--blue);padding:5px 14px;border-radius:6px;cursor:pointer}.tool .out{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.tool strong{font-size:20px;color:var(--blue)}
+ol{list-style:none;padding:0;margin:14px 0}li{display:grid;grid-template-columns:2em 1fr;align-items:baseline;gap:10px;padding:10px 0;break-inside:avoid;border-bottom:1px solid var(--line)}li>span{font-size:14px;color:var(--gray);font-weight:bold}li a{font-weight:600}li small{display:block}li:target{background:var(--ice)}li time{margin-left:8px;white-space:nowrap}footer{font-size:14px;color:var(--gray);margin-top:20px}.tight{font-size:14px}.tight :is(th,td){padding:8px 6px}.tight tbody th{min-width:4em}
+select{font:inherit;color:var(--ink);background:white;padding:5px 10px;border:1px solid #8193aa;border-radius:5px;grid-column:2/-1}select:focus-visible{outline:3px solid #d1821d}.range{grid-template-columns:9em 1fr 8em}.range output{font-size:15px}
+
+figure{margin:0}figcaption,small,.note,.chapter .note,li time{color:var(--sub);font-size:14px;line-height:1.7}
+h1,h2,h3{break-after:avoid}h3{margin-bottom:8px}
+h2+.statement{font-size:21px;line-height:1.5;font-weight:600;color:#1a4b9e;margin:0 0 16px;text-wrap:pretty}
+.note{max-width:none;margin:12px 0}.call p{max-width:none}.call{margin:18px 0}
+p{text-wrap:pretty}.priceplot{background:#fff;padding:20px 22px;margin:0;border:1px solid var(--line);border-radius:12px}
+.priceplot figcaption{font-size:15px;color:var(--ink)}.priceplot .bar{font-size:15px;gap:10px}
+.hero-inner{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center}
+.lead h1{font-size:clamp(32px,3vw,45px)}.lead p{font-size:17px;margin:0;line-height:1.76}
+.lead .intro b{color:var(--blue);font-size:19px}.ratings{gap:8px 26px}
+ol{margin:14px 0}li{overflow-wrap:anywhere}footer{display:block;padding:14px 0 30px;border-top:1px solid var(--line)}
+footer a{white-space:nowrap}.rating{color:var(--blue);font-size:16px;font-weight:650}
+.chapter h2{margin-bottom:14px}.chapter p:not(.note){max-width:46em}
+a:hover{text-decoration:underline}.outline a:hover{text-decoration:none}
+@media screen and (max-width:1200px) {
+  .mast-in,.layout {padding:0 24px}
+  .layout {grid-template-columns:202px minmax(0,1fr);gap:28px}
+  .outline {padding-right:12px}
+  td,th {padding:12px 9px}
+  .split {display:block}
+  .split figure {margin-top:22px}
+}
+@media screen and (max-width:1024px) {
+  .layout {display:block;max-width:920px}
+  .outline {position:relative;height:auto;top:0;display:grid;grid-template-columns:repeat(2,1fr);
+    padding:18px 0;border:0;border-bottom:1px solid var(--line)}
+  .outline div {grid-column:1/-1}
+  .js .menu {display:block}
+  .js .outline {display:none}
+  .js .outline.open {display:block;position:fixed;inset:var(--bar) 0 auto auto;padding:14px;
+    background:white;z-index:4;width:min(350px,100%);max-height:calc(100vh - var(--bar));
+    max-height:calc(100dvh - var(--bar));box-shadow:0 12px 30px #102c5626}
+  .outline a {min-height:44px}
+}
+@media screen and (max-width:760px) {
+  :root {--bar:80px}
+  .mast-in,.layout {padding:0 18px}
+  .mast-in {flex-wrap:wrap;gap:0 12px;align-content:center}
+  .dates {order:3;width:100%;font-size:13px;gap:0 12px}
+  .mast strong {font-size:18px;gap:6px}
+  .mast svg {width:23px;height:22px}
+  .mast button {font-size:13px;padding:5px 10px}
+  .print {margin-left:auto}
+  body {font-size:16px}
+  main {padding-top:22px}
+  .lead {padding:22px 18px;border-radius:12px}
+  h1 {font-size:30px;margin:12px 0 16px}
+  .decision {font-size:18px}
+  .ratings {gap:6px 18px}
+  .ratings div {gap:6px}
+  figure {padding:18px 12px}
+  figcaption {font-size:16px;gap:8px}
+  .bar {grid-template-columns:6.5em 1fr minmax(2.4em,auto);gap:6px;font-size:14px}
+  .bar span:last-child {font-size:16px}
+  h2 {font-size:27px;margin-bottom:16px}
+  .folio {margin-bottom:6px}
+  .chapter {margin-top:34px;padding-top:28px}
+}
+@media screen and (max-width:390px) {
+  .mast-in {gap:0 6px}
+  .dates {font-size:12px;gap:0 8px}
+  .mast button {padding:5px 7px}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+@media screen and (max-width:1270px){.hero-inner{grid-template-columns:1fr}.priceplot{margin:0}.hero-inner h1 br{display:none}}
+@media screen and (max-width:840px){.nums{font-size:13.5px}th,td{padding:8px 6px}}
+@media screen and (max-width:760px){.hero-inner h1 br{display:block}.hero-inner h1{font-size:clamp(22px,7.6vw,33px);margin:14px 0}.lead p{font-size:16px}
+.hero-inner{gap:16px}.priceplot{padding:12px}.priceplot .bar{font-size:14px;gap:5px}.priceplot figcaption{font-size:13px}
+.ratings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.ratings div{display:block;line-height:1.5}
+h2+.statement{font-size:18px}.note{font-size:14px}.subject{font-size:13px}.call{padding:15px 16px}.chapter p{max-width:none}}
+@media screen and (max-width:640px){.duo,.pair{grid-template-columns:1fr;gap:8px}.tool,.call{padding:16px}.intro{font-size:17px}.bar{font-size:14px;gap:6px}.bar div{height:13px}.range{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0}.range input{order:3;height:26px}.range output{margin-left:auto}.tool .out{flex-wrap:wrap}h3{font-size:18px}header strong{font-size:17px}li time{display:block;margin-left:0}li{gap:4px;grid-template-columns:1.7em 1fr}table{font-size:14px}tbody th{min-width:4em}table.stack thead{display:none}table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%}table.stack tr{margin:12px 0;background:#fafcff;border:1px solid var(--line);border-radius:8px;overflow:hidden}table.stack tbody th{background:var(--ice);padding:8px 12px}table.stack td{display:grid;grid-template-columns:minmax(5em,32%) 1fr;gap:10px;padding:7px 12px;text-align:right!important}table.stack td:before{content:attr(data-title);text-align:left;color:var(--gray);font-size:13px;font-weight:400}table.stack:not(.nums) td{text-align:left!important}table.stack td:last-child{border:none}.note{font-size:13.5px}.rubric{font-size:13px;flex-wrap:wrap}}
+
+@media screen and (max-width:640px){.choose{justify-content:space-between;align-items:center}.choose select{width:65%}table.nums:not(.stack) th:first-child{min-width:3em}table.stack td{hyphens:auto}.intro{text-wrap:pretty}}
+@media screen and (max-width:355px){.priceplot .bar{font-size:12px}.lead{padding:17px 12px}}
+@page{size:A4;margin:15mm 16mm 14mm}
+@media print{html,body{background:white;color:#15233b;print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10.3pt;line-height:1.55}nav,.tool{display:none}main{margin:0;max-width:none}section{padding:0;margin:0;break-before:page}section:first-of-type{break-before:auto}header,.rubric{margin-bottom:10px}h1{font-size:28pt}h2{font-size:19pt;margin-bottom:12px}h3{font-size:12pt;margin-top:14px}h1,h2,h3{break-after:avoid}p{margin:7px 0;max-width:none}.intro{font-size:12pt}small,figcaption,.note,footer,time,.rubric{font-size:9pt}table,.nums,.tight{font-size:9pt;line-height:1.42;margin:10px 0}th,td,.tight :is(th,td){padding:5px 7px}tr,.call,figure,.mini{break-inside:avoid}.call{margin:12px 0 0;padding:10px 14px}.priceplot{margin:18px 0;padding:18px 26px}.bar{font-size:11pt}.sources{font-size:9pt}.sources ol{margin:0}.sources li{padding:6px 0;line-height:1.3}.sources small,.sources time{font-size:8.4pt;line-height:1.35}.sources li a{color:var(--ink)}.pair{gap:14px}a{text-decoration:none}}
+
+@media print{
+.layout,main,.mast-in{max-width:none;padding:0}.layout{display:block}.mast{position:static}
+.mast-in{height:auto;padding-bottom:8px}.outline,.mast button,.progress,.related,.skip{display:none}
+.lead{padding:18px;border:0}.lead h1{font-size:23pt}.lead .intro,.lead .intro b{font-size:10.5pt}.priceplot,.priceplot .bar{font-size:9pt}
+.hero-inner{grid-template-columns:1fr 1fr;gap:14px}.priceplot{margin:0;padding:12px}.priceplot figcaption{font-size:9pt}
+.ratings{margin-top:14px;padding-top:8px}.ratings dt,.subject,.chapter .note,.note,li time{font-size:9pt}
+.chapter{padding:0;margin:0;border:none;break-before:page}.folio{font-size:9pt;margin:0 0 4px}
+.chapter h2{font-size:19pt;margin:0 0 6px}.chapter h2+.statement{font-size:12pt;margin-bottom:8px}
+.chapter p:not(.note){max-width:none}footer{margin-top:12px;padding:8px 0}
+#management{break-before:auto;padding-top:12px}#management h2+.statement{display:none}
+.sources li:nth-child(17){break-before:page}.sources li{padding:7.2px 0}
+#industry,#sales,#test,#act{font-size:11pt;line-height:1.65}.note{line-height:1.6}
+}
+
+.outline a{text-wrap:balance}.chapter a:not(sup a){text-decoration:underline;text-underline-offset:.2em}
+.reading p{margin:.45em 0}.newpage>h3:first-child{margin-top:2em}
+@media print{
+.webonly{display:none}#management{break-before:page;padding-top:0}#management h2+.statement{display:block}
+.sources li:nth-child(15),.sources li:nth-child(30){break-before:page}
+.sources li:nth-child(17){break-before:auto}
+.newpage{break-before:page}.newpage>h3:first-child{margin-top:0}
+#cash .nums,#ledger .nums{font-size:9pt}
+}
+</style></head>
+<body id="top"><a class="skip" href="#report">跳到正文</a>
+<header class="mast"><div class="mast-in">
+<strong><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="currentColor">
+<path d="M1 4h6v20H1zm10 5h6v15h-6zM21 0h6v24h-6z"/></svg>投资研究笔记</strong>
+<div class="dates"><time datetime="2026-12-27">研究日 2026-12-27</time><time datetime="2026-12-27">资料截至 2026-12-27</time></div>
+<button class="print" type="button" onclick="window.print()">打印报告</button>
+<button class="menu" type="button" aria-controls="outline" aria-expanded="false">目录</button>
+</div><div class="progress"></div></header>
+<div class="layout">
+<nav class="outline" id="outline" aria-label="报告目录"><div>报告目录</div><a href="#top">研究摘要</a><a href="#longterm"><span>01</span>每股自由现金流能增长多久？</a><a href="#sales"><span>02</span>商业模式</a><a href="#industry"><span>03</span>行业与护城河</a><a href="#culture"><span>04</span>企业文化</a><a href="#management"><span>05</span>管理层</a><a href="#ledger"><span>06</span>经营记录</a><a href="#cash"><span>07</span>利润与现金流</a><a href="#risk"><span>08</span>最强反证</a><a href="#model"><span>09</span>估值假设与再投资</a><a href="#value"><span>10</span>每股估值</a><a href="#buy"><span>11</span>买入策略</a><a href="#act"><span>12</span>复核条件</a><a href="#sources"><span>13</span>资料来源</a></nav>
+<main id="report">
+<div class="related"><a href="泡泡玛特-2026-12-27-2.html">查看上一版</a></div>
+<section class="lead"><div class="hero-inner"><div class="intro">
+<div class="subject">泡泡玛特　09992.HK　港股普通股</div>
+<h1>爆款退潮后，<br>每股能留下多少钱？</h1>
+<p class="intro"><b>暂不建议买入。</b>老角色还能卖，海外新店能否让每股现金持续增长，还看不清。按前五年的基准预测，要支撑 141.30 港元的股价，公司从 2032 年起每年得给股东留下 135.47 亿元。我估计只有 66.60 亿元。</p>
+</div><figure class="priceplot"><figcaption>每股估值和 12 月 24 日收盘价（港元）</figcaption><div class="bar b0"><span>保守</span><div><i style="width:27.22555682299587%"></i></div><b>40.84</b></div><div class="bar b1"><span>基准</span><div><i style="width:55.22164705269239%"></i></div><b>82.83</b></div><div class="bar b2"><span>恢复较快</span><div><i style="width:88.28030920854518%"></i></div><b>132.42</b></div><div class="bar b3"><span>市场收盘</span><div><i style="width:94.2%"></i></div><b>141.30</b></div></figure>
+</div>
+<dl class="ratings"><div><dt>商业模式</dt><dd>好</dd></div><div><dt>护城河</dt><dd>有限</dd></div><div><dt>企业文化</dt><dd>证据不足</dd></div><div><dt>管理层</dt><dd>证据不足</dd></div></dl>
+</section>
+<div class="brief">
+<p class="note">三种情景均按人民币股权成本 7.33% 折现，2032 年起名义现金不增长。估值用已购股份全部注销后的股数。以当日中间价换算，1 港元折 0.85545 元人民币。<sup><a href="#ref24" aria-label="出处 24">24</a> <a href="#ref26" aria-label="出处 26">26</a> <a href="#ref27" aria-label="出处 27">27</a> <a href="#ref28" aria-label="出处 28">28</a> <a href="#ref29" aria-label="出处 29">29</a> <a href="#ref30" aria-label="出处 30">30</a></sup></p>
+<h3>我可能在哪儿看错</h3>
+<p>如果星星人和下一批新品能反复接过增长，海外老店又能恢复原价销售，我低估了泡泡玛特。反过来，若库存主要靠降价清掉，新店租金仍要付，2025 年的利润就很容易把人带偏。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref11" aria-label="出处 11">11</a> <a href="#ref12" aria-label="出处 12">12</a></sup></p>
+<div class="call"><strong>下次先翻年报的三处</strong><p>对照库存周转与减值、海外分部业绩率、实际付税以后的股东现金。若三项同时改善，再重算现价要求的增长。</p></div>
+<p class="note">初筛通过。商业模式好，未来股东现金流有折现依据。退换货执行情况和关联采购定价还要查，现有材料不足以判定企业文化或管理层差。</p>
+<footer>研究日与资料截止日均为 2026-12-27。本版补查了早期财报、竞争对手和管理层访谈。报价、股本和估值假设沿用上一版。财报到 6 月底，经营公告到三季度，最新核实的股本变动表为 12 月 18 日。除股价和特别说明外，金额均为人民币亿元。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref11" aria-label="出处 11">11</a> <a href="#ref24" aria-label="出处 24">24</a> <a href="#ref31" aria-label="出处 31">31</a></sup></footer>
+</div>
+<section id="longterm" class="chapter" aria-labelledby="title-longterm">
+<div class="folio">第 01 章</div><h2 id="title-longterm">每股自由现金流能增长多久？</h2><p class="statement">2023 年起，每股现金连涨三年。往后还要看老顾客和新店。</p>
+<p>生意的第一步很简单。顾客喜欢一个角色，付款买走，零售端很快就收到钱。难的是每一季都要判断做什么、做多少、在哪儿卖。少做会错过热度，多做会压住现金。产品好卖时开出的新店，租约往往比一季新品长。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<h3>先看一股能分到多少</h3>
+<p>从经营现金中扣掉资本开支和筹资租金，再考虑借款、少数股东和股数变化，2021 至 2025 年每股可分现金粗估为 <strong>0.16、0.16、0.90、2.80、6.64 元</strong>。前两年几乎持平，后三年增长很快。2026 年上半年只有 1.77 元，受缴税时点影响，不能简单乘二。<a href="#cash">查看逐年计算</a>。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref4" aria-label="出处 4">4</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<div class="call"><strong>五年自由现金流中，约六成来自 2025 年</strong><p>2021 至 2025 年，按表列数字相加，集团净利润合计 187.40 亿元，经营净现金 194.80 亿元。扣完资本开支和筹资租金，五年合计剩下 146.75 亿元。其中 90.85 亿元来自 2025 年，占 61.9%。我不会把这一年的现金直接当作往后每年的起点。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref4" aria-label="出处 4">4</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></p></div>
+<h3>什么能让增长持续</h3><table class="stack"><thead><tr><th scope="col">要验证的事</th><th scope="col">目前看到的证据</th><th scope="col">什么会改变我的判断</th></tr></thead><tbody>
+<tr><th scope="row">老角色能否反复卖</th><td data-title="目前看到的证据"><span>三个老角色合计收入连续多年增加，但其中 MOLLY 在 2026 年上半年下滑 33.6%。<sup><a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a></sup></span></td><td data-title="什么会改变我的判断"><span>跟踪同一批角色的原价销量。若每次都要靠全新爆款补缺，预测年限就得缩短。</span></td></tr>
+<tr><th scope="row">扩张能否回本</th><td data-title="目前看到的证据"><span>美洲店数翻倍，线上收入却下降，实体店新增收入还没补足缺口。<sup><a href="#ref8" aria-label="出处 8">8</a></sup></span></td><td data-title="什么会改变我的判断"><span>按开业年份比较成熟店的收入、租金和回款。若开店只是转移订单，少开店可能更划算。</span></td></tr>
+<tr><th scope="row">管理层如何用钱</th><td data-title="目前看到的证据"><span>公司既分红又回购，还增加基金投资。回购均价高于本报告三种零增长终值情景的每股估值。<sup><a href="#ref9" aria-label="出处 9">9</a> <a href="#ref24" aria-label="出处 24">24</a> <a href="#ref25" aria-label="出处 25">25</a></sup></span></td><td data-title="什么会改变我的判断"><span>要看到项目收回现金、回购后每股价值提高。仅凭股数减少，无法认定管理层善于分配资本。</span></td></tr>
+</tbody></table>
+<p>我认可这门生意。管理层能否长期把赚来的钱用好，还得看海外新店和基金投资的回款。基准模型逐年估到 2031 年，从 2032 年起按名义现金持平计算。若老店和老角色都能继续贡献更多现金，今天的估值可能偏低。</p></section>
+<section id="sales" class="chapter" aria-labelledby="title-sales">
+<div class="folio">第 02 章</div><h2 id="title-sales">商业模式</h2><p class="statement">顾客还在买，喜欢的角色换了</p>
+<p>消费者为造型、收藏、随身佩戴和送礼付钱。泡泡玛特与艺术家合作，把同一角色做成新系列，再通过门店、机器人商店和线上渠道销售。顾客可以跳过一季新品，也可以换个品牌。公司得在每次发新品时重新赢得订单。</p>
+<table class="nums"><thead><tr><th>收入拆分</th><th>2025 上半年</th><th>2026 上半年</th><th>同比</th></tr></thead><tbody>
+<tr><th>THE MONSTERS</th><td>48.14</td><td>44.54</td><td>−7.5%</td></tr>
+<tr><th>星星人</th><td>3.89</td><td>26.50</td><td>+580.6%</td></tr>
+<tr><th>其余业务</th><td>86.73</td><td>100.69</td><td>+16.1%</td></tr>
+<tr class="em"><th>合计</th><td>138.76</td><td>171.73</td><td>+23.8%</td></tr></tbody></table>
+<p class="note">按未舍入数计算。星星人贡献了集团新增收入的 68.6%。其中“其余业务”包含其他角色与非 IP 业务。<sup><a href="#ref8" aria-label="出处 8">8</a></sup></p>
+<p>把老角色固定下来再看。SKULLPANDA、MOLLY 与 DIMOO 合计收入在 2021 至 2025 年分别为 18.67、22.32、27.83、43.11 和 92.13 亿元。2026 年上半年三者合计同比仍增 10.5%，其中 MOLLY 却下滑 33.6%。多角色降低了单一爆款失手的损失，也意味着设计、开模和选品不能停。<sup><a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p>
+<h3>每卖出 100 元，花在哪里</h3>
+<p>按 2026 年上半年集团净收入分摊，销售成本占 30.32 元，销售费用占 22.89 元，管理费占 5.40 元，剩 41.39 元。2022 年同口径只有 10.77 元。公司没有披露同款的退货后净价、销量与获客成本，不能把这笔平均账当成单盒毛利。<sup><a href="#ref3" aria-label="出处 3">3</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p>
+<p>零售通常交付时收款，平台和批发有结算期。2026 年上半年，集团应收周转只需 8 天，但成品先入库，售不出的风险主要由公司承担。固定保底授权按现值入账，按销量计的授权费随销售发生。6 月末应付授权费 5.19 亿元，其中 5.14 亿元一年内到期。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p><p class="note">公司按性质披露的半年费用包括商品成本 43.03 亿、物流 7.54 亿、平台佣金及服务费 5.62 亿、授权费 3.76 亿。这些项目已分列在销售成本和期间费用内。集团毛利率从 70.3% 降至 69.7%，公司归因于高毛利海外收入占比下降和原材料涨价。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<div class="call"><strong>同一年买了两次，来年还会买吗？</strong><p>内地会员复购率从上年同期披露的 50.8% 升至 51.6%，新注册人数从 1,304 万降至 986 万。2026 年的分母为同期有购买的会员，分子为其中至少买两次的人。上年分母披露较简略，两期也没有跟踪同一批顾客。<sup><a href="#ref7" aria-label="出处 7">7</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p></div></section>
+<section id="industry" class="chapter" aria-labelledby="title-industry">
+<div class="folio">第 03 章</div><h2 id="title-industry">行业与护城河</h2><p class="statement">对手不用复制角色，也能分走预算</p>
+<p>护城河有限。内地业务守得较好，海外转弱，整体趋势还难判断。对手可以签别的艺术家，用毛绒挂件、拼装玩具或联名产品争夺同一笔可选消费。TOP TOY 的搪胶毛绒一年从约 137 万件增至 2,833 万件，确认均价从 46.7 元降到 38.9 元，单件毛利从 16.31 元降到 12.52 元。供给能很快增加，渠道和产品组合也会改变均价。<sup><a href="#ref14" aria-label="出处 14">14</a></sup></p>
+<table class="stack nums"><thead><tr><th>年度</th><th>泡泡玛特毛利率</th><th>泡泡玛特净利率</th><th>TOP TOY 毛利率</th><th>TOP TOY 净利率</th></tr></thead><tbody>
+<tr><th>2023</th><td data-title="泡泡玛特毛利率"><span>61.3%</span></td><td data-title="泡泡玛特净利率"><span>17.3%</span></td><td data-title="TOP TOY 毛利率"><span>31.4%</span></td><td data-title="TOP TOY 净利率"><span>14.5%</span></td></tr>
+<tr><th>2024</th><td data-title="泡泡玛特毛利率"><span>66.8%</span></td><td data-title="泡泡玛特净利率"><span>25.4%</span></td><td data-title="TOP TOY 毛利率"><span>32.7%</span></td><td data-title="TOP TOY 净利率"><span>15.4%</span></td></tr>
+<tr><th>2025</th><td data-title="泡泡玛特毛利率"><span>72.1%</span></td><td data-title="泡泡玛特净利率"><span>35.1%</span></td><td data-title="TOP TOY 毛利率"><span>32.1%</span></td><td data-title="TOP TOY 净利率"><span>2.8%</span></td></tr></tbody></table>
+<p class="note">净利率用合并全年利润除以收入。TOP TOY 采用单独申请稿口径，2025 年受股份支付、优先股赎回负债变化等影响，调整后净利率约 14.6%。其潮玩产品 58.6% 的收入经线下分销，零售商还要分走毛利。不能把毛利差全归功于品牌。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref14" aria-label="出处 14">14</a></sup></p>
+<h3>三家对手分别能抢走哪笔生意</h3><table class="stack"><thead><tr><th scope="col">对手</th><th scope="col">2025 年的经营结果</th><th scope="col">对泡泡玛特的启示</th></tr></thead><tbody>
+<tr><th scope="row">TOP TOY</th><td data-title="2025 年的经营结果"><span>毛利率 32.1%。搪胶毛绒放量，单件毛利下降。<sup><a href="#ref14" aria-label="出处 14">14</a></sup></span></td><td data-title="对泡泡玛特的启示"><span>同类货架和产品最接近。要看泡泡玛特能否守住同款的原价销量。</span></td></tr>
+<tr><th scope="row">Funko</th><td data-title="2025 年的经营结果"><span>净销售额从 10.5 亿降至 9.08 亿美元，毛利率从 41.4% 降至 38.7%。<a href="https://www.sec.gov/Archives/edgar/data/1704711/000170471126000018/ex-99131226.htm" target="_blank" rel="noreferrer">SEC 存档</a><sup><a href="#ref36" aria-label="出处 36">36</a></sup></span></td><td data-title="对泡泡玛特的启示"><span>也靠流行文化角色争夺收藏预算。需求回落时，要同时追踪折扣和库存。</span></td></tr>
+<tr><th scope="row">美泰 Mattel</th><td data-title="2025 年的经营结果"><span>净销售额 53.48 亿美元，同比降 1%，毛利率 48.7%，下降 2.1 个百分点。<a href="https://www.sec.gov/Archives/edgar/data/63276/000162828026006840/matq42025earningsrelease.htm" target="_blank" rel="noreferrer">SEC 存档</a><sup><a href="#ref37" aria-label="出处 37">37</a></sup></span></td><td data-title="对泡泡玛特的启示"><span>玩具品类更广，主要比较礼品预算和老品牌寿命。集团毛利率不能代表单个潮玩系列。</span></td></tr>
+</tbody></table>
+<p class="note">三家公司产品、渠道和核算范围不同。这里只比较竞争方式，不能凭毛利率给品牌强弱排序。</p><div class="newpage"><h3>同一轮竞争，两个市场的结果不同</h3>
+<p>2026 年上半年，泡泡玛特内地实体零售店从上年同期 409 家增至 419 家，收入从 36.48 亿增至 54.27 亿元。同期 TOP TOY 内地门店成交额从 7.95 亿增至 8.96 亿元，销量增加，平均售价从 56.1 元降至 52.2 元。成交额与会计收入不能相除计算份额。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref15" aria-label="出处 15">15</a></sup></p>
+<p>美洲零售店从 41 家增至 86 家，零售店收入增长 22.5%，线上收入下滑 45.6%。半年收入除以期末店数，每店从约 1,797 万降到 1,050 万元。新店营业时间较短，单凭这个数字不能推断同店销售额。同期中国分部业绩率由 48.1% 升至 53.0%，海外从 44.1% 降到 30.3%，均未分摊部分总部开支。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<p>中国分部包括港澳台。2026 年上半年集团销售端租赁相关支出增长 43.3%，人员福利开支增长 45.7%，都快于收入。若门店为线上增长承担了展示和获客成本，应合并看当地线上线下的利润。美洲线上线下合计也未补回流失的收入。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p><h3>授权的边界</h3>
+<p>招股书显示，截至 2020 年 6 月，THE MONSTERS 潮玩全球开发权独家，中国销售权独家，其他地区销售权非独家，协议剩 9 年 10 个月。按旧约推至约 2030 年 4 月。现行续约期和分成未核实。2026 年上半年自主产品占收入 99.3%，其中也包括艺术家和授权产品。<sup><a href="#ref13" aria-label="出处 13">13</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<p class="note">能持续把角色做成畅销品、同时掌握零售终端，是现有优势。成熟店同款净价与销量能否经受竞争、替代者复制全部渠道要花几年和多少钱，公开样本没有答案。基准估值假定分部利润率逐年回落。</p>
+</div></section>
+<section id="culture" class="chapter" aria-labelledby="title-culture">
+<div class="folio">第 04 章</div><h2 id="title-culture">企业文化</h2><p class="statement">英国门店因排队风险停售，上海一笔 99 元的退货纠纷却打到二审。</p>
+<p>看企业文化，我更在意顾客和公司利益冲突时，谁承担了损失。以下按事件时间或披露时间排列。</p><table class="stack"><thead><tr><th scope="col">时间与事件</th><th scope="col">做了什么，哪里出了错</th><th scope="col">后续处理与证据边界</th></tr></thead><tbody>
+<tr><th scope="row">2016 年<br>设计资源转向潮玩</th><td data-title="做了什么，哪里出了错"><span>签下 MOLLY 等角色后，公司把设计人手转向这类产品，缩减企业定制业务。<sup><a href="#ref34" aria-label="出处 34">34</a></sup></span></td><td data-title="后续处理与证据边界"><span>设计资源有了明确取舍。定制业务缩减的机会成本没有单独披露，也不能把后来的增长全算在这次决策上。</span></td></tr>
+<tr><th scope="row">2020 年 12 月<br>拆封后再卖</th><td data-title="做了什么，哪里出了错"><span>公司调查后承认，门店把拆过的盲盒再次出售。顾客付了盲盒的钱，却无法确认盒子是否被挑选过。<sup><a href="#ref38" aria-label="出处 38">38</a></sup></span></td><td data-title="后续处理与证据边界"><span>公司称已辞退涉事员工、联系顾客并启动巡店。未查到后续抽检的覆盖率和结果。</span></td></tr>
+<tr><th scope="row">2021 年 12 月<br>长袜成分标错</th><td data-title="做了什么，哪里出了错"><span>商品详情写含棉 97%，检测报告不支持这一比例。监管部门责令停止违法行为，罚款 20 万元。<sup><a href="#ref39" aria-label="出处 39">39</a></sup></span></td><td data-title="后续处理与证据边界"><span>公司归因于运营失误。记者复查时页面列出了三种成分，未标比例。其他商品如何复核，报道没有交代。</span></td></tr>
+<tr><th scope="row">2025 年 5 月至 8 月<br>英国门店排队</th><td data-title="做了什么，哪里出了错"><span>英国团队因排队安全风险，暂停在门店出售 THE MONSTERS 毛绒。<sup><a href="#ref17" aria-label="出处 17">17</a></sup></span></td><td data-title="后续处理与证据边界"><span>8 月，曼彻斯特新店对四款热门产品采用每周抽签。公司暂时放弃了现场成交的机会，线上是否补回未知。<sup><a href="#ref18" aria-label="出处 18">18</a></sup></span></td></tr>
+<tr><th scope="row">2025 年 10 月<br>瑕疵玩偶退货</th><td data-title="做了什么，哪里出了错"><span>上海门店接受图片或开箱视频。公司曾同意先寄回再换，双方对顺序有分歧。诉讼中公司又以缺少视频抗辩。<sup><a href="#ref19" aria-label="出处 19">19</a></sup></span></td><td data-title="后续处理与证据边界"><span>二审维持退货退款。99 元的纠纷暴露了公示和执行的差距。单个案件无法说明多少顾客有相同遭遇。</span></td></tr>
+<tr><th scope="row">2025 年全年<br>客服权限</th><td data-title="做了什么，哪里出了错"><span>公司称扩大了客服权限、简化退换货，19,279 次市场监管投诉全部结案。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td><td data-title="后续处理与证据边界"><span>结案后有多少顾客收到退款、等了多久、同类瑕疵是否减少，公司没有逐项披露。</span></td></tr>
+<tr><th scope="row">2026 年<br>未成年人提示</th><td data-title="做了什么，哪里出了错"><span>长沙记者在一台售货机上看到未成年人提示，付款时没有单独验龄。<sup><a href="#ref20" aria-label="出处 20">20</a></sup></span></td><td data-title="后续处理与证据边界"><span>这条记录只涉及一台设备，未证实向未成年人违规销售。还需核查不同门店的执行和退款记录。</span></td></tr>
+</tbody></table>
+<p><strong>判断仍是证据不足。</strong>部分失误已有处罚或判决，也有公司主动放弃销售的记录。要判断管理层是否真正改过，应抽查不同门店同类问题的复发率、退款耗时和实际赔付。</p></section>
+<section id="management" class="chapter" aria-labelledby="title-management">
+<div class="folio">第 05 章</div><h2 id="title-management">管理层</h2><p class="statement">四位负责人各管什么，承诺兑现了吗？</p>
+<p>董事和高管分工取自年报与中报。个人访谈只用来了解判断依据。董事会和公司共同作出的决定，按公司行为记录。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p><table class="stack"><thead><tr><th scope="col">负责人</th><th scope="col">分工与经历</th><th scope="col">公开说法和可核查的结果</th></tr></thead><tbody>
+<tr><th scope="row">王宁<br>董事长、行政总裁</th><td data-title="分工与经历"><span>2010 年 10 月创办泡泡玛特，负责集团战略和管理。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td><td data-title="公开说法和可核查的结果"><span>2026 年 5 月刊出的访谈里，他提到海外团队承受的压力，希望尽快达到国内的运营标准。2026 年上半年海外分部业绩率降到 30.3%，接下来要看成熟店能否改善。<sup><a href="#ref40" aria-label="出处 40">40</a> <a href="#ref8" aria-label="出处 8">8</a></sup></span></td></tr>
+<tr><th scope="row">司德<br>首席运营官</th><td data-title="分工与经历"><span>2015 年 3 月任品牌总监，现负责集团运营及内地业务。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td><td data-title="公开说法和可核查的结果"><span>2019 年谈到前一年在上海、北京办潮玩展，希望玩家有机会交流。活动能把人聚在一起，是否带来跨年复购，还缺同一批会员的记录。<sup><a href="#ref43" aria-label="出处 43">43</a> <a href="#ref8" aria-label="出处 8">8</a></sup></span></td></tr>
+<tr><th scope="row">文德一<br>首席增长官</th><td data-title="分工与经历"><span>曾在 CJ 从事全球业务规划，2018 年 8 月加入，负责港澳台和海外业务。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td><td data-title="公开说法和可核查的结果"><span>2024 年受访时谈到先借渠道商接触市场，再用快闪和机器人商店试水，随后开直营店。美洲店数从 41 家增到 86 家，线上收入却下降，需看新增门店能否收回投入。<sup><a href="#ref42" aria-label="出处 42">42</a> <a href="#ref8" aria-label="出处 8">8</a></sup></span></td></tr>
+<tr><th scope="row">杨镜冰<br>首席财务官</th><td data-title="分工与经历"><span>2017 年 8 月加入，负责集团财务管理。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td><td data-title="公开说法和可核查的结果"><span>这次未找到足以核实其个人决策过程的访谈。可以核查公司披露的回购成本、基金回款和关联采购定价，不能据此推断是他个人拍板。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a> <a href="#ref24" aria-label="出处 24">24</a></sup></span></td></tr>
+</tbody></table>
+
+<h3>访谈原文和视频</h3>
+<div class="reading"><p><a href="https://finance.sina.com.cn/stock/companyt/2026-05-07/doc-inhwzrtk7768451.shtml" target="_blank" rel="noreferrer">2026-05-07　李翔再访王宁 · 海外运营与团队管理</a><sup><a href="#ref40" aria-label="出处 40">40</a></sup></p><p><a href="https://tv.cctv.com/2026/03/28/VIDETH3qW2kpyiDOiu487F0D260328.shtml" target="_blank" rel="noreferrer">2026-03-28　央视《对话》· 王宁谈潮玩和全球 IP 布局（视频）</a><sup><a href="#ref41" aria-label="出处 41">41</a></sup></p><p><a href="https://www.nusembanews.com/?p=26110" target="_blank" rel="noreferrer">2024-01-04　新加坡国立大学中文 EMBA · 文德一谈出海顺序</a><sup><a href="#ref42" aria-label="出处 42">42</a></sup></p><p><a href="https://www.ebrun.com/20190110/316194.shtml" target="_blank" rel="noreferrer">2019-01-10　亿邦动力 · 司德谈上海和北京的潮玩展</a><sup><a href="#ref43" aria-label="出处 43">43</a></sup></p></div>
+<p class="note">日期为刊发或播出日。表中概述受访者的说法，视频只作延伸阅读。</p>
+<div class="newpage"><h3>管理层如何使用股东的钱</h3>
+<p>回购均价高于本次估值。基金最终能收回多少钱，关联采购的价格是否公允，都还没查清。单凭回购价格，我无法判断管理层长期使用资金的能力。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a> <a href="#ref24" aria-label="出处 24">24</a> <a href="#ref25" aria-label="出处 25">25</a></sup></p>
+<table class="stack"><thead><tr><th>决策</th><th>已经发生</th><th>股东还需要知道</th></tr></thead><tbody>
+<tr><th>分红与回购</th><td data-title="已经发生"><span>上半年实际派息 31.49 亿元，每股 2.3817 元。年内至 12 月 18 日累计购回 2,399 万股，约 35.07 亿港元。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a> <a href="#ref24" aria-label="出处 24">24</a> <a href="#ref25" aria-label="出处 25">25</a></sup></span></td><td data-title="股东还需要知道"><span>年内均价约 146.20 港元，高于三种情景的估值。按本模型，留存现金或分红更有利。注销股数本身不能证明回购划算。</span></td></tr>
+<tr><th>收购与基金</th><td data-title="已经发生"><span>2025 年以 1.12 亿元买下新加坡合营公司余下 50%，旧股权产生 0.42 亿元重估收益。2026 年上半年新增私募股权基金投资 2.71 亿元。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></span></td><td data-title="股东还需要知道"><span>重估收益不重复。基金期末账面 4.60 亿元，另承诺 0.75 亿元。尚未核实退出回款，模型不计基金增值。</span></td></tr>
+<tr><th>关联采购</th><td data-title="已经发生"><span>向联营企业采购商品，2024 年 14.25 亿、2025 年 38.08 亿、2026 年上半年 11.55 亿元。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></span></td><td data-title="股东还需要知道"><span>未取得同规格第三方报价。独董对葩趣互娱合约的审查不涵盖所有采购。现有证据不足以认定利益输送。<sup><a href="#ref5" aria-label="出处 5">5</a></sup></span></td></tr>
+</tbody></table>
+<p>王宁兼任董事长和行政总裁，6 月末披露权益 49.14%，含视作拥有的权益。10 月授出 140,431 份员工奖励，第 2 至第 4 周年分批归属，附个人考核及追索条款。考核如何反映顾客损失和资本回报仍不清楚。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref22" aria-label="出处 22">22</a></sup></p>
+<p>管理层是否值得长期托付，我还不能下结论。最有说服力的证据，是同一批海外门店在热度消退后仍能赚钱，公司也能说明每次大额投资实际收回了多少钱。</p></div></section>
+<section id="ledger" class="chapter" aria-labelledby="title-ledger">
+<div class="folio">第 06 章</div><h2 id="title-ledger">经营记录</h2><p class="statement">2016 年还在亏损，2022 年经受了停业考验，2025 年利润大增。</p>
+<h3>2016 至 2020 年，扭亏后能收到多少钱</h3><table class="stack nums tight"><thead><tr><th scope="col">期间</th><th scope="col">收入</th><th scope="col">净利润</th><th scope="col">经营净现金</th><th scope="col">余现</th><th scope="col">应收天数</th><th scope="col">存货天数</th></tr></thead><tbody>
+<tr><th scope="row">2016 <sup><a href="#ref34" aria-label="出处 34">34</a></sup></th><td data-title="收入"><span>0.881</span></td><td data-title="净利润"><span>−0.300</span></td><td data-title="经营净现金"><span>−0.091</span></td><td data-title="余现"><span>−0.162</span></td><td data-title="应收天数"><span>约 11</span></td><td data-title="存货天数"><span>约 95</span></td></tr>
+<tr><th scope="row">2017 <sup><a href="#ref13" aria-label="出处 13">13</a> <a href="#ref35" aria-label="出处 35">35</a></sup></th><td data-title="收入"><span>1.581</span></td><td data-title="净利润"><span>0.016</span></td><td data-title="经营净现金"><span>0.155</span></td><td data-title="余现"><span>−0.164</span></td><td data-title="应收天数"><span>8</span></td><td data-title="存货天数"><span>49</span></td></tr>
+<tr><th scope="row">2018 <sup><a href="#ref13" aria-label="出处 13">13</a> <a href="#ref35" aria-label="出处 35">35</a></sup></th><td data-title="收入"><span>5.145</span></td><td data-title="净利润"><span>0.995</span></td><td data-title="经营净现金"><span>1.750</span></td><td data-title="余现"><span>0.930</span></td><td data-title="应收天数"><span>7</span></td><td data-title="存货天数"><span>45</span></td></tr>
+<tr><th scope="row">2019 <sup><a href="#ref13" aria-label="出处 13">13</a> <a href="#ref35" aria-label="出处 35">35</a></sup></th><td data-title="收入"><span>16.834</span></td><td data-title="净利润"><span>4.511</span></td><td data-title="经营净现金"><span>5.029</span></td><td data-title="余现"><span>3.096</span></td><td data-title="应收天数"><span>6</span></td><td data-title="存货天数"><span>46</span></td></tr>
+<tr><th scope="row">2020 <sup><a href="#ref35" aria-label="出处 35">35</a></sup></th><td data-title="收入"><span>25.135</span></td><td data-title="净利润"><span>5.233</span></td><td data-title="经营净现金"><span>7.034</span></td><td data-title="余现"><span>3.318</span></td><td data-title="应收天数"><span>9</span></td><td data-title="存货天数"><span>78</span></td></tr>
+</tbody></table>
+
+<p class="note">单位为人民币亿元，早期保留三位小数。2016 年取新三板挂牌主体北京泡泡玛特文化创意股份有限公司的合并数据，当年计入约 1,650 万元股份支付。当年应收和存货天数分别按 365 除以 32.40 和 3.84 估算。2017 年起取港股集团招股书及年报。两段合并范围和准则有差异，不计算十年复合增速。<sup><a href="#ref34" aria-label="出处 34">34</a> <a href="#ref13" aria-label="出处 13">13</a> <a href="#ref35" aria-label="出处 35">35</a></sup></p>
+<p class="note">余现指经营净现金扣除购建长期资产支出后的余额。2017 年起另扣筹资活动中的租赁付款。2017 年有了微利，扣完这两项仍差约 1,638 万元，2018 年才转正。<sup><a href="#ref34" aria-label="出处 34">34</a> <a href="#ref13" aria-label="出处 13">13</a> <a href="#ref35" aria-label="出处 35">35</a></sup></p>
+<h3>2021 至 2025 年，复购和周转跟上了吗</h3>
+<p class="note">以下按集团披露列示，末行单列 2026 年上半年，不计入十个完整年度。各年经营净现金见下一章。</p>
+<table class="stack nums tight"><thead><tr><th>期间</th><th>收入</th><th>净利润</th><th>复购率</th><th>应收天数</th><th>存货天数</th><th>资本回报</th></tr></thead><tbody>
+<tr><th>2021 <sup><a href="#ref1" aria-label="出处 1">1</a></sup></th><td data-title="收入"><span>44.91</span></td><td data-title="净利润"><span>8.55</span></td><td data-title="复购率"><span>56.5%</span></td><td data-title="应收天数"><span>10</span></td><td data-title="存货天数"><span>128</span></td><td data-title="资本回报"><span>45.3%</span></td></tr>
+<tr><th>2022 <sup><a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a></sup></th><td data-title="收入"><span>46.17</span></td><td data-title="净利润"><span>4.76</span></td><td data-title="复购率"><span>50.7%</span></td><td data-title="应收天数"><span>15</span></td><td data-title="存货天数"><span>156</span></td><td data-title="资本回报"><span>12.9%</span></td></tr>
+<tr><th>2023 <sup><a href="#ref3" aria-label="出处 3">3</a></sup></th><td data-title="收入"><span>63.01</span></td><td data-title="净利润"><span>10.89</span></td><td data-title="复购率"><span>50.0%</span></td><td data-title="应收天数"><span>15</span></td><td data-title="存货天数"><span>133</span></td><td data-title="资本回报"><span>27.1%</span></td></tr>
+<tr><th>2024 <sup><a href="#ref4" aria-label="出处 4">4</a> <a href="#ref5" aria-label="出处 5">5</a></sup></th><td data-title="收入"><span>130.38</span></td><td data-title="净利润"><span>33.08</span></td><td data-title="复购率"><span>49.4%</span></td><td data-title="应收天数"><span>11</span></td><td data-title="存货天数"><span>102</span></td><td data-title="资本回报"><span>91.0%</span></td></tr>
+<tr><th>2025 <sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></th><td data-title="收入"><span>371.20</span></td><td data-title="净利润"><span>130.12</span></td><td data-title="复购率"><span>55.7%</span></td><td data-title="应收天数"><span>7</span></td><td data-title="存货天数"><span>123</span></td><td data-title="资本回报"><span>163.2%</span></td></tr>
+<tr class="em"><th>2026 上半年 <sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></th><td data-title="收入"><span>171.73</span></td><td data-title="净利润"><span>51.00</span></td><td data-title="复购率"><span>51.6%</span></td><td data-title="应收天数"><span>8</span></td><td data-title="存货天数"><span>201</span></td><td data-title="资本回报"><span>未年化</span></td></tr></tbody></table>
+<p class="note">复购为公司各期披露的会员指标，不能等同全球复购。收入已扣销售折扣及相关税费，缺同一顾客、相同款式的成交序列。2025 年改用含港澳台的中国分部，并重列 2024 比较数。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<p>2022 年，232 家零售店曾阶段性停业，公司促销、生产工艺更复杂，广告及营销开支增长 48.1%，自主产品毛利率从 64.7% 降到 59.7%。2023 年通过调整设计、集中采购等恢复到 63.4%。这段记录验证了逆风时仍有余钱，尚未验证今天的全球店网能否承受同样压力。<sup><a href="#ref2" aria-label="出处 2">2</a> <a href="#ref3" aria-label="出处 3">3</a></sup></p>
+<h3>常态资本回报能覆盖资金成本吗</h3>
+<p class="note">粗算 ROIC＝剔除其他收入、其他净损益的经营利润 × 75% ÷ 期初期末平均投入资本。资本取总权益加借款及租赁负债，减现金等价物与定存，再留收入的 10% 作周转。2020 至 2025 年末分别约 9.94、26.26、31.27、32.40、35.33、120.01 亿元。若留 20%，2022 年约 11.1%。IP 培育费用化和投入滞后会抬高高峰读数。以本次估算的人民币无杠杆资金成本 6.62% 至 7.33% 对照，另压到 11% 检验。该区间只作跨年统一参照，未逐年还原历史资本成本。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref28" aria-label="出处 28">28</a> <a href="#ref29" aria-label="出处 29">29</a> <a href="#ref30" aria-label="出处 30">30</a></sup></p></section>
+<section id="cash" class="chapter" aria-labelledby="title-cash">
+<div class="folio">第 07 章</div><h2 id="title-cash">利润与现金流</h2><p class="statement">2022 年利润下滑，经营现金反而增加。2025 年利润大涨，备货用去了更多现金。</p>
+<h3>扣掉扩张支出和租赁付款后还剩多少</h3>
+<table class="stack nums tight"><thead><tr><th>期间</th><th>净利润</th><th>经营净现金</th><th>资本开支</th><th>租赁付款¹</th><th>余现</th><th>派息</th><th>购回</th><th>每股²</th></tr></thead><tbody>
+<tr><th>2021 <sup><a href="#ref1" aria-label="出处 1">1</a></sup></th><td data-title="净利润"><span>8.55</span></td><td data-title="经营净现金"><span>7.79</span></td><td data-title="资本开支"><span>3.34</span></td><td data-title="租赁付款¹"><span>2.20</span></td><td data-title="余现"><span>2.25</span></td><td data-title="派息"><span>2.09</span></td><td data-title="购回"><span>0</span></td><td data-title="每股²"><span>0.16</span></td></tr>
+<tr><th>2022 <sup><a href="#ref2" aria-label="出处 2">2</a></sup></th><td data-title="净利润"><span>4.76</span></td><td data-title="经营净现金"><span>8.91</span></td><td data-title="资本开支"><span>3.48</span></td><td data-title="租赁付款¹"><span>3.23</span></td><td data-title="余现"><span>2.20</span></td><td data-title="派息"><span>2.20</span></td><td data-title="购回"><span>6.34</span></td><td data-title="每股²"><span>0.16</span></td></tr>
+<tr><th>2023 <sup><a href="#ref3" aria-label="出处 3">3</a></sup></th><td data-title="净利润"><span>10.89</span></td><td data-title="经营净现金"><span>19.91</span></td><td data-title="资本开支"><span>3.92</span></td><td data-title="租赁付款¹"><span>3.85</span></td><td data-title="余现"><span>12.13</span></td><td data-title="派息"><span>1.22</span></td><td data-title="购回"><span>3.34</span></td><td data-title="每股²"><span>0.90</span></td></tr>
+<tr><th>2024 <sup><a href="#ref4" aria-label="出处 4">4</a></sup></th><td data-title="净利润"><span>33.08</span></td><td data-title="经营净现金"><span>49.54</span></td><td data-title="资本开支"><span>5.17</span></td><td data-title="租赁付款¹"><span>5.05</span></td><td data-title="余现"><span>39.32</span></td><td data-title="派息"><span>3.78</span></td><td data-title="购回"><span>0.78</span></td><td data-title="每股²"><span>2.80</span></td></tr>
+<tr><th>2025 <sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></th><td data-title="净利润"><span>130.12</span></td><td data-title="经营净现金"><span>108.65</span></td><td data-title="资本开支"><span>11.72</span></td><td data-title="租赁付款¹"><span>6.08</span></td><td data-title="余现"><span>90.85</span></td><td data-title="派息"><span>10.83</span></td><td data-title="购回"><span>0</span></td><td data-title="每股²"><span>6.64</span></td></tr>
+<tr class="em"><th>2026 上半年 <sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></th><td data-title="净利润"><span>51.00</span></td><td data-title="经营净现金"><span>36.37</span></td><td data-title="资本开支"><span>7.24</span></td><td data-title="租赁付款¹"><span>5.03</span></td><td data-title="余现"><span>24.10</span></td><td data-title="派息"><span>31.49</span></td><td data-title="购回"><span>15.46</span></td><td data-title="每股²"><span>1.77</span></td></tr></tbody></table>
+<p class="note">¹ 余现指扣除租金后的集团自由现金流。用经营净现金减去购建固定和无形资产的支出，再减筹资活动中的租赁付款。派息与购回列当期实付，未从余现重复扣除。各列独立四舍五入。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref4" aria-label="出处 4">4</a> <a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p>
+<p class="note">² 历史每股代理数（元）＝（余现＋净借款－少数股东损益）÷ 摊薄加权亿股。依次为 13.788、13.665、13.405、13.321、13.331、13.279 亿股。2023 年并购承接 0.15 亿借款未收到借款现金，2024 年还本扣一次，其余期间净借款现金为零。未扣收购对价，少数股东实际分红另列于报表。<sup><a href="#ref1" aria-label="出处 1">1</a> <a href="#ref3" aria-label="出处 3">3</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<h3>经营现金与净利润为什么不同</h3><table class="stack"><thead><tr><th scope="col">期间</th><th scope="col">经营净现金减净利润</th><th scope="col">当年主要原因</th></tr></thead><tbody>
+<tr><th scope="row">2021 <sup><a href="#ref1" aria-label="出处 1">1</a></sup></th><td data-title="经营净现金减净利润"><span>−0.76 亿</span></td><td data-title="当年主要原因"><span>零售店收入从 10.02 亿增至 16.73 亿。折旧摊销加回 4.35 亿，存货多占 5.65 亿，贸易应付增加 1.58 亿。扣完资本开支和租金剩 2.25 亿。</span></td></tr>
+<tr><th scope="row">2022 <sup><a href="#ref2" aria-label="出处 2">2</a></sup></th><td data-title="经营净现金减净利润"><span>+4.15 亿</span></td><td data-title="当年主要原因"><span>停业和促销拖累利润。折旧摊销加回 6.05 亿，存货新增占款降至 0.82 亿，比上年少 4.83 亿。经营现金增加 1.12 亿，资本开支与租金多花 1.17 亿，余现几乎持平。</span></td></tr>
+<tr><th scope="row">2023 <sup><a href="#ref3" aria-label="出处 3">3</a></sup></th><td data-title="经营净现金减净利润"><span>+9.02 亿</span></td><td data-title="当年主要原因"><span>内地零售店收入增长 46.6%，集团毛利率回升至 61.3%。折旧摊销加回 6.69 亿，库存只多占 0.30 亿。贸易及其他应付款合计增加 2.88 亿，这部分现金以后还要付出去。</span></td></tr>
+<tr><th scope="row">2024 <sup><a href="#ref4" aria-label="出处 4">4</a></sup></th><td data-title="经营净现金减净利润"><span>+16.46 亿</span></td><td data-title="当年主要原因"><span>THE MONSTERS 收入从 3.68 亿增至 30.41 亿，集团毛利率升至 66.8%。折旧摊销加回 8.63 亿。备货多占 6.34 亿，应付货款、授权费和其他应付款合计多了 10.80 亿。</span></td></tr>
+<tr><th scope="row">2025 <sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></th><td data-title="经营净现金减净利润"><span>−21.47 亿</span></td><td data-title="当年主要原因"><span>THE MONSTERS 收入增至 141.61 亿，利润随销售放大。存货、贸易应收、预付及其他应收分别多占 39.32 亿、4.43 亿和 8.21 亿。各项应付增加 16.76 亿，没能补上缺口。</span></td></tr>
+</tbody></table>
+<p class="note">差额按上表列示值相减。折旧摊销包括设备、无形资产和使用权资产，本期计入费用但不直接付现。税款等也会影响差额。下文用 2025 年逐项核对。</p>
+<div class="newpage"><h3>2026 年上半年，税款解释了大半降幅</h3>
+<figure><div class="duo"><div class="mini"><strong>2025 上半年</strong><div class="bar b1"><span>实际付税</span><div><i style="width:93.438765%"></i></div><b>53.39</b></div><div class="bar b2"><span>改用即期税</span><div><i style="width:85.179885%"></i></div><b>48.67</b></div></div><div class="mini"><strong>2026 上半年</strong><div class="bar b1"><span>实际付税</span><div><i style="width:42.18018%"></i></div><b>24.10</b></div><div class="bar b2"><span>改用即期税</span><div><i style="width:68.30761%"></i></div><b>39.03</b></div></div></div><figcaption>集团扣除资本开支及筹资租赁付款后的现金。上排按实际支付，下排把实付所得税替换为同期即期所得税费用，以分离缴税时间差。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></figcaption></figure>
+<p>2026 年上半年实缴所得税 32.20 亿元，高于当期即期税的 17.27 亿元。上年同期实付 11.90 亿元，低于即期税 16.62 亿元。两期都替换后，余现同比下降 19.8%，按实付税款算则下降 54.9%。这项调整只帮助比较两期，公司确实付出了现金。同期应收周转由 10 天降到 8 天，应付周转由 73 天降到 48 天，供应商给的周转空间也变小了。<sup><a href="#ref7" aria-label="出处 7">7</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<h3>2025 年的 130.12 亿元利润去了哪里</h3>
+<table class="stack nums"><thead><tr><th>现金流量表及附注 34 <sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></th><th>增减</th><th>余额</th></tr></thead><tbody>
+<tr><th>合并净利润加回所得税费用</th><td data-title="增减"><span>+40.25</span></td><td data-title="余额"><span>170.37</span></td></tr>
+<tr><th>固定资产、无形资产及使用权折摊</th><td data-title="增减"><span>+11.18</span></td><td data-title="余额"><span>181.55</span></td></tr>
+<tr><th>汇兑、股酬、金融损益等净调整</th><td data-title="增减"><span>+1.00</span></td><td data-title="余额"><span>182.55</span></td></tr>
+<tr><th>营运资金和受限存款增加</th><td data-title="增减"><span>−35.50</span></td><td data-title="余额"><span>147.05</span></td></tr>
+<tr><th>收息 2.38，实缴所得税 40.77</th><td data-title="增减"><span>−38.40</span></td><td data-title="余额"><span>108.65</span></td></tr>
+<tr class="em"><th>固定资产 9.85、无形 1.86、筹资租金 6.08</th><td data-title="增减"><span>−17.80</span></td><td data-title="余额"><span>90.85</span></td></tr></tbody></table>
+<p class="note">存货占款增加 39.32 亿元，部分由应付等抵消。2025 年即期税 56.31 亿元，替换后该年余现降至 75.31 亿元。年末集团内部销售未实现利润对应递延税资产 16.03 亿元，未当作可分现金。<sup><a href="#ref6" aria-label="出处 6">6</a></sup></p>
+<h3>截至 2026 年 6 月的连续十二个月</h3>
+<p>用上年全年加本年上半年减上年上半年，得到余现 61.56 亿。替换即期税后为 65.67 亿，再粗扣利息 1.39 亿、政府补贴 2.67 亿、少数股东净利 1.91 亿和股酬约 1.12 亿，得到<b>约 58.59 亿元</b>。这是含全部扩张支出的核对数，还没覆盖三季度。利息与补贴按税前额扣，略偏谨慎。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<p class="note">股酬按附注含供应商口径，中报员工 0.555 亿、供应商 0.074 亿，权益变动表单行仅 0.555 亿，差异不足 0.08 亿。少数股东损益为近似分摊，半年实付少数股东股息 1.85 亿元，不再重复扣。半年末现金按期初、经营、投资、筹资和汇兑依次核对为 137.75＋36.37＋6.73−53.82−2.61＝124.42 亿元。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+</div></section>
+<section id="risk" class="chapter" aria-labelledby="title-risk">
+<div class="folio">第 08 章</div><h2 id="title-risk">最强反证</h2><p class="statement">如果新品只能把顾客从一个角色引到另一个角色，多开店反而可能减少每股现金。</p>
+<p>最不利的解释是，2025 年集中释放了一批收藏需求。2026 年上半年，星星人贡献了集团约七成新增收入，存货周转却拉长到 201 天。第三季度集团收入又同比下降 45% 至 50%。如果老款要降价、新款要备货、店租照付，原本迅速回款的零售生意会连续吃掉现金。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref11" aria-label="出处 11">11</a> <a href="#ref12" aria-label="出处 12">12</a></sup></p>
+<h3>怎样区分高基数和需求透支</h3>
+<p>只看同比跌幅容易高估问题。集团三季度收入依然高于两年前，三个老角色上半年合计也在增长。要推翻需求透支的解释，需要看到成熟店维持原价销量、库存天数和减值一起改善，经营现金回升也不靠推迟给供应商付款。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref10" aria-label="出处 10">10</a> <a href="#ref11" aria-label="出处 11">11</a></sup></p>
+<h3>也要防止低估好生意</h3>
+<p>如果同一批顾客愿意年年买，海外门店又能带动当地线上复购，新增收入可能只需很少的资本。那时应按成熟店的增量现金重估未来增长年限。直接用 2025 年的利润率外推，会把仍待验证的判断当成事实。</p></section>
+<section id="model" class="chapter" aria-labelledby="title-model">
+<div class="folio">第 09 章</div><h2 id="title-model">估值假设与再投资</h2><p class="statement">恢复到什么程度，才算正常年份？</p>
+<p>2026 年第三季度收入同比下降 45% 至 50%。把上一年增长 245% 至 250% 连乘，集团比 2024 年同期仍高 72.5% 至 92.5%。亚太（不含中国）同期只剩两年前的 81.0% 至 96.3%。TOP TOY 同季对外收入也下降约 12.5%，两家公司不足以代表整个行业。<sup><a href="#ref10" aria-label="出处 10">10</a> <a href="#ref11" aria-label="出处 11">11</a> <a href="#ref16" aria-label="出处 16">16</a></sup></p>
+<p>假设整个下半年的同比跌幅与三季度相同。中国收入约为 122.01＋（208.52−82.83）×72.5%＝213.13 亿元。海外用各地区跌幅近似取上年三成，49.72＋（162.68−55.93）×30%＝81.75 亿元。两地合计约 295 亿元。这个数只用来定量级，第四季度销售仍未知。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref11" aria-label="出处 11">11</a></sup></p>
+<p>管理层在十月电话会上称，库存从八月起下降，美国部分商品调低售价。要等年末存货、减值和毛利率，才能分辨有多少靠原价售出。模型没有单独计入电影或主题乐园的成功收益。<sup><a href="#ref12" aria-label="出处 12">12</a></sup></p>
+<h3>2027 至 2031 年三条路径</h3>
+<table class="stack"><thead><tr><th>研究假设</th><th>中国与海外收入</th><th>分部业绩率与总部开支</th></tr></thead><tbody>
+<tr><th>保守</th><td data-title="中国与海外收入"><span>首年 170 与 50，次年降至 165 与 45，随后持平。新品补不上老款衰退。</span></td><td data-title="分部业绩率与总部开支"><span>起点为 38% 与 17%，各年降 1 个百分点，末年 34% 与 13%。总部每年 18 亿。</span></td></tr>
+<tr><th>基准</th><td data-title="中国与海外收入"><span>首年 200 与 75，以后每年各增 10 与 5。内地老店守住复购，海外缓慢恢复。</span></td><td data-title="分部业绩率与总部开支"><span>起点为 45% 与 27%，各年降 1 个百分点，末年 41% 与 23%。总部从 18 亿起每年多 1 亿。</span></td></tr>
+<tr><th>恢复较快</th><td data-title="中国与海外收入"><span>首年 210 与 95，以后各增 20 与 15。多个 IP 走强，美洲线上回暖。</span></td><td data-title="分部业绩率与总部开支"><span>维持 48% 与 35%，总部从 18 亿起每年多 2 亿。给看好公司的一方留足检验空间。</span></td></tr></tbody></table>
+<p class="note">中国与海外两部门在 2024 年的业绩率约 40.0% 与 38.8%，2025 年约 50.1% 与 49.2%，2026 年上半年约 53.0% 与 30.3%。总部未分摊亏损半年 8.69 亿元。起点参考这些记录，降幅和收入增量用于检验折扣、租金及竞争压力，均为估计。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<h3>从分部业绩扣到普通股股东</h3>
+<div class="call"><p>核心经营利润＝两地收入分别乘分部业绩率，合计后扣总部开支。</p><p>年股东现金＝〔（核心经营利润 − 收入 × 0.3%）× 75% − 收入 × 1.15 ÷ 275 − 新增投入〕× 98% × 95%。</p></div>
+<p class="note">按年末收到现金。核心经营利润已扣费用化股酬、材料、渠道、短租与可变租金，不含投资损益、汇兑或补贴。0.3% 补足固定租金现金与使用权折旧差，按上半年差额 0.51 亿占收入比例取整。25% 税率接近半年有效税率 24.6%。少数权益按 2% 估算，另留 5% 作为跨境调拨成本，与个人税率无关。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<div id="capital" class="newpage"><h3>再投资与股本</h3><p class="statement">不开新店，也要花钱上新</p>
+<p>模具通常折旧 1.5 至 3 年。按截至 6 月的十二个月，把全部模具新增 3.01 亿、全部无形资产新增 1.51 亿、其余固定资产折旧 3.02 亿视为维持投入，合计 7.54 亿元。与已扣除的非租赁折摊 6.39 亿相比，还要多扣约 1.15 亿，按 275 亿收入同比例调整。实际购建支出为 15.21 亿，差额包含扩张与付款时差。<sup><a href="#ref6" aria-label="出处 6">6</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<p>2025 年收入增加 240.82 亿，营运资金及受限存款增加 35.50 亿，购建开支超过非租折摊 6.46 亿，每多 1 元收入约需 0.17 元净投入。库存周转恶化后，我将此数加倍取 0.35 元，提前一年投入。没有成熟新店的独立回报数据，这个数是压力假设。收入收缩时不计营运资金回收，保守首年额外占款 6 亿，约为半年末存货的十分之一。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a> <a href="#ref8" aria-label="出处 8">8</a></sup></p>
+<p>基准首年另投 5.25 亿，下一年核心经营利润增加 1.95 亿，折税后约 1.46 亿，相当于追加投入的 28%。这包含旧店利润变化，不能据此认定新店回报。若每增加 1 元销售要先投 0.55 元，基准估值降至 82.00 港元。若每年都要在原有假设外再花 7.67 亿维持费用，降至 74.20 港元。</p>
+<h3>账上的现金能加回多少</h3>
+<table class="stack"><thead><tr><th>项目</th><th>人民币亿元</th><th>处理依据</th></tr></thead><tbody>
+<tr><th>半年末起点</th><td data-title="人民币亿元"><span>141.64</span></td><td data-title="处理依据"><span>现金等价物 124.42，加定存 17.22。排除受限现金 2.27。无银行借款及资产抵押，租金已在逐年现金内扣。<sup><a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></span></td></tr>
+<tr><th>购回与其他索取权</th><td data-title="人民币亿元"><span>−19.04</span></td><td data-title="处理依据"><span>下半年回购 17.63 亿港元按研究汇率折约 15.08 亿，另留少数权益 2.29 亿、已承诺支出 1.67 亿。不重复扣上半年回购。<sup><a href="#ref9" aria-label="出处 9">9</a> <a href="#ref24" aria-label="出处 24">24</a> <a href="#ref25" aria-label="出处 25">25</a> <a href="#ref31" aria-label="出处 31">31</a> <a href="#ref32" aria-label="出处 32">32</a></sup></span></td></tr>
+<tr><th>经营备用金</th><td data-title="人民币亿元"><span>−70.00</span></td><td data-title="处理依据"><span>约覆盖四个月经营开销并留税款缓冲。半年按性质费用 100.65 亿，扣折摊、补租赁付款后约 97.47 亿。未假定下半年净流入。<sup><a href="#ref9" aria-label="出处 9">9</a></sup></span></td></tr>
+<tr><th>估值净加项</th><td data-title="人民币亿元"><span><b>约 50.00</b></span></td><td data-title="处理依据"><span>余下约 52.60 亿，再留 5% 调拨成本，取整为 50 亿。属于估计，未确认年末实际余额。私募基金不另加。</span></td></tr>
+</tbody></table>
+<p class="note">2025 年末内地子公司未分配盈利 201.63 亿，董事预计可见将来不大可能分派，未计相应递延预扣税。按年报，实际汇出通常涉及 10% 预扣税，符合条件时 5%。利润留在内地仍可经营。存量少数权益按账面数预留，未来 2% 只扣未来经营流量的少数份额。<sup><a href="#ref6" aria-label="出处 6">6</a></sup></p>
+<h3>分母用 13.1901 亿股</h3>
+<p class="note">年初 1,342,943,150 股，半年注销 11,220,000 股，7 月增发 56,053 股。12 月 18 日已发行 1,331,779,203 股，库存股为零，另有 12,770,000 股待注销。假设购回股全数注销，余 1,319,009,203 股。仍用已发行数，基准每股为 82.04 港元。奖励信托的存量股已经在内，未来服务成本计入费用。若再净增 1%，每股降至 82.01 港元。<sup><a href="#ref9" aria-label="出处 9">9</a> <a href="#ref21" aria-label="出处 21">21</a> <a href="#ref22" aria-label="出处 22">22</a> <a href="#ref23" aria-label="出处 23">23</a> <a href="#ref24" aria-label="出处 24">24</a></sup></p>
+</div></section>
+<section id="value" class="chapter" aria-labelledby="title-value">
+<div class="folio">第 10 章</div><h2 id="title-value">每股估值</h2><p class="statement">基准每股 82.83 港元，约七成来自终值</p><p class="note">首笔股东现金按 2027 年末收到计算。</p>
+<p>以 2026 年末近似 12 月 27 日，忽略四天差异。人民币十年国债收益率 1.5497% 加五年月度贝塔 1.14 乘中国股权风险溢价 5.07%，约为 7.33%。这是市场参数估计，未替你设个人收益目标。贝塔取 1 时约 6.62%。港股贝塔和中国风险溢价的市场范围有别，海外业务也有汇率风险。<sup><a href="#ref28" aria-label="出处 28">28</a> <a href="#ref29" aria-label="出处 29">29</a> <a href="#ref30" aria-label="出处 30">30</a></sup></p>
+<h3>每年末的收入与可分配现金</h3>
+<table class="stack nums forecast"><thead><tr><th scope="col">年度</th><th scope="col">保守收入</th><th scope="col">股东现金</th><th scope="col">基准收入</th><th scope="col">股东现金</th><th scope="col">恢复收入</th><th scope="col">股东现金</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-title="保守收入"><span>220</span></td><td data-title="股东现金"><span>31.57</span></td><td data-title="基准收入"><span>275</span></td><td data-title="股东现金"><span>57.88</span></td><td data-title="恢复收入"><span>305</span></td><td data-title="股东现金"><span>67.80</span></td></tr><tr><th scope="row">2028</th><td data-title="保守收入"><span>210</span></td><td data-title="股东现金"><span>33.83</span></td><td data-title="基准收入"><span>290</span></td><td data-title="股东现金"><span>59.15</span></td><td data-title="恢复收入"><span>340</span></td><td data-title="股东现金"><span>76.56</span></td></tr><tr><th scope="row">2029</th><td data-title="保守收入"><span>210</span></td><td data-title="股东现金"><span>32.36</span></td><td data-title="基准收入"><span>305</span></td><td data-title="股东现金"><span>60.21</span></td><td data-title="恢复收入"><span>375</span></td><td data-title="股东现金"><span>85.33</span></td></tr><tr><th scope="row">2030</th><td data-title="保守收入"><span>210</span></td><td data-title="股东现金"><span>30.90</span></td><td data-title="基准收入"><span>320</span></td><td data-title="股东现金"><span>61.07</span></td><td data-title="恢复收入"><span>410</span></td><td data-title="股东现金"><span>94.09</span></td></tr><tr><th scope="row">2031</th><td data-title="保守收入"><span>210</span></td><td data-title="股东现金"><span>29.43</span></td><td data-title="基准收入"><span>335</span></td><td data-title="股东现金"><span>66.60</span></td><td data-title="恢复收入"><span>445</span></td><td data-title="股东现金"><span>114.26</span></td></tr></tbody></table>
+<p class="note">恢复收入指“恢复较快”情景。以基准首年为例，核心经营利润为 200 × 45%＋75 × 27%−18＝92.25 亿。补足租金差、计税、扣维持差额 1.15 亿和新增投入 5.25 亿，再分摊少数权益和上划成本，得到 57.88 亿。</p>
+<table class="stack nums"><thead><tr><th scope="col">每股人民币</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">2030</th><th scope="col">2031</th></tr></thead><tbody><tr><th scope="row">保守</th><td data-title="2027"><span>2.39</span></td><td data-title="2028"><span>2.56</span></td><td data-title="2029"><span>2.45</span></td><td data-title="2030"><span>2.34</span></td><td data-title="2031"><span>2.23</span></td></tr><tr><th scope="row">基准</th><td data-title="2027"><span>4.39</span></td><td data-title="2028"><span>4.48</span></td><td data-title="2029"><span>4.57</span></td><td data-title="2030"><span>4.63</span></td><td data-title="2031"><span>5.05</span></td></tr><tr><th scope="row">恢复较快</th><td data-title="2027"><span>5.14</span></td><td data-title="2028"><span>5.80</span></td><td data-title="2029"><span>6.47</span></td><td data-title="2030"><span>7.13</span></td><td data-title="2031"><span>8.66</span></td></tr></tbody></table>
+<h3>把未来现金折回今天</h3>
+<p>逐年按 1.0733 的对应年次方折现。2032 年起按 2031 年现金持平，保留更新投入，无新增扩张投入。终值现值＝2032 年现金 ÷ 7.33% ÷ 1.0733⁵。两段现值加 50 亿得到股权价值，再除以股数与汇率。<sup><a href="#ref24" aria-label="出处 24">24</a> <a href="#ref27" aria-label="出处 27">27</a> <a href="#ref33" aria-label="出处 33">33</a></sup></p>
+<table class="stack nums val"><thead><tr><th scope="col">人民币亿元</th><th scope="col">前五年现值</th><th scope="col">终值现值</th><th scope="col">股权价值</th><th scope="col">元 / 股</th><th scope="col">港元 / 股</th></tr></thead><tbody><tr><th scope="row">保守</th><td data-title="前五年现值"><span>128.90</span></td><td data-title="终值现值"><span>281.90</span></td><td data-title="股权价值"><span>460.80</span></td><td data-title="元 / 股"><span>34.94</span></td><td data-title="港元 / 股"><span>40.84</span></td></tr><tr><th scope="row">基准</th><td data-title="前五年现值"><span>246.75</span></td><td data-title="终值现值"><span>637.89</span></td><td data-title="股权价值"><span>934.64</span></td><td data-title="元 / 股"><span>70.86</span></td><td data-title="港元 / 股"><span>82.83</span></td></tr><tr><th scope="row">恢复较快</th><td data-title="前五年现值"><span>349.77</span></td><td data-title="终值现值"><span>1094.40</span></td><td data-title="股权价值"><span>1494.16</span></td><td data-title="元 / 股"><span>113.28</span></td><td data-title="港元 / 股"><span>132.42</span></td></tr></tbody></table>
+<p class="note">以基准为例，五年股东现金的现值约 246.75 亿，终值现值 637.89 亿，占股权价值 68.2%。稳定期依赖持续更新角色和渠道。若 2032 年起只再维持 15 年、之后没有残值，每股降至 63.27 港元。</p>
+<div class="call risk"><strong>两项压力测试</strong><p>若现有现金都要留在业务内，基准每股为 78.40 港元。若仍加 50 亿，但两地业绩率每年都比基准低 5 个百分点，估值降至 69.10 港元。两项分开试算。</p></div>
+<div id="test" class="newpage"><h3>现价与敏感性分析</h3><p class="statement">141.30 港元要求公司做到什么？</p>
+<p>12 月 24 日收盘价折合每股 120.88 元人民币。用预计注销后的股数计，整家公司约需 1,594.35 亿元。按 1−报价÷基准价值计算，折让为 <b class="red">−70.6%</b>，即报价高出基准估值约七成。它不是预期跌幅。<sup><a href="#ref24" aria-label="出处 24">24</a> <a href="#ref26" aria-label="出处 26">26</a> <a href="#ref27" aria-label="出处 27">27</a></sup></p>
+<p>如果明年起股东现金永远相同，扣除 50 亿后，每年要有 113.20 亿。若前五年按基准走，2032 年起每年就要有（1,594.35−50−246.75）× 7.33% × 1.0733⁵＝<b>135.47 亿</b>。2025 年高峰期，扣除购建和租赁后的集团余现为 90.85 亿，含扩张支出，两者并非同一口径。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref6" aria-label="出处 6">6</a></sup></p>
+<h3>改变折现率或长期增长率</h3>
+<table class="nums val"><thead><tr><th scope="col">假设</th><th scope="col">保守</th><th scope="col">基准</th><th scope="col">恢复较快</th></tr></thead><tbody><tr><th scope="row">6.62% ／ 0%</th><td>44.67</td><td>91.44</td><td>147.09</td></tr><tr><th scope="row">7.33% ／ 0%</th><td>40.84</td><td>82.83</td><td>132.42</td></tr><tr><th scope="row">9.00% ／ 0%</th><td>34.21</td><td>67.96</td><td>107.11</td></tr><tr><th scope="row">11.00% ／ 0%</th><td>28.91</td><td>56.12</td><td>87.01</td></tr><tr><th scope="row">7.33% ／ 2%</th><td>49.19</td><td>102.87</td><td>167.85</td></tr><tr><th scope="row">7.33% ／ -2%</th><td>35.09</td><td>69.83</td><td>110.11</td></tr></tbody></table>
+<p class="note">首列依次为股权折现率、稳定期年增速。正增长时，2031 年起每年先投下一年新增收入的 35%，终值现金同样扣这笔投入。负增长时不计回收。其他条件固定，基准路径需长期增长约 3.83% 才能覆盖报价。该解要求企业长期保持高新增回报，可信度低于短期经营预测。</p>
+<p>最强的看多情景是 2031 年收入达到 445 亿，核心经营利润率保持约 37.6%。若此后现金每年持续增长 1%，扣除相应投入后值 147.34 港元，按现价仅折让约 4.1%。若折现率升至 9%，即使销量和利润如期恢复，这点余地也会消失。</p>
+<h3>如果增长会停，至少要持续多久？</h3>
+<p>把前五年定在恢复较快的情景。2032 年起若每年只多卖 1%，其他成本随收入同比例增加，至少要连续增长 <strong>15 年</strong>，才刚好覆盖报告采用的报价。只多增长十年就停下来，每股约值 139.21 港元。</p>
+<table class="stack nums tight"><thead><tr><th scope="col">2032 年起的假设</th><th scope="col">增长 5 年</th><th scope="col">增长 10 年</th><th scope="col">增长 15 年</th><th scope="col">覆盖报价所需年数</th></tr></thead><tbody>
+<tr><th scope="row">基准后每年增 1%</th><td data-title="增长 5 年"><span>85.04</span></td><td data-title="增长 10 年"><span>86.67</span></td><td data-title="增长 15 年"><span>87.88</span></td><td data-title="覆盖报价所需年数"><span>永续也不足</span></td></tr>
+<tr><th scope="row">基准后每年增 5%</th><td data-title="增长 5 年"><span>94.74</span></td><td data-title="增长 10 年"><span>105.41</span></td><td data-title="增长 15 年"><span>114.97</span></td><td data-title="覆盖报价所需年数"><span>33 年</span></td></tr>
+<tr><th scope="row">快速恢复后每年增 1%</th><td data-title="增长 5 年"><span>136.33</span></td><td data-title="增长 10 年"><span>139.21</span></td><td data-title="增长 15 年"><span>141.34</span></td><td data-title="覆盖报价所需年数"><span>15 年</span></td></tr>
+<tr><th scope="row">快速恢复后每年增 3%</th><td data-title="增长 5 年"><span>144.59</span></td><td data-title="增长 10 年"><span>154.50</span></td><td data-title="增长 15 年"><span>162.56</span></td><td data-title="覆盖报价所需年数"><span>4 年</span></td></tr>
+</tbody></table>
+
+<p class="note">表中金额为港元／股。固定股数和 7.33% 折现率，增长期每年提前投入下一年新增收入的 35%。期满后收入持平，继续扣除维持投入。所需年数按整年试算。增速仅作假设。<span class="webonly">下方试算器调整的是永续增速。</span></p>
+<div class="tool"><h3>自己改一次假设</h3><p class="note">选择一条经营路径，再调整两地各年的业绩率、折现率和稳定期增速。上表保留原始测算。</p>
+<div class="range choose"><label for="scenario">经营路径</label><select id="scenario"><option value="low">保守</option><option value="base" selected>基准</option><option value="high">恢复较快</option></select></div><div class="range"><label for="rate">折现率</label><input id="rate" type="range" min="500" max="1300" step="1" value="733"><output id="orate" for="rate">7.33%</output></div>
+<div class="range"><label for="shift">业绩率变动</label><input id="shift" type="range" min="-120" max="120" step="5" value="0"><output id="oshift" for="shift">0.0 个百分点</output></div>
+<div class="range"><label for="growth">稳定期年增速</label><input id="growth" type="range" min="-300" max="400" step="10" value="0"><output id="ogrowth" for="growth">0.0%</output></div>
+<div class="out"><strong aria-live="polite" id="result">82.83 港元 / 股</strong><button type="button" id="reset">恢复基准</button></div><p id="detail" class="note"></p>
+</div>
+</div></section>
+<section id="buy" class="chapter" aria-labelledby="title-buy">
+<div class="folio">第 11 章</div><h2 id="title-buy">买入策略</h2><p class="statement">按报告采用的 141.30 港元报价，暂不建议买入。</p>
+<p>我愿意为能长期增加每股现金的生意多付一点。这里的难处在于，即使按恢复较快的路径推算，稳定期现金持平时，每股也只有 132.42 港元。如果此后年增 1%，还要再增长 15 年才刚好够。即便一直增长下去，估值也只有 147.34 港元，比报价高约 4%。一旦海外恢复稍慢或开店更费钱，这点余地就可能用完。<sup><a href="#ref26" aria-label="出处 26">26</a></sup></p>
+<h3>买入后可能得到多少回报</h3>
+<p>按报告所列报价，假设 50 亿富余现金能立即分出，其余股东现金每年都能拿到，以未来全部现金的现值等于报价反求内部收益率。保守、基准、恢复较快三种情景分别约为 <b>1.92%、4.24%、6.88%</b>。若未来各年股东现金都要多等两年才能分出，其间没有回报，基准每股只值 72.49 港元。</p>
+<p>作为等待的参考，12 月 25 日人民币一年期国债收益率为 1.0499%。它与长期股权的期限、风险、汇率均不同，不能把两者利差当成确定的额外回报。没有其他已确认的可投标的，保留现金和下一次决策的选择权更合适。未计个人税费和交易费用。<sup><a href="#ref28" aria-label="出处 28">28</a></sup></p>
+
+<h3>两种情况下重新考虑</h3>
+<p><strong>经营改善。</strong> 如果老角色的原价销量稳定、海外老店扣除租金后的回款增加，且管理层能说明新增投入的去向和回报，就把这些结果写进模型。即使报价没跌，也值得重算。</p>
+<p><strong>报价下降。</strong> 先检查现金流假设有没有一起变差。82.83 港元只是按本报告参数计算的基准价值。若需求或授权条件恶化，价格更低也可能不划算。</p>
+<div class="call"><strong>停止考虑买入的情形</strong><p>若持续降价才能清库存，新增门店长期收不回投入，或出现确凿的重大失信证据，先复核长期持有理由。未给出个人回报要求、可用资金和风险上限，不设自动买点或仓位。</p></div></section>
+<section id="act" class="chapter" aria-labelledby="title-act">
+<div class="folio">第 12 章</div><h2 id="title-act">复核条件</h2><p class="statement">下一次，什么证据会改变判断？</p>
+<table class="stack"><thead><tr><th>去哪里查</th><th>支持提高估计</th><th>需要下调估计或复核持有理由</th></tr></thead><tbody>
+<tr><th>2026 年报的存货与现金流附注</th><td data-title="支持提高估计"><span>全年周转天数向上年 123 天靠近，减值率没有跳升，现金改善也不依赖延付货款。</span></td><td data-title="需要下调估计或复核持有理由"><span>促销后库存仍积压，减值、退货和租赁现金支出一起增加。下调利润率，重算维持投入。</span></td></tr>
+<tr><th>区域分部、店效与 IP</th><td data-title="支持提高估计"><span>海外分部业绩率能维持在 30% 以上，成熟门店原价销量企稳，除两大热门系列外收入仍增。</span></td><td data-title="需要下调估计或复核持有理由"><span>海外低于基准首年 27% 且持续恶化，核心授权收紧，或老客转向竞品。缩短超额回报期。</span></td></tr>
+<tr><th>履约与资本分配</th><td data-title="支持提高估计"><span>跨门店与线上退换耗时缩短、成功率上升、重复瑕疵减少，考核重视售后，购回注销与新项目现金回收可验证。</span></td><td data-title="需要下调估计或复核持有理由"><span>反复违背公示承诺或关联采购侵害股东。若证实重大失信，停止新增投入，复核退出。</span></td></tr>
+</tbody></table>
+<p class="note">上述数字是检验模型的参照，未设自动交易条件。2025 年存货周转 123 天。2026 年 6 月末租赁负债 37.28 亿，一年内未折现租金约 8.22 亿。即使收款多等 30 天，按基准年收入占用约 22.60 亿，加一年租金仍低于 70 亿备用金。这项测试未覆盖全部关店费用、退款和跨境调拨限制。<sup><a href="#ref5" aria-label="出处 5">5</a> <a href="#ref8" aria-label="出处 8">8</a> <a href="#ref9" aria-label="出处 9">9</a></sup></p>
+<h3>不为清单与买卖边界</h3>
+<p>第 1 条能解释收款和成本，海外新店回报仍待证实。第 2、3、5、9 条在本次研究中未发现违反，没有靠短期涨跌、名人持仓或单年利润出价。第 4 条是今天等待的理由。第 6 条资金和借款情况未查，第 7、8 条缺少持仓与交易记录，不推测个人动机。</p>
+<p>已有持仓应对照原买入理由。若股东现金依据失效，应重新评估减仓或退出，不自动交易。下一次完整复核在 2026 年报披露后，重大变动提前。</p></section>
+<section id="sources" class="chapter sources" aria-labelledby="title-sources">
+<div class="folio">第 13 章</div><h2 id="title-sources">资料来源</h2><p class="note">正文角标跳至对应条目。报告、图表和试算可离线使用，原文链接需联网。日期为披露日、行情日或注明的检索日。页码按印刷页，链接定位采用 PDF 页序，可能相差封面页数。估值路径及推算由研究者给出。</p>
+<ol><li id="ref1"><span>1</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0427/2022042701431_c.pdf#page=173">泡泡玛特 2021 年报</a> <time>2022-04-27</time><small>第 12、24、165–173、200–201、237、289 页。会员、周转、合并报表、收入政策、摊薄股数与折摊。经营现金调节表见 PDF 第 290 页。</small></div></li><li id="ref2"><span>2</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0421/2023042100897.pdf#page=17">泡泡玛特 2022 年报</a> <time>2023-04-21</time><small>第 12、16、20、22、26 页。闭店、IP、促销、营销费及周转。经营现金调节表见 PDF 第 298 页。</small></div></li><li id="ref3"><span>3</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500731_c.pdf#page=188">泡泡玛特 2023 年报</a> <time>2024-04-25</time><small>第 13、22、24、28、180–188、211–213、251、298–300 页。含 2022 年比较数与随收购承接的借款。经营现金调节表见 PDF 第 299 页。</small></div></li><li id="ref4"><span>4</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042300688_c.pdf#page=17">泡泡玛特 2024 年报</a> <time>2025-04-23</time><small>第 16、32、188–196 页。会员复购、周转、还款与回购。经营现金调节表见 PDF 第 313 页。</small></div></li><li id="ref5"><span>5</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=7">泡泡玛特 2025 年报</a> <time>2026-04-21</time><small>第 6–7、17–33、55、66、166–168、218–226 页。五年摘要、分区、IP、合约、投诉及合并报表。董事及高管履历见 PDF 第 39、40、45 页。</small></div></li><li id="ref6"><span>6</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100395_c.pdf#page=343">2025 年报财务附注</a> <time>2026-04-21</time><small>第 253–254、281–300、312–317、342–353、357 页。分部、税、租约、收购、关联采购与公司报表。经营现金调节表见 PDF 第 343 页。</small></div></li><li id="ref7"><span>7</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500443.pdf#page=30">泡泡玛特 2025 中报</a> <time>2025-09-25</time><small>第 12、29 页。会员与上半年存货、应收、应付周转天数。</small></div></li><li id="ref8"><span>8</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400545_c.pdf#page=26">泡泡玛特 2026 中报</a> <time>2026-09-24</time><small>第 13、16–33、38、42、45、48–49、63–70 页。地区、渠道、IP、治理、回购、合并报表。管理层名单见 PDF 第 3 页。</small></div></li><li id="ref9"><span>9</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400545_c.pdf#page=85">2026 中报财务附注</a> <time>2026-09-24</time><small>第 76、80–101、107–118、122–126 页。分部、税、折摊、租赁、股数、承诺、分红与关联交易。</small></div></li><li id="ref10"><span>10</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1021/2025102100236.pdf#page=1">2025 年第三季度业务公告</a> <time>2025-10-21</time><small>第 1–2 页。集团、区域、渠道同比区间，未经审核。</small></div></li><li id="ref11"><span>11</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf#page=1">2026 年第三季度业务公告</a> <time>2026-10-27</time><small>第 1–2 页。按相同地区定义与上一年连乘，未经审核。</small></div></li><li id="ref12"><span>12</span><div><a target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/stock/roll/2026-10-28/doc-iniwtiak3530750.shtml">每日经济新闻 · 三季度电话会</a> <time>2026-10-28</time><small>新浪转载日期。管理层对库存、美国调价和内容开发的说明，尚无年末审计数。</small></div></li><li id="ref13"><span>13</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1201/2020120100099.pdf#page=219">泡泡玛特上市招股书</a> <time>2020-12-01</time><small>第 209 页。2020 年 6 月末独家许可表，仅反映当时的约定。2017 至 2019 年财务摘要、周转天数和现金流量表见 PDF 第 21、25、26、396、398、493–494 页。</small></div></li><li id="ref14"><span>14</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/app/sehk/2026/108384/a131512/sehk26033103591_c.pdf#page=5">TOP TOY 上市申请稿 · 概要</a> <time>2026-03-31</time><small>第 5–7、9–11 页。按产品的销量、毛利、三年报表与调整项目。申请版本，非最终招股书。</small></div></li><li id="ref15"><span>15</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400866.pdf#page=20">名创优品 2026 中报</a> <time>2026-09-24</time><small>第 19、66–67 页。TOP TOY 内地销售量价与分部业绩。</small></div></li><li id="ref16"><span>16</span><div><a target="_blank" rel="noreferrer" href="https://ir.miniso.com/2026-11-17-MINISO-Group-Announces-2026-September-Quarter-and-Nine-Month-Unaudited-Financial-Results">名创优品三季度公告</a> <time>2026-11-17</time><small>按品牌收入表及注 5。TOP TOY 对外收入，未经审核。</small></div></li><li id="ref17"><span>17</span><div><a target="_blank" rel="noreferrer" href="https://www.itv.com/news/2025-05-23/labubu-dolls-pulled-from-uk-stores-after-surging-demand-sparks-safety-concerns">ITV · 英国门店暂停销售</a> <time>2025-05-23</time><small>英国门店安全事件及公司回应，限定 THE MONSTERS 毛绒。</small></div></li><li id="ref18"><span>18</span><div><a target="_blank" rel="noreferrer" href="https://traffordcentre.co.uk/wp-content/uploads/2025/08/Pop-Mart-FAQ.pdf">Trafford Centre · 开店问答</a> <time>2025-08</time><small>第 1 页。曼彻斯特新店四款抽签安排，按开业月份标记，无单独签发日。</small></div></li><li id="ref19"><span>19</span><div><a target="_blank" rel="noreferrer" href="https://m.thepaper.cn/newsDetail_forward_32005528">澎湃新闻 · 上海退换货案</a> <time>2025-11-20</time><small>采访长宁区法院，列明门店承诺、争议过程与两审结果。</small></div></li><li id="ref20"><span>20</span><div><a target="_blank" rel="noreferrer" href="https://m.voc.com.cn/xhn/news/202603/31760590.html">新湖南 · 长沙门店走访</a> <time>2026-03-16</time><small>国金街与泊富商场调查。单台售货机的核验流程，不能外推。</small></div></li><li id="ref21"><span>21</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0720/2026072000462.pdf#page=1">7 月股份变动表</a> <time>2026-07-20</time><small>第 1 页。奖励归属涉及新增股份。</small></div></li><li id="ref22"><span>22</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101501003.pdf#page=1">员工股份奖励公告</a> <time>2026-10-15</time><small>第 1–2 页。数量、归属条件、追索及股份来源。</small></div></li><li id="ref23"><span>23</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120101468.pdf#page=6">11 月证券月报</a> <time>2026-12-01</time><small>第 2、6–8 页。已发行股份、奖励和待注销股数。</small></div></li><li id="ref24"><span>24</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800959.pdf#page=3">12 月股份变动表</a> <time>2026-12-18</time><small>第 2–5 页。已发行股本、库存股及购回待注销股份。</small></div></li><li id="ref25"><span>25</span><div><a target="_blank" rel="noreferrer" href="https://www.stcn.com/article/detail/4387826.html">证券时报 · 回购汇总</a> <time>2026-12-18</time><small>全年累计回购金额与股数。下半年金额按港交所逐次披露核对，12 月 14 日用修订数。</small></div></li><li id="ref26"><span>26</span><div><a target="_blank" rel="noreferrer" href="https://stockanalysis.com/quote/hkg/9992/history/">Stock Analysis · 港股收盘价</a> <time>2026-12-24</time><small>历史行情 12 月 24 日收盘，港元。数据来自标普全球。</small></div></li><li id="ref27"><span>27</span><div><a target="_blank" rel="noreferrer" href="https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-24">中国外汇交易中心 · 中间价</a> <time>2026-12-24</time><small>1 港元折人民币 0.85545 元，未计兑换成本。可用外汇局同日每百港元 85.545 元复核。</small></div></li><li id="ref28"><span>28</span><div><a target="_blank" rel="noreferrer" href="https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc">中债国债收益率曲线</a> <time>2026-12-25</time><small>10 年 1.5497%，1 年 1.0499%。动态页面请回查当日。</small></div></li><li id="ref29"><span>29</span><div><a target="_blank" rel="noreferrer" href="https://pages.stern.nyu.edu/~adamodar/pdfiles/blog/countryrisk2026.pdf#page=18">纽约大学 Damodaran · 国家风险溢价</a> <time>2026-07</time><small>第 18 页。中国总股权风险溢价 5.07%，已含国家风险。</small></div></li><li id="ref30"><span>30</span><div><a target="_blank" rel="noreferrer" href="https://finance.yahoo.com/quote/9992.HK/key-statistics/">Yahoo 财经 · 泡泡玛特</a> <time>2026-12-24</time><small>五年月度贝塔 1.14，按行情日期记录，网页会滚动更新。</small></div></li><li id="ref31"><span>31</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&amp;market=SEHK&amp;stockId=1000068054">港交所 · 历次披露检索</a> <time>2026-12-27</time><small>检索日。09992 翌日披露报表，10 月 29 日至 12 月 18 日。</small></div></li><li id="ref32"><span>32</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500760.pdf#page=1">12 月 14 日购回修订表</a> <time>2026-12-15</time><small>对应 12 月 14 日交易，同一笔购回只计一次。</small></div></li><li id="ref33"><span>33</span><div><a target="_blank" rel="noreferrer" href="https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do">国家外汇管理局 · 人民币汇率中间价</a> <time>2026-12-24</time><small>人民币元 / 百外币。对照同一日期的港元栏。</small></div></li><li id="ref34"><span>34</span><div><a target="_blank" rel="noreferrer" href="https://qccdata.qichacha.com/ReportData/PDF/63cfa359f165f10f0fc609f33242e22b.pdf#page=13">北京泡泡玛特文化创意股份有限公司 2016 年报</a> <time>2017-04-25</time><small>PDF 第 9、13–16、45–46 页。企查查存档，新三板挂牌主体的周转率、合并损益与现金流、股份支付及产品调整。</small></div></li><li id="ref35"><span>35</span><div><a target="_blank" rel="noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0426/2021042601658_c.pdf#page=7">泡泡玛特 2020 年报</a> <time>2021-04-26</time><small>PDF 第 7、23–24、144–145 页。2017 至 2020 年摘要与 2020 年周转天数、现金流。</small></div></li><li id="ref36"><span>36</span><div><a target="_blank" rel="noreferrer" href="https://investor.funko.com/news-and-events/press-releases/Press-Releases/2026/Funko-Reports-2025-Fourth-Quarter-Full-Year-Financial-Results-Provides-Full-Year-Outlook-for-2026/default.aspx">Funko 2025 年业绩公告</a> <time>2026-03-12</time><small>全年净销售额和毛利率，未用调整后数字。</small></div></li><li id="ref37"><span>37</span><div><a target="_blank" rel="noreferrer" href="https://investors.mattel.com/news/news-details/2026/Mattel-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx">美泰 2025 年业绩公告</a> <time>2026-02-10</time><small>集团全年净销售额、毛利率及同比变化。</small></div></li><li id="ref38"><span>38</span><div><a target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/chanjing/gsnews/2020-12-25/doc-iiznctke8379510.shtml">财经网 · 泡泡玛特回应拆封盲盒再售</a> <time>2020-12-25</time><small>新浪转载，报道载有公司对涉事员工及门店流程的处理说明。</small></div></li><li id="ref39"><span>39</span><div><a target="_blank" rel="noreferrer" href="https://m.bjnews.com.cn/detail/1638871138168272.html">新京报 · 长袜盲盒成分标注案</a> <time>2021-12-07</time><small>处罚信息、记者复查的商品页及公司回应。</small></div></li><li id="ref40"><span>40</span><div><a target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/stock/companyt/2026-05-07/doc-inhwzrtk7768451.shtml">李翔再访王宁</a> <time>2026-05-07</time><small>新浪转载。王宁谈海外团队与国内运营标准的差距。</small></div></li><li id="ref41"><span>41</span><div><a target="_blank" rel="noreferrer" href="https://tv.cctv.com/2026/03/28/VIDETH3qW2kpyiDOiu487F0D260328.shtml">央视《对话》· 王宁谈潮玩</a> <time>2026-03-28</time><small>节目视频，供回看。这里只据节目介绍标注主题。</small></div></li><li id="ref42"><span>42</span><div><a target="_blank" rel="noreferrer" href="https://www.nusembanews.com/?p=26110">新加坡国立大学中文 EMBA · 文德一访谈</a> <time>2024-01-04</time><small>海外市场如何从渠道商、快闪及机器人商店走向直营。</small></div></li><li id="ref43"><span>43</span><div><a target="_blank" rel="noreferrer" href="https://www.ebrun.com/20190110/316194.shtml">亿邦动力 · 司德谈潮玩展</a> <time>2019-01-10</time><small>时任副总裁司德回顾 2018 年上海、北京潮玩展。</small></div></li></ol>
+<footer>泡泡玛特国际集团有限公司　09992.HK　／　研究日 2026-12-27　／　<a href="#top">回到首页</a></footer></section>
+
+</main></div>
+<script>// 没有脚本时保留普通锚点目录，正文和引用照常可读。
+(() => {
+  const outline = document.getElementById('outline');
+  const menu = document.querySelector('.menu');
+  const mast = document.querySelector('.mast');
+  const progress = document.querySelector('.progress');
+  const links = [...outline.querySelectorAll('a')];
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+  document.documentElement.classList.add('js');
+  function toggle(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    outline.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => toggle(!outline.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && outline.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== menu && !outline.contains(event.target)) toggle(false);
+  });
+
+  let current, frame;
+  function update() {
+    frame = null;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const position = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    progress.style.transform = 'scaleX(' + position + ')';
+    let index = chapters.length - 1;
+    const threshold = mast.offsetHeight + 32;
+    if (position < 1) {
+      while (index > 0 && chapters[index].getBoundingClientRect().top > threshold) index--;
+    } else {
+      // 文末短章可能无法滚到页顶。点击目录时仍应标出读者选中的章节。
+      const target = links.findIndex(link => link.hash === location.hash);
+      if (target > 0 && chapters[target].getBoundingClientRect().top >= 0) index = target;
+    }
+    const link = links[index];
+    if (link === current) return;
+    current?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    current = link;
+    if (link.offsetTop < outline.scrollTop ||
+        link.offsetTop + link.offsetHeight > outline.scrollTop + outline.clientHeight) {
+      outline.scrollTop = link.offsetTop - outline.clientHeight / 2;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  update();
+})();
+</script>
+<script type="application/json" id="cashflow-model">{"basis":"FCFE","shares":13.19009203,"unit":"亿元人民币、亿股、元/股","adjustment":50,"low":{"flows":[31.570209999999996,33.82957772727273,32.36325272727273,30.896927727272725,29.430602727272728],"rate":0.0733,"terminal":{"cash":29.430602727272728,"growth":0}},"base":{"flows":[57.879106249999985,59.1508734090909,60.2131655681818,61.065982727272726,66.59707488636363],"rate":0.0733,"terminal":{"cash":66.59707488636363,"growth":0}},"high":{"flows":[67.80081556818182,76.56374727272728,85.32667897727272,94.08961068181817,114.25729238636362],"rate":0.0733,"terminal":{"cash":114.25729238636362,"growth":0}}}</script>
+<script>
+'use strict';
+const sh=13.19009203, fx=0.85545, price=141.30, r=.0733, adj=50, mult=.98*.95;
+const rows={
+low:[[170,50,38,17,18],[165,45,37,16,18],[165,45,36,15,18],[165,45,35,14,18],[165,45,34,13,18]],
+base:[[200,75,45,27,18],[210,80,44,26,19],[220,85,43,25,20],[230,90,42,24,21],[240,95,41,23,22]],
+high:[[210,95,48,35,18],[230,110,48,35,20],[250,125,48,35,22],[270,140,48,35,24],[290,155,48,35,26]]};
+function model(key,rate=r,shift=0,g=0,inv=.35,extra=adj,hold=0){
+ const a=rows[key].map(([cn,ex,mc,me,oh],i)=>{
+ const sales=cn+ex,op=(cn*mc+ex*me+sales*shift)/100-oh;
+ const pre=(op-.003*sales)*.75-1.15*sales/275;
+ let next=rows[key][i+1],reinvestment=inv*Math.max(0,next?next[0]+next[1]-sales:sales*g);
+ if(key==='low'&&i===0)reinvestment+=6;
+ const cf=(pre-reinvestment-hold)*mult,pv=cf/(1+rate)**(i+1);
+ return {cn,ex,mc,me,oh,sales,op,margin:op/sales*100,pre,reinvestment,cf,pv}});
+ const last=a[4],terminal=((last.pre-hold)*(1+g)-inv*last.sales*Math.max(0,g)*(1+g))*mult;
+ const pv5=a.reduce((n,t)=>n+t.pv,0),pvt=terminal/(rate-g)/(1+rate)**5,pv=pv5+pvt+extra, value=pv/sh/fx;
+ return {a,terminal,pv5,pvt,pv,value,discount:100*(1-price/value),portion:100*pvt/pv}
+}
+function solve(fn,p=price,l=0,h=120){for(let n=0;n<100;n++){let m=(l+h)/2;if(fn(m)<p)l=m;else h=m;}return(l+h)/2}
+const el=id=>document.getElementById(id);
+function update(){
+ let k=+el('rate').value/10000, s=+el('shift').value/10, g=+el('growth').value/10000;
+ el('orate').value=(100*k).toFixed(2)+'%';el('oshift').value=(s>0?'+':'')+s.toFixed(1)+' 个百分点';el('ogrowth').value=(100*g).toFixed(1)+'%';
+ const o=model(el('scenario').value,k,s,g);
+ el('result').textContent=o.value.toFixed(2)+' 港元 / 股';
+ el('detail').textContent='按 141.30 港元计算，市场'+(o.discount<0?'溢价':'折让')+Math.abs(o.discount).toFixed(1)+'%。终值占股权价值的 '+o.portion.toFixed(1)+'%，2032 年可分配现金为 '+o.terminal.toFixed(2)+' 亿元。';
+}
+for(const id of ['rate','shift','growth','scenario']) el(id).addEventListener('input',update);
+el('reset').addEventListener('click',()=>{el('scenario').value='base';for(const id of ['rate','shift','growth']) el(id).value=el(id).defaultValue;update()});
+update();
+</script></body></html>

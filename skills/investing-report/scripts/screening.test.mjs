@@ -66,27 +66,153 @@ function render(data, error, plan = false, archiveDir) {
   }
 }
 
-test('五种评级交叉组合，候选池仅保留两项都好的公司', () => {
+test('三项评级的 125 种组合，计划和报告一致，文化或管理层判差优先排除', () => {
   const grades = ['好', '一般', '差', '证据不足', '未查'];
   const data = sample('screening');
   const {history, cycle, dcf} = data.screening[0];
-  data.screening = grades.flatMap(b => grades.map(c => ({history, cycle, dcf,
-    company: b + '/' + c, business:[b, '经营记录[F]'], culture:[c, '履约记录[G]'], next:'复核'
-  })));
+  data.screening = grades.flatMap(b => grades.flatMap(c => grades.map(m => ({history, cycle, dcf,
+    company: [b,c,m].join('/'), business:[b, '经营记录[F]'], culture:[c, '履约记录[G]'],
+    management:[m, '资金去向[G]'], next:'复核'
+  }))));
+  const plan = render(data, null, true);
+  assert.equal(plan.research.length, 16);
+  assert.equal(plan.pending.length, 32);
+  assert.equal(plan.declined.length, 77);
+  for (const {company, business, culture, management} of data.screening) {
+    const group = [culture[0], management[0]].includes('差') ? 'declined' :
+      {好:'research', 一般:'declined', 差:'declined', 证据不足:'pending', 未查:'pending'}[business[0]];
+    assert.ok(plan[group].includes(company), company);
+  }
   const sections = render(data).match(/<section[^>]*>.*?<\/section>/gs);
   const names = section => Array.from(section.matchAll(/<th scope="row">([^<]*)<\/th>/g), m => m[1]);
-  assert.deepEqual(names(sections[0]), ['好/好']);
-  assert.equal(names(sections[1]).length, 8);
-  assert.equal(names(sections[2]).length, 16);
-  assert.ok(names(sections[1]).includes('好/未查'));
-  assert.ok(names(sections[2]).includes('证据不足/一般'));
-  assert.ok(names(sections[2]).includes('差/好'));
+  assert.deepEqual(sections.slice(0, 3).map(names), [plan.research, plan.pending, plan.declined]);
 });
 
-test('允许空池。降级后移出，持仓复核与对照不授予入池资格', () => {
+test('证据不足可以深研。旧资料未单列管理层时保留未查，新增否决证据后停止归档', () => {
+  const data = sample('annual');
+  const row = data.screening[0];
+  row.culture = ['证据不足', '缺少跨期记录'];
+  delete row.management;
+  delete row.research.management;
+  const [report] = Object.values(render(data));
+  assert.match(report, /企业文化<\/dt><dd>证据不足/);
+  assert.match(report, /管理层<\/dt><dd>未查/);
+  assert.match(report, /每股折现值/);
+  row.management = ['差','已查实侵占资金[D]'];
+  render(data, /通过初筛/);
+  delete row.research;
+  delete row.dcf;
+  assert.deepEqual(render(data, null, true).declined, [row.company]);
+  assert.deepEqual(render(data), {});
+});
+
+test('单篇、名单、筛选和持仓报告的章节都有大标题、编号和对应目录', () => {
+  const reports = [render(sample('screening')), render(sample('example')),
+    ...Object.values(render(sample('annual'))), ...Object.values(render(sample('batch')))];
+  for (const html of reports) {
+    assert.equal((html.match(/<h1>/g) || []).length, 1);
+    const sections = [...html.matchAll(/<section id="([^"]+)" class="chapter" aria-labelledby="title-\1">\s*<div class="folio">第 (\d+) 章<\/div><h2 id="title-\1">([^<]+)<\/h2>/g)];
+    assert.ok(sections.length > 1);
+    assert.equal(sections.length, html.match(/<section /g).length);
+    assert.equal(sections.at(-1)[1], 'sources');
+    sections.forEach(([,id,no,title], i) => {
+      assert.equal(no, String(i + 1).padStart(2,'0'));
+      assert.ok(html.includes('<a href="#' + id + '"><span>' + no + '</span>' + title + '</a>'));
+    });
+    for (const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + anchor + '"'));
+    assert.doesNotMatch(html, /<script src=|<link rel="stylesheet"/);
+  }
+});
+
+test('先交代长期现金判断，再列报价。复核保留两者，旧记录不推断增长', () => {
+  const data = sample('annual');
+  const {research} = data.screening[0];
+  const [report] = Object.values(render(data));
+  assert.match(report, /<p class="decision">安材能靠老客户续约留下现金/);
+  assert.match(report, /<h2 id="title-s0">每股自由现金流能增长多久？<\/h2>/);
+  for (const label of ['经营能否持续','管理层如何用钱','增长能维持多久','多付一点值得吗']) {
+    assert.ok(report.includes('<th scope="row">' + label + '</th>'));
+  }
+  const state = JSON.parse(decodeURIComponent(report.match(/name="report-state" content="([^"]+)"/)[1]));
+  assert.match(state.decision, /老客户续约.*报价 44 元/);
+  research.longTerm.price = '本轮报价[missing]';
+  render(data, /来源编号不存在/);
+  delete research.longTerm.price;
+  render(data, /多付一点值得吗/);
+  delete research.longTerm;
+  const [legacy] = Object.values(render(data));
+  assert.doesNotMatch(legacy, /每股自由现金流能增长多久/);
+  assert.match(legacy, /报价 44&nbsp;元/);
+});
+
+test('十年经营记录与五年现金流分别取最近年度，短历史全部展示', () => {
+  const data = sample('annual');
+  const company = data.screening[0];
+  const {research} = company;
+  company.history = Array.from({length:12}, (_,i) => [2013 + i, '续约', '结余', '资本回报[C]']);
+  const [report] = Object.values(render(data));
+  const section = (html, title) => html.split(title + '</h2>')[1].split('</section>')[0];
+  const years = (html, title) => Array.from(section(html, title).matchAll(/scope="row">(\d{4})</g), m => Number(m[1]));
+  assert.deepEqual(years(report, '经营记录'), [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]);
+  assert.deepEqual(years(report, '利润与现金流'), [2020,2021,2022,2023,2024]);
+  assert.match(section(report, '利润与现金流'), /设备投入抵消/);
+  company.history = company.history.slice(-3);
+  company.historyNote = '只有三个可核实的完整年度。';
+  render(data, /最近五个完整财年/);
+  research.profitCash = research.profitCash.slice(-3);
+  const [short] = Object.values(render(data));
+  for (const title of ['经营记录','利润与现金流']) assert.deepEqual(years(short, title), [2022,2023,2024]);
+  research.profitCash[0][5] = '[C]';
+  render(data, /经营事实或原因/);
+  research.profitCash[0][0] = 2021;
+  render(data, /逐年对齐/);
+});
+
+test('竞争表、决策事实和访谈链接可追溯，估值后紧接买入策略', () => {
+  const data = sample('annual');
+  const {research} = data.screening[0];
+  data.sources.push({id:'V', date:'2025-01-01', title:'负责人访谈', detail:'虚构视频', url:'https://example.org/video?a=1&b=2'});
+  research.interviews = ['V'];
+  research.buyPlan.decision = '不建议买入';
+  const [html] = Object.values(render(data));
+  for (const label of ['北材','中材','海材','林某','召回','负责人访谈','不建议买入。','id="src-V"']) assert.ok(html.includes(label));
+  assert.ok(html.includes('href="https://example.org/video?a=1&amp;b=2"'));
+  const titles = Array.from(html.matchAll(/<h2 [^>]*>([^<]+)<\/h2>/g), m => m[1]);
+  assert.deepEqual(titles, ['每股自由现金流能增长多久？','商业模式','行业与护城河','企业文化','管理层','经营记录',
+    '利润与现金流','最强反证','估值假设与再投资','每股估值','买入策略','复核条件','资料来源']);
+  assert.match(html, /2025-01-01　负责人访谈/);
+  research.interviews = ['C'];
+  render(data, /文章或视频链接/);
+  delete research.interviews;
+  const peers = structuredClone(research.peers);
+  research.peers[1][0] = data.screening[0].company;
+  render(data, /对标公司重复或包含研究对象/);
+  research.peers[1][0] = peers[0][0];
+  render(data, /对标公司重复或包含研究对象/);
+  research.peers = peers;
+  research.peers.pop();
+  render(data, /对标公司/);
+  research.peerNote = '仅有两家可比公司。';
+  render(data);
+  delete research.buyPlan.reason;
+  render(data, /买入策略依据/);
+});
+
+test('旧版缺少对标、年度现金或买入计划时，不补造数据和买点', () => {
+  const data = sample('annual');
+  const {research} = data.screening[0];
+  for (const field of ['peers', 'decisions', 'leaders', 'profitCash', 'buyPlan']) delete research[field];
+  const [html] = Object.values(render(data));
+  assert.match(html, /现有资料没有逐项记录/);
+  assert.match(html, /缺少逐年的利润与现金流/);
+  assert.match(html, /原记录未单列买入策略/);
+  assert.doesNotMatch(html, /考虑买入。/);
+});
+
+test('允许空池。文化改判为差后移出，持仓复核与对照不授予入池资格', () => {
   const data = sample('screening');
   data.screening = [data.screening[0]];
-  data.screening[0].culture = ['证据不足', '补查履约'];
+  data.screening[0].culture = ['差', '查实重大失信[G]'];
   assert.match(render(data), /本轮候选池为空/);
   assert.match(render({...data, screening:[]}), /本轮候选池为空/);
   const {review, ...old} = sample('example');
@@ -99,8 +225,11 @@ test('允许空池。降级后移出，持仓复核与对照不授予入池资�
 test('缺少评级、具体事实或有效出处时不能判好', () => {
   const data = sample('screening');
   const row = data.screening[0];
-  for (const culture of [undefined, ['好','口头评价'], ['好','[G]'], ['好','承诺[无效]']]) {
-    render({...data, screening:[{...row, culture}]}, /评级|披露日期/);
+  render({...data, screening:[{...row, business:undefined}]}, /评级/);
+  for (const field of ['culture','management']) {
+    for (const rating of [['优秀','记录[G]'], ['好','口头评价'], ['好','[G]'], ['好','承诺[无效]']]) {
+      render({...data, screening:[{...row, [field]:rating}]}, /评级|披露日期/);
+    }
   }
   data.sources.find(s => s.id === 'G').date = null;
   render(data, /披露日期/);
@@ -117,18 +246,24 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   const summary = files[summaryName];
   const report = files[reportName];
   assert.equal(Object.keys(files).length, 3);
-  assert.match(report, /<h2>安材 X04 的估值<\/h2>/);
+  for (const title of ['行业与护城河','商业模式','企业文化','管理层','经营记录','利润与现金流','最强反证','每股估值','买入策略','复核条件']) {
+    assert.match(report, new RegExp('<h2 [^>]+>' + title + '</h2>'));
+  }
   assert.ok(!Object.keys(files).some(name => name.includes('淳材')));
   assert.match(summary, /直接排除。无法估算。新厂/);
-  assert.doesNotMatch(summary.match(/<section id="s0">.*?<\/section>/s)[0], /淳材/);
+  assert.doesNotMatch(summary.match(/<section id="s0"[^>]*>.*?<\/section>/s)[0], /淳材/);
+  for (const member of [report, files['衡材/衡材-2026-05-06.html']]) {
+    assert.doesNotMatch(member, /现有资料没有逐项记录|缺少逐年的利润与现金流|原记录未单列买入策略/);
+    assert.match(member, /逐年对照/);
+  }
   assert.match(report, /每股折现值 36/);
   assert.match(report, /每股折现值 48/);
   assert.doesNotMatch(report, /恒材|越材|衡材|淳材|id="src-H"/);
-  assert.match(report, /历年经营记录/);
+  assert.match(report, /经营记录/);
   assert.match(summary, /机会成本/);
   assert.match(summary, /恒材/);
   assert.match(summary, /越材/);
-  assert.doesNotMatch(summary, /历年经营记录/);
+  assert.doesNotMatch(summary, /<h2 [^>]*>经营记录<\/h2>/);
   for (const [name, html] of Object.entries(files)) {
     for (const [,href] of html.matchAll(/href="([^"]+\.html)"/g)) assert.ok(files[resolveLink(name, href)]);
     if (html !== summary) {
@@ -143,14 +278,14 @@ test('指定名单先分组，再逐家交付。第一家公司不通过不影�
   assert.deepEqual(render({...data, screening:onlyStopped}), {});
   const one = render({...data, screening:[data.screening[1]], opportunity:undefined});
   assert.equal(Object.keys(one).length, 2);
-  assert.doesNotMatch(one['投研汇总/投研汇总-2026-05-06.html'], /<h2>机会成本/);
+  assert.doesNotMatch(one['投研汇总/投研汇总-2026-05-06.html'], /<h2 [^>]+>机会成本/);
   render({...data, screening:[...initial,initial[0]]}, /最新判断/, true);
 });
 
 test('一季、一年、重复财年或没有出处的记录不能支持好生意', () => {
   const data = sample('screening');
   const company = data.screening[0];
-  for (const history of [undefined, company.history.slice(-1), company.history.slice(-4),
+  for (const history of [undefined, company.history.slice(-1),
     company.history.map(r => ['2025Q4', ...r.slice(1)]), Array(5).fill(company.history[0])]) {
     render({...data, screening:[{...company,history}]}, /完整财年/, true);
   }
@@ -173,7 +308,8 @@ test('同一公司年度复核、改名和同日修订都保留旧版，复盘�
     const second = render(data, null, false, dir);
     const secondKey = '安材/安材-2026-05-06.html';
     assert.ok(second[secondKey].includes(encodeURIComponent('安材-2025-05-08.html')));
-    assert.match(second[secondKey], /变化与原因/);
+    assert.match(second[secondKey], /<h3>对照上一版<\/h3>.*变化与原因/s);
+    assert.match(second[secondKey], /第 11 章<\/div><h2 [^>]*>买入策略<\/h2>/);
     data.screening[1].company = '安材新名 X04';
     const third = render(data, null, false, dir);
     const changedName = '安材新名/安材新名-2026-05-06-2.html';
@@ -205,7 +341,7 @@ test('禁止给未通过者估值，禁止漏掉通过者或给出相互冲突�
   const data = sample('batch');
   const [failed, passed, pending, excluded, second] = data.screening;
   for (const item of [failed, pending, excluded]) {
-    render({...data, screening:[{...item, research:passed.research}]}, /两项均为好/);
+    render({...data, screening:[{...item, research:passed.research}]}, /通过初筛/);
   }
   render({...data, sections:[{title:'未归属', paragraphs:['绕过筛选']}]}, /只接受/);
   second.research.valuation = {gap:'未来无法估算'};

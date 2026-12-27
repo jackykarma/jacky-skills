@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一块饼，为什么 1/4 比 1/3 小？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffaf0;color:#422c1c;font-family:"Microsoft YaHei",sans-serif}
+main{width:min(650px,100%);padding:26px clamp(12px,4vw,30px)}
+h1{font-size:clamp(20px,4.6vw,30px);margin:0 0 .6em}
+p{font-size:clamp(15px,3.5vw,19px);line-height:1.65;margin:.35em 0}
+svg{width:100%;display:block;margin:20px 0 8px;overflow:visible}
+text{fill:currentColor;font-weight:600;font-size:24px;text-anchor:middle}
+#note{min-height:3.4em}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:11px 16px;color:#fff;background:#126451;border:2px solid #126451;border-radius:10px;cursor:pointer}
+button+button{background:transparent;color:#126451}
+input{width:100%;accent-color:#126451;margin:12px 0;cursor:pointer;height:26px}
+</style>
+<main>
+<h1>同一块饼，为什么 1/4 比 1/3 小？</h1>
+<p>把饼切成 12 个一样大的小块，方便数清每个人分到多少。多来一个人，留意带绿边的三小块去了哪里。</p>
+<svg viewBox="0 0 616 364" role="img" aria-labelledby="desc">
+<title id="desc">开始三个人各有四小块饼。每人匀出一小块给第四个人，最后四个人各有三小块。</title>
+<defs>
+<g id="piece">
+<rect x="1" y="1" width="44" height="72" rx="6" fill="#ffc667" stroke="#8e4c1c" stroke-width="2"/>
+<path d="M7 16Q7 8 16 8H35" fill="none" stroke="#ffe5a4" stroke-width="4" stroke-linecap="round"/>
+<g fill="#b46420"><ellipse cx="15" cy="28" rx="2.5" ry="4"/><ellipse cx="33" cy="40" rx="2.5" ry="4"/><ellipse cx="19" cy="57" rx="2.5" ry="4"/></g>
+</g>
+<g id="gift"><use href="#piece"/><rect x="1" y="1" width="44" height="72" rx="6" fill="none" stroke="#126451" stroke-width="4"/><path d="M7 12H39" stroke="#126451" stroke-width="6"/></g>
+</defs>
+<g id="portions"></g>
+<g id="fourth"><rect x="234" y="224" width="148" height="84" stroke="#457566" stroke-width="2" stroke-dasharray="6 4" rx="8" fill="none"/><text x="308" y="344">第 4 个人</text></g>
+<g id="gifts"></g>
+</svg>
+<p id="note" aria-live="polite"></p>
+<nav><button id="go">分给 4 个人</button><button id="back">回到 3 个人</button></nav>
+<input id="track" aria-label="拖动查看分饼过程" type="range" min="0" max="1000" value="0">
+</main>
+<script>
+const $=s=>document.getElementById(s)
+const centers=[104,308,512]
+for (let i=0;i<3;i++){
+ const x=centers[i]-92
+ $('portions').insertAdjacentHTML('beforeend','<g transform="translate('+x+' 54)"><rect x="-4" y="-4" width="192" height="82" rx="8" stroke="#9e8361" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="92" y="-27" id="label'+i+'"></text><use href="#piece"/><use href="#piece" x="46"/><use href="#piece" x="92"/></g>')
+ $('gifts').insertAdjacentHTML('beforeend','<use href="#gift" id="gift'+i+'"/>')
+}
+let t=0, run=false, start, frame
+function draw(){
+ let p=Math.min(1,Math.max(0,(t-.13)/.8))
+ let v=p*p*(3-2*p), u=Math.max(0,(v-.45)/.55)
+ $('fourth').style.opacity=t===0?0:1
+ for(let i=0;i<3;i++){
+  let x=centers[i]+46
+  $('gift'+i).setAttribute('x',x+(239+46*i-x)*u)
+  $('gift'+i).setAttribute('y',54+(229-54)*v)
+  $('label'+i).textContent=p===0?'4 小块':p===1?'3 小块':'留 3 小块'
+ }
+ let note=t===0?'3 个人平分，每人拿 4 小块，正好是整块饼的 1/3。':p===1?'现在每人分到 3 小块，也就是整块饼的 1/4。看上面的虚线框，每份比原来的 1/3 少了 1 小块。':'饼已经分完了。要分给第 4 个人，前三个人各匀出 1 小块，正好凑成一份。'
+ if($('note').textContent!==note)$('note').textContent=note
+ $('track').value=Math.round(t*1000)
+ $('go').textContent=run?'暂停':t>=1?'再看一遍':t>0?'继续':'分给 4 个人'
+}
+function stop(){run=false;cancelAnimationFrame(frame)}
+function tick(now){
+ t=Math.min(1,Math.max(0,(now-start)/4200))
+ if(t>=1)stop()
+ draw()
+ if(run)frame=requestAnimationFrame(tick)
+}
+$('go').onclick=()=>{
+ if(run){stop();draw();return}
+ if(t>=1)t=0
+ start=performance.now()-4200*t;run=true;draw();frame=requestAnimationFrame(tick)
+}
+$('back').onclick=()=>{stop();t=0;draw()}
+$('track').oninput=e=>{stop();t=e.target.value/1000;draw()}
+draw()
+</script>
+</html>

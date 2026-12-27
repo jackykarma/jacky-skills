@@ -2,7 +2,7 @@
   "name": "learning",
   "displayName": "学习成长技能包",
   "version": "0.2.0",
-  "description": "用两份 Markdown 文件管理学习路线和学习进度。先讲来历，按难点选择直观的演示方式，再根据实际表现安排练习和复测。",
+  "description": "为每个知识点选合适的动画或交互演示，整理笔记和进度，支持费曼式讲解、换场景练习和延迟复测。",
   "dependencies": [
     "core"
   ],

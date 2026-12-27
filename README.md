@@ -4,9 +4,9 @@
 
 **投资研究总入口是 [`investing-research`](skills/investing-research/SKILL.md)。** [安装](#安装)后，在 Cursor 输入 `/investing-research`，在 Codex 输入 `$investing-research`，再贴上公司名称或证券代码。只想初筛时，加一句“只做筛选”。
 
-公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。仓库自带的报告都是虚构案例。
+公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。[泡泡玛特报告](investing/泡泡玛特/泡泡玛特-2026-12-27-3.html)展示完整结构。虚构练习数据单独放在技能目录。
 
-学习路线、进度、讲义和实验默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标一个子目录。
+学习路线、进度、笔记和演示默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标一个子目录。
 
 ## 技能包
 
@@ -17,7 +17,7 @@
 | [基础](packs/core/README.md) · `core` | 思考、结构化表达、技能发现、中文润色、绘图、设计、文档制作 | 无 | 9 |
 | [产品需求开发](packs/product/README.md) · `product` | 计划覆盖需求、设计、开发、测试与验收 | `core` | 0 |
 | [股票投资](packs/investing/README.md) · `investing` | 价值投资原则、候选筛选、公司与行业调研、估值、买卖决策与 HTML 报告 | `core` | 13 |
-| [学习成长](packs/learning/README.md) · `learning` | 用 Markdown 管理学习路线和进度，按知识点讲解、演示和练习 | `core` | 1 |
+| [学习成长](packs/learning/README.md) · `learning` | 按知识点讲解、演示和复习，用 Markdown 管理路线、笔记和进度 | `core` | 1 |
 | [视频制作](packs/video/README.md) · `video` | 计划覆盖选题、脚本、分镜、剪辑、字幕和发布复盘 | `core` | 0 |
 
 每个包的 `pack.json` 记录技能清单及依赖。“直接收录”只统计本包清单中的技能，依赖包里的技能不重复计数。
