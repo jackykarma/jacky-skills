@@ -113,7 +113,7 @@ $pptx 根据本仓库的 README.md 做一份 4 页的新同事培训稿。
 
 [investing-research](../skills/investing-research/SKILL.md) 是投研总入口。提交公司名称、代码或表格后，它先逐家筛选，再为通过筛选并完成估值的公司各写一篇 HTML，另出一份名单汇总。全部未通过时直接列出原因。只要初筛结果，可以加一句“只做筛选”。
 
-可用[五家虚构公司的材料](../skills/investing-report/assets/batch.json)练习初筛和机会成本比较。完整结构可参考[泡泡玛特报告](../investing/泡泡玛特/泡泡玛特-2026-12-27-3.html)。经营记录看最近 10 年，利润与现金流逐年分析最近 5 年。历史不足就列全。每股估值后给出买入策略，也可以明确不建议买入。
+可用[五家虚构公司的材料](../skills/investing-report/assets/batch.json)练习初筛和机会成本比较。章节结构可参考[泡泡玛特历史报告](../investing/泡泡玛特/泡泡玛特-2026-12-27.html)。新版报告先用商业模式、企业文化和管理层的实际记录判断公司好不好。经营记录看最近 10 年，利润与现金流逐年分析最近 5 年。历史不足就列全。每股估值后给出买入策略，也可以明确不建议买入。
 
 ```text
 $investing-research 只用附件 batch.json 里的虚构材料，复核这五家公司。
@@ -159,11 +159,17 @@ $investing-industry-research 只看丙厂材料 A，比较全市 2024 年和 202
 
 ### 算清一笔订单
 
-[investing-business-model](../skills/investing-business-model/SKILL.md) 从客户为什么付钱查到货款何时到账。用[丙厂材料 B](../skills/investing-company-research/references/parallel-case.md)里的成交价和成本，可以先算一笔订单，再看复购和维持经营还需要哪些投入。
+[investing-business-model](../skills/investing-business-model/SKILL.md) 从一笔订单查到普通股东能留下多少现金。用[丙厂材料 B](../skills/investing-company-research/references/parallel-case.md)练习核算成交价和成本。用[安材的虚构资料](../skills/investing-report/assets/annual.json)练习完整分析，分别检验现金够不够多、为什么能持续、两个十年各靠什么增长。
 
 ```text
 $investing-business-model 用丙厂材料 B，按返利后的价格算每多卖一件能留下多少。
 还有哪些费用没扣？客户验收后多久才付款？
+```
+
+```text
+$investing-business-model 只用 annual.json 里的虚构材料，先看安材召回那年还剩多少现金。
+若北材获得认证，安材十年后每股还能比今天多留下钱吗？若工厂延长耗材更换周期，
+第二个十年的增长还靠什么？分别写明有证据的部分和仍需核实的条件。
 ```
 
 ### 检验竞争优势
@@ -195,7 +201,7 @@ $investing-financial-analysis 用丙厂材料 D，从净利润逐步算到每股
 
 ### 估算每股价值
 
-[investing-valuation](../skills/investing-valuation/SKILL.md) 用有依据的股东现金流、股数和折现假设估算每股价值区间。有同日可比报价时，还能反推现价要求公司达到什么水平。
+[investing-valuation](../skills/investing-valuation/SKILL.md) 用股东现金流、股数和折现假设估算每股价值区间。估值可能偏差很大，只供出价参考。有同日可比报价时，反推现价要求公司达到什么水平。公司确实非常好时，即使报价略高于基准估值，也要看愿不愿多付、能换来什么。
 
 [甲厂的买卖案例](../skills/investing-value-framework/references/buy-sell-example.md)给出了两种分红情景。其中的折现率和仓位限制仅供练习。
 

@@ -56,7 +56,7 @@ function cite(value) {
   });
 }
 function typeset(value) {
-  return requireText(value).replace(/([0-9]) (?=(?:万|亿)?[元股件倍家年月日])/g, '$1&nbsp;');
+  return requireText(value).replace(/([0-9]) (?=(?:万|亿)?[元股件倍家年月日天])/g, '$1&nbsp;');
 }
 const encodePath = file => file.split('/').map(part => part === '.' || part === '..' ? part : encodeURIComponent(part)).join('/');
 const localLink = (file, label) => `<a href="${escape(encodePath(file))}">${label}</a>`;
@@ -84,6 +84,25 @@ function discountRateBlock(company, basis) {
   if (!Array.from(basis.benchmark.matchAll(refs), m => m[1]).some(id => dated.has(id)))
     throw new Error(company + ' 折现率的利率基准须有注明日期的出处');
   return {title:'折现率怎么定', columns:['项目', '取值与依据'], rows};
+}
+function businessBlocks(company, analysis) {
+  const questions = [
+    ['customer', '客户为什么愿意持续付费？'],
+    ['cash', '留下的自由现金流够不够多？'],
+    ['durability', '为什么能持续留下这笔钱？'],
+    ['tenYears', '未来 10 年，每股自由现金流能比今天多吗？'],
+    ['twentyYears', '第 20 年，每股自由现金流还能超过第 10 年吗？']
+  ];
+  const refs = /\[([A-Za-z0-9_-]+)\]/g;
+  return questions.map(([key, title]) => {
+    const value = analysis?.[key];
+    const paragraphs = Array.isArray(value) ? value : [value];
+    if (!paragraphs.length || paragraphs.some(p => typeof p !== 'string' || !p.replace(refs, '').trim()))
+      throw new Error(company + ' 商业模式缺少分析，需回答“' + title + '”');
+    if (!Array.from(paragraphs.join(' ').matchAll(refs), m => m[1]).some(id => dated.has(id)))
+      throw new Error(company + ' 商业模式中“' + title + '”须有注明日期的出处');
+    return {title, paragraphs};
+  });
 }
 function companyChapters({company, business, culture, management, history, historyNote, cycle, research}) {
   if (!research?.valuation) throw new Error(company + ' 缺少深研或估值结论');
@@ -119,6 +138,12 @@ function companyChapters({company, business, culture, management, history, histo
   }
 
   const {peers, peerNote, decisions, leaders, interviews, profitCash, buyPlan} = research;
+  const businessChapter = finding('商业模式', research.business, business);
+  if (research.businessAnalysis === undefined) {
+    businessChapter.paragraphs.push('原记录未分开论证现金是否充足、为何能持续，以及未来两个十年的增长依据。');
+  } else {
+    businessChapter.blocks = businessBlocks(company, research.businessAnalysis);
+  }
   const competition = finding('行业与护城河', research.industry);
   const moat = finding('护城河判断', research.moat);
   if (peers !== undefined) {
@@ -182,11 +207,11 @@ function companyChapters({company, business, culture, management, history, histo
   }
 
   return [
-    finding('商业模式', research.business, business), competition, cultureChapter, team, track, cash,
+    businessChapter, competition, cultureChapter, team, track, cash,
     finding('最强反证', research.risk),
     {title:'估值假设与再投资', paragraphs:[valuation.method, valuation.conservative, valuation.base],
       blocks:[discountRateBlock(company, valuation.rateBasis)]},
-    {title:'每股估值', columns:['情景与报价', '折现结果与判断'], rows:[
+    {title:'每股估值', columns:['情景与报价', '估值参考与价格判断'], rows:[
       ['保守情景', conservative.detail], ['基准情景', base.detail],
       ['折现率变化', rateSensitivity(valuation.model)], ...estimates.slice(3)
     ]},

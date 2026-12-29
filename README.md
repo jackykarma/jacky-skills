@@ -4,7 +4,7 @@
 
 **投资研究总入口是 [`investing-research`](skills/investing-research/SKILL.md)。** [安装](#安装)后，在 Cursor 输入 `/investing-research`，在 Codex 输入 `$investing-research`，再贴上公司名称或证券代码。只想初筛时，加一句“只做筛选”。
 
-公司投研报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。[泡泡玛特报告](investing/泡泡玛特/泡泡玛特-2026-12-27-3.html)展示完整结构。虚构练习数据单独放在技能目录。
+公司投研先看商业模式、企业文化和管理层，分析未来 10 年、20 年每股自由现金流靠什么增长，估值只供出价参考。报告和名单汇总默认保存在 [`investing/`](investing/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\investing`。每家公司一个子目录，文件名为 `公司名-日期.html`。可参考[泡泡玛特历史报告](investing/泡泡玛特/泡泡玛特-2026-12-27.html)的章节结构，或用[虚构练习数据](skills/investing-report/assets/annual.json)试跑新版报告。
 
 学习资料默认保存在 [`learning-lab/`](learning-lab/)。本仓库路径是 `D:\Jacky\Projects\jacky-skills\learning-lab`。每个目标的根目录放路线和进度，笔记、演示和练习按[模块和知识点](packs/learning/README.md#文件放在哪里)分目录存放。
 

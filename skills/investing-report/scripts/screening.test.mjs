@@ -145,6 +145,51 @@ test('先交代长期现金判断，再列报价。复核保留两者，旧记�
   assert.match(legacy, /报价 44&nbsp;元/);
 });
 
+test('首页先判断公司，商业模式分开解释现金来源、持续性和两个十年的增长', () => {
+  const [single] = Object.values(render(sample('annual')));
+  const pages = Object.values(render(sample('batch')));
+  const companies = pages.filter(html => html.includes('>商业模式</h2>'));
+  assert.equal(companies.length, 2);
+  for (const html of [single, ...companies]) {
+    const lead = html.match(/<p class="decision">(.*?)<\/p>/s)[1];
+    assert.match(lead, /管理层/);
+    assert.doesNotMatch(lead, /报价|估值/);
+    const chapter = html.match(/>商业模式<\/h2>(.*?)<\/section>/s)[1];
+    const blocks = chapter.split('<h3>').slice(1);
+    assert.equal(blocks.length, 5);
+    for (const [i, term] of ['客户','够不够多','持续','未来 10 年','第 20 年'].entries()) {
+      assert.ok(blocks[i].split('</h3>')[0].includes(term));
+      assert.match(blocks[i], /href="#src-/);
+    }
+    assert.match(html, /估值参考与价格判断/);
+  }
+  const business = single.match(/>商业模式<\/h2>(.*?)<\/section>/s)[1];
+  assert.match(business, /<\/p><p>拿甲客户.*验收后 30&nbsp;天.*href="#src-T"/);
+  assert.match(business, /<\/p><p>召回那年/);
+  assert.match(business, /1\.75&nbsp;万件.*8\.75%/);
+  assert.doesNotMatch(render(sample('screening')), /第 20 年|原记录未分开论证/);
+});
+
+test('商业模式缺项、只填引用或缺少有日期的证据时不归档，旧版只提示缺口', () => {
+  const data = sample('batch');
+  const {research} = data.screening.at(-1);
+  const analysis = research.businessAnalysis;
+  delete research.businessAnalysis;
+  const legacy = render(data)['衡材/衡材-2026-05-06.html'];
+  assert.match(legacy, /原记录未分开论证/);
+  assert.doesNotMatch(legacy, /<h3>第 20 年/);
+  for (const value of [undefined, '[J]', [], ['只知道旧站投入。[J]', ' ']]) {
+    research.businessAnalysis = {...analysis, twentyYears:value};
+    render(data, /商业模式缺少分析.*第 20 年/);
+  }
+  data.sources.push({id:'U', title:'无日期记录', date:null, detail:'练习数据'});
+  research.businessAnalysis = {...analysis, tenYears:'新站回报未知。[U]'};
+  assert.ok(render(data, null, true).research.includes('衡材 X06'));
+  render(data, /未来 10 年.*注明日期/);
+  research.businessAnalysis.tenYears += '[J][missing]';
+  render(data, /来源编号不存在/);
+});
+
 test('十年经营记录与五年现金流分别取最近年度，短历史全部展示', () => {
   const data = sample('annual');
   const company = data.screening[0];
